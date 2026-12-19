@@ -472,6 +472,7 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         // An action that cannot be carried out exactly as decided is not attempted some other way: a person gets the case.
         // So does a second round of money or actions on a case that already acted.
         const bad = d.handoff || d.ask_customer ? [] : decisionProblems(d, ctx, catalog, by);
+        if (!d.handoff && !d.ask_customer && (d.money ?? []).some(m => isPayout(m) && !(Math.abs(Number(m.amount_cents)) > 0))) bad.push("a payment is due but its amount is not known"); // a payment of 0 is refused by the client's service every time
         if (unsure && !d.handoff && !d.ask_customer && paidOut(d)) bad.push("three readings of this message led to three different results");
         if (!d.handoff && prev?.acted && (listOf(d).length || (d.money ?? []).length || d.needs_approval)) bad.push("this case already acted once");
         if (bad.length) { trace(corr, "app.decision_refused", { bad, decision: d }); d = { ...d, outcome: "handoff", actions: [], money: [], needs_approval: false, handoff: true, refused: true, ask_customer: false, explanation: `Needs a person: ${bad.join("; ")}`.slice(0, 500) }; }

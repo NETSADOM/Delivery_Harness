@@ -1,0 +1,63 @@
+{
+  "version": "1.1.0",
+  "mode": "guarded-agent",
+  "failing_rules": [],
+  "untested_actions": [],
+  "set_aside_checks": 1,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "examiner": "gemini-3.5-flash"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 3,
+    "total": 7,
+    "error": null,
+    "results": [
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      }
+    ]
+  },
+  "mutation": null,
+  "action_coverage": {
+    "checked": [],
+    "unchecked": [
+      "kitchen_file_packing_report"
+    ]
+  },
+  "at": "2026-12-19T21:49:26.141Z"
+}

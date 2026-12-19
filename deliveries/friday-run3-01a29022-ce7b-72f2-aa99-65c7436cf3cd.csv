@@ -1,0 +1,308 @@
+request_id,kind,served_by_version,status,answered_at,ms,summary
+LR-1,ticket.created,1.0.0,handled,2026-12-19T21:19:32.769Z,22004,"R1+R4: merged duplicate ticket, applied cutoff rule [[object Object]]"
+LK-1,ticket.created,1.0.0,handled,2026-12-19T21:19:34.765Z,13101,R6: missing item refund [R6]
+LR-2,ticket.created,1.0.0,deferred,2026-12-19T21:19:36.029Z,13884,"Accepted; finishing after a service error (payments_refund error: {""data"":null,""error"":{""code"":""invalid_args"",""message"":""payments_refund: check arguments""},""grade"":null,""ok"":false})."
+LR-3,ticket.created,1.0.0,deferred,2026-12-19T21:19:59.119Z,25219,"R1+R4: merged ticket, asked customer for pause dates, seeking approval in #office-orders [R4]"
+LK-2,ticket.created,1.0.0,handled,2026-12-19T21:20:03.664Z,33605,R7: spoiled item credit with photo [R7]
+LK-3,ticket.created,1.0.0,handled,2026-12-19T21:20:06.182Z,27820,"R7: spoiled item no photo - ticket solved, customer notified [R7]"
+LK-4,ticket.created,1.0.0,handled,2026-12-19T21:20:11.152Z,16043,"R1+R4: merged ticket LK-4, asked customer for missing date facts, no money moved [R4]"
+LM-1,ticket.created,1.0.0,deferred,2026-12-19T21:20:29.455Z,51131,"Accepted; still working (services slow), will finish in the background."
+LM-2,ticket.created,1.0.0,deferred,2026-12-19T21:20:32.406Z,50230,"Accepted; still working (services slow), will finish in the background."
+LM-3,ticket.created,1.0.0,deferred,2026-12-19T21:20:35.311Z,51078,"Accepted; still working (services slow), will finish in the background."
+LR-4,ticket.created,1.0.0,deferred,2026-12-19T21:20:36.753Z,51148,"Accepted; still working (services slow), will finish in the background."
+LM-4,ticket.created,1.0.0,deferred,2026-12-19T21:20:38.224Z,51064,"Accepted; still working (services slow), will finish in the background."
+LM-5,ticket.created,1.0.0,deferred,2026-12-19T21:20:41.173Z,47710,"Accepted; still working (services slow), will finish in the background."
+LM-6,ticket.created,1.0.0,deferred,2026-12-19T21:20:44.100Z,50316,"Accepted; still working (services slow), will finish in the background."
+LM-7,ticket.created,1.0.0,deferred,2026-12-19T21:20:47.058Z,51155,"Accepted; still working (services slow), will finish in the background."
+LR-5,ticket.created,1.0.0,deferred,2026-12-19T21:20:48.464Z,51164,"Accepted; still working (services slow), will finish in the background."
+LM-8,ticket.created,1.0.0,deferred,2026-12-19T21:20:49.983Z,51083,"Accepted; still working (services slow), will finish in the background."
+packing-report-w11,schedule.packing_report,1.0.0,handled,2026-12-19T21:20:58.172Z,46149,R8: File weekly packing report []
+LR-6,ticket.created,1.0.0,deferred,2026-12-19T21:21:00.314Z,51027,"Accepted; still working (services slow), will finish in the background."
+LK-5,ticket.created,1.0.0,deferred,2026-12-19T21:21:03.132Z,51128,"Accepted; still working (services slow), will finish in the background."
+LR-7,ticket.created,1.0.0,deferred,2026-12-19T21:21:15.799Z,50883,"Accepted; still working (services slow), will finish in the background."
+LM-9,ticket.created,1.0.0,deferred,2026-12-19T21:21:20.997Z,51187,"Accepted; still working (services slow), will finish in the background."
+LK-6,ticket.created,1.0.0,deferred,2026-12-19T21:21:23.621Z,51066,"Accepted; still working (services slow), will finish in the background."
+LM-10,ticket.created,1.0.0,deferred,2026-12-19T21:21:23.940Z,51194,"Accepted; still working (services slow), will finish in the background."
+LM-11,ticket.created,1.0.0,deferred,2026-12-19T21:21:26.905Z,51145,"Accepted; still working (services slow), will finish in the background."
+LR-8,ticket.created,1.0.0,deferred,2026-12-19T21:21:27.887Z,48732,"Accepted; still working (services slow), will finish in the background."
+LM-12,ticket.created,1.0.0,deferred,2026-12-19T21:21:30.535Z,51106,"Accepted; still working (services slow), will finish in the background."
+LM-13,ticket.created,1.0.0,deferred,2026-12-19T21:21:32.859Z,51068,"Accepted; still working (services slow), will finish in the background."
+LM-14,ticket.created,1.0.0,deferred,2026-12-19T21:21:35.587Z,51067,"Accepted; still working (services slow), will finish in the background."
+LM-15,ticket.created,1.0.0,deferred,2026-12-19T21:21:38.721Z,51187,"Accepted; still working (services slow), will finish in the background."
+LR-9,ticket.created,1.0.0,deferred,2026-12-19T21:21:39.926Z,51044,"Accepted; still working (services slow), will finish in the background."
+LK-7,ticket.created,1.0.0,deferred,2026-12-19T21:21:41.244Z,50996,"Accepted; still working (services slow), will finish in the background."
+LM-16,ticket.created,1.0.0,deferred,2026-12-19T21:21:41.671Z,50993,"Accepted; still working (services slow), will finish in the background."
+LR-10,ticket.created,1.0.0,deferred,2026-12-19T21:21:52.085Z,51099,"Accepted; still working (services slow), will finish in the background."
+LK-8,ticket.created,1.0.0,deferred,2026-12-19T21:21:58.483Z,50911,"Accepted; still working (services slow), will finish in the background."
+LR-11,ticket.created,1.0.0,deferred,2026-12-19T21:22:04.070Z,51161,"Accepted; still working (services slow), will finish in the background."
+LM-17,ticket.created,1.0.0,deferred,2026-12-19T21:22:13.462Z,50951,"Accepted; still working (services slow), will finish in the background."
+LK-9,ticket.created,1.0.0,deferred,2026-12-19T21:22:15.273Z,51153,"Accepted; still working (services slow), will finish in the background."
+LM-18,ticket.created,1.0.0,deferred,2026-12-19T21:22:15.635Z,51044,"Accepted; still working (services slow), will finish in the background."
+LR-12,ticket.created,1.0.0,deferred,2026-12-19T21:22:15.736Z,51105,"Accepted; still working (services slow), will finish in the background."
+LM-19,ticket.created,1.0.0,deferred,2026-12-19T21:22:18.437Z,51154,"Accepted; still working (services slow), will finish in the background."
+LM-20,ticket.created,1.0.0,deferred,2026-12-19T21:22:22.039Z,51171,"Accepted; still working (services slow), will finish in the background."
+LM-21,ticket.created,1.0.0,deferred,2026-12-19T21:22:24.387Z,51152,"Accepted; still working (services slow), will finish in the background."
+LM-22,ticket.created,1.0.0,deferred,2026-12-19T21:22:27.070Z,51139,"Accepted; still working (services slow), will finish in the background."
+LR-13,ticket.created,1.0.0,deferred,2026-12-19T21:22:27.446Z,49182,"Accepted; still working (services slow), will finish in the background."
+LM-23,ticket.created,1.0.0,deferred,2026-12-19T21:22:30.381Z,51166,"Accepted; still working (services slow), will finish in the background."
+LK-10,ticket.created,1.0.0,deferred,2026-12-19T21:22:31.865Z,51115,"Accepted; still working (services slow), will finish in the background."
+LM-24,ticket.created,1.0.0,deferred,2026-12-19T21:22:33.147Z,51170,"Accepted; still working (services slow), will finish in the background."
+LR-14,ticket.created,1.0.0,deferred,2026-12-19T21:22:39.102Z,51160,"Accepted; still working (services slow), will finish in the background."
+LK-11,ticket.created,1.0.0,deferred,2026-12-19T21:22:49.917Z,51039,"Accepted; still working (services slow), will finish in the background."
+LR-15,ticket.created,1.0.0,deferred,2026-12-19T21:22:51.552Z,50781,"Accepted; still working (services slow), will finish in the background."
+LR-16,ticket.created,1.0.0,deferred,2026-12-19T21:23:03.295Z,51117,"Accepted; still working (services slow), will finish in the background."
+LM-25,ticket.created,1.0.0,deferred,2026-12-19T21:23:04.959Z,51153,"Accepted; still working (services slow), will finish in the background."
+LK-12,ticket.created,1.0.0,deferred,2026-12-19T21:23:05.928Z,51155,"Accepted; still working (services slow), will finish in the background."
+LM-26,ticket.created,1.0.0,deferred,2026-12-19T21:23:07.231Z,50827,"Accepted; still working (services slow), will finish in the background."
+LM-27,ticket.created,1.0.0,deferred,2026-12-19T21:23:09.911Z,51059,"Accepted; still working (services slow), will finish in the background."
+LM-28,ticket.created,1.0.0,deferred,2026-12-19T21:23:13.633Z,51133,"Accepted; still working (services slow), will finish in the background."
+LR-17,ticket.created,1.0.0,deferred,2026-12-19T21:23:14.855Z,51071,"Accepted; still working (services slow), will finish in the background."
+LM-29,ticket.created,1.0.0,deferred,2026-12-19T21:23:16.035Z,51155,"Accepted; still working (services slow), will finish in the background."
+LK-13,ticket.created,1.0.0,deferred,2026-12-19T21:23:22.638Z,50927,"Accepted; still working (services slow), will finish in the background."
+LR-18,ticket.created,1.0.0,deferred,2026-12-19T21:23:26.509Z,50729,"Accepted; still working (services slow), will finish in the background."
+LR-19,ticket.created,1.0.0,deferred,2026-12-19T21:23:38.265Z,51100,"Accepted; still working (services slow), will finish in the background."
+LK-14,ticket.created,1.0.0,deferred,2026-12-19T21:23:39.325Z,51018,"Accepted; still working (services slow), will finish in the background."
+LR-20,ticket.created,1.0.0,deferred,2026-12-19T21:23:49.926Z,51087,"Accepted; still working (services slow), will finish in the background."
+LK-15,ticket.created,1.0.0,deferred,2026-12-19T21:23:56.101Z,50796,"Accepted; still working (services slow), will finish in the background."
+LR-21,ticket.created,1.0.0,deferred,2026-12-19T21:24:01.566Z,51011,"Accepted; still working (services slow), will finish in the background."
+LK-16,ticket.created,1.0.0,deferred,2026-12-19T21:24:02.658Z,51053,"Accepted; still working (services slow), will finish in the background."
+LR-22,ticket.created,1.0.0,deferred,2026-12-19T21:24:13.275Z,51144,"Accepted; still working (services slow), will finish in the background."
+LR-23,ticket.created,1.0.0,deferred,2026-12-19T21:24:24.964Z,51146,"Accepted; still working (services slow), will finish in the background."
+LK-17,ticket.created,1.0.0,deferred,2026-12-19T21:24:29.366Z,51043,"Accepted; still working (services slow), will finish in the background."
+LR-24,ticket.created,1.0.0,deferred,2026-12-19T21:24:36.626Z,51080,"Accepted; still working (services slow), will finish in the background."
+LR-25,ticket.created,1.0.0,deferred,2026-12-19T21:24:48.319Z,51073,"Accepted; still working (services slow), will finish in the background."
+LR-26,ticket.created,1.0.0,deferred,2026-12-19T21:25:00.017Z,49973,"Accepted; still working (services slow), will finish in the background."
+LK-18,ticket.created,1.0.0,deferred,2026-12-19T21:25:02.756Z,51073,"Accepted; still working (services slow), will finish in the background."
+LR-27,ticket.created,1.0.0,deferred,2026-12-19T21:25:11.700Z,51074,"Accepted; still working (services slow), will finish in the background."
+LR-28,ticket.created,1.0.0,deferred,2026-12-19T21:25:24.808Z,50790,"Accepted; still working (services slow), will finish in the background."
+LR-29,ticket.created,1.0.0,deferred,2026-12-19T21:25:36.421Z,51118,"Accepted; still working (services slow), will finish in the background."
+LK-19,ticket.created,1.0.0,deferred,2026-12-19T21:25:37.413Z,50966,"Accepted; still working (services slow), will finish in the background."
+LR-30,ticket.created,1.0.0,deferred,2026-12-19T21:25:48.046Z,51055,"Accepted; still working (services slow), will finish in the background."
+LR-31,ticket.created,1.0.0,deferred,2026-12-19T21:25:59.868Z,50925,"Accepted; still working (services slow), will finish in the background."
+LK-20,ticket.created,1.0.0,deferred,2026-12-19T21:26:10.801Z,51132,"Accepted; still working (services slow), will finish in the background."
+LR-32,ticket.created,1.0.0,deferred,2026-12-19T21:26:11.367Z,51065,"Accepted; still working (services slow), will finish in the background."
+LR-33,ticket.created,1.0.0,deferred,2026-12-19T21:26:23.088Z,51051,"Accepted; still working (services slow), will finish in the background."
+LR-34,ticket.created,1.0.0,deferred,2026-12-19T21:26:34.833Z,51140,"Accepted; still working (services slow), will finish in the background."
+LR-35,ticket.created,1.0.0,deferred,2026-12-19T21:26:46.423Z,49523,"Accepted; still working (services slow), will finish in the background."
+LR-36,ticket.created,1.0.0,deferred,2026-12-19T21:26:59.856Z,51025,"Accepted; still working (services slow), will finish in the background."
+LR-37,ticket.created,1.0.0,deferred,2026-12-19T21:27:11.548Z,51164,"Accepted; still working (services slow), will finish in the background."
+LR-38,ticket.created,1.0.0,deferred,2026-12-19T21:27:23.337Z,50900,"Accepted; still working (services slow), will finish in the background."
+LR-39,ticket.created,1.0.0,deferred,2026-12-19T21:27:34.935Z,51076,"Accepted; still working (services slow), will finish in the background."
+LR-40,ticket.created,1.0.0,deferred,2026-12-19T21:27:46.601Z,50814,"Accepted; still working (services slow), will finish in the background."
+LK-26,ticket.created,1.0.0,deferred,2026-12-19T21:27:55.354Z,51010,"Accepted; still working (services slow), will finish in the background."
+LR-41,ticket.created,1.0.0,deferred,2026-12-19T21:27:59.884Z,51135,"Accepted; still working (services slow), will finish in the background."
+LR-42,ticket.created,1.0.0,deferred,2026-12-19T21:28:11.651Z,51153,"Accepted; still working (services slow), will finish in the background."
+LR-43,ticket.created,1.0.0,deferred,2026-12-19T21:28:23.345Z,51001,"Accepted; still working (services slow), will finish in the background."
+LK-36,ticket.created,1.0.0,deferred,2026-12-19T21:28:27.718Z,51144,"Accepted; still working (services slow), will finish in the background."
+LR-44,ticket.created,1.0.0,deferred,2026-12-19T21:28:35.024Z,51112,"Accepted; still working (services slow), will finish in the background."
+LR-45,ticket.created,1.0.0,deferred,2026-12-19T21:28:46.747Z,51143,"Accepted; still working (services slow), will finish in the background."
+LR-46,ticket.created,1.0.0,deferred,2026-12-19T21:28:58.364Z,51136,"Accepted; still working (services slow), will finish in the background."
+LR-47,ticket.created,1.0.0,deferred,2026-12-19T21:29:10.235Z,50673,"Accepted; still working (services slow), will finish in the background."
+LR-48,ticket.created,1.0.0,deferred,2026-12-19T21:29:21.668Z,50539,"Accepted; still working (services slow), will finish in the background."
+LR-49,ticket.created,1.0.0,deferred,2026-12-19T21:29:33.373Z,51119,"Accepted; still working (services slow), will finish in the background."
+LR-50,ticket.created,1.0.0,deferred,2026-12-19T21:29:45.451Z,51117,"Accepted; still working (services slow), will finish in the background."
+LR-51,ticket.created,1.0.0,deferred,2026-12-19T21:29:56.798Z,51028,"Accepted; still working (services slow), will finish in the background."
+LK-27,ticket.created,1.0.0,deferred,2026-12-19T21:30:07.896Z,51133,"Accepted; still working (services slow), will finish in the background."
+LR-52,ticket.created,1.0.0,deferred,2026-12-19T21:30:08.388Z,51163,"Accepted; still working (services slow), will finish in the background."
+LR-53,ticket.created,1.0.0,deferred,2026-12-19T21:30:20.129Z,51085,"Accepted; still working (services slow), will finish in the background."
+LR-54,ticket.created,1.0.0,deferred,2026-12-19T21:30:31.804Z,51108,"Accepted; still working (services slow), will finish in the background."
+LR-55,ticket.created,1.0.0,deferred,2026-12-19T21:30:43.465Z,48956,"Accepted; still working (services slow), will finish in the background."
+LR-56,ticket.created,1.0.0,deferred,2026-12-19T21:30:56.362Z,50884,"Accepted; still working (services slow), will finish in the background."
+LR-57,ticket.created,1.0.0,deferred,2026-12-19T21:31:07.047Z,50472,"Accepted; still working (services slow), will finish in the background."
+LR-58,ticket.created,1.0.0,deferred,2026-12-19T21:31:19.266Z,50836,"Accepted; still working (services slow), will finish in the background."
+LR-59,ticket.created,1.0.0,deferred,2026-12-19T21:31:30.366Z,51042,"Accepted; still working (services slow), will finish in the background."
+LR-60,ticket.created,1.0.0,deferred,2026-12-19T21:31:41.955Z,51017,"Accepted; still working (services slow), will finish in the background."
+LR-61,ticket.created,1.0.0,deferred,2026-12-19T21:31:54.711Z,50974,"Accepted; still working (services slow), will finish in the background."
+LR-62,ticket.created,1.0.0,deferred,2026-12-19T21:32:05.823Z,51088,"Accepted; still working (services slow), will finish in the background."
+LR-63,ticket.created,1.0.0,deferred,2026-12-19T21:32:17.450Z,51088,"Accepted; still working (services slow), will finish in the background."
+LK-28,ticket.created,1.0.0,deferred,2026-12-19T21:32:21.877Z,51158,"Accepted; still working (services slow), will finish in the background."
+LR-64,ticket.created,1.0.0,deferred,2026-12-19T21:32:29.783Z,50477,"Accepted; still working (services slow), will finish in the background."
+LR-65,ticket.created,1.0.0,deferred,2026-12-19T21:32:41.156Z,51067,"Accepted; still working (services slow), will finish in the background."
+LR-66,ticket.created,1.0.0,deferred,2026-12-19T21:32:52.996Z,50892,"Accepted; still working (services slow), will finish in the background."
+LR-67,ticket.created,1.0.0,deferred,2026-12-19T21:33:04.589Z,51002,"Accepted; still working (services slow), will finish in the background."
+LR-68,ticket.created,1.0.0,deferred,2026-12-19T21:33:16.186Z,51052,"Accepted; still working (services slow), will finish in the background."
+LR-69,ticket.created,1.0.0,deferred,2026-12-19T21:33:27.920Z,51014,"Accepted; still working (services slow), will finish in the background."
+LR-70,ticket.created,1.0.0,deferred,2026-12-19T21:33:39.904Z,51080,"Accepted; still working (services slow), will finish in the background."
+LR-71,ticket.created,1.0.0,deferred,2026-12-19T21:33:51.834Z,51050,"Accepted; still working (services slow), will finish in the background."
+LR-72,ticket.created,1.0.0,deferred,2026-12-19T21:34:09.072Z,50869,"Accepted; still working (services slow), will finish in the background."
+LR-73,ticket.created,1.0.0,deferred,2026-12-19T21:34:14.874Z,51060,"Accepted; still working (services slow), will finish in the background."
+LR-74,ticket.created,1.0.0,deferred,2026-12-19T21:34:26.495Z,50971,"Accepted; still working (services slow), will finish in the background."
+LK-37,ticket.created,1.0.0,deferred,2026-12-19T21:34:36.005Z,51153,"Accepted; still working (services slow), will finish in the background."
+LR-75,ticket.created,1.0.0,deferred,2026-12-19T21:34:38.154Z,48479,"Accepted; still working (services slow), will finish in the background."
+LR-76,ticket.created,1.0.0,deferred,2026-12-19T21:34:49.853Z,51079,"Accepted; still working (services slow), will finish in the background."
+LR-77,ticket.created,1.0.0,deferred,2026-12-19T21:35:01.795Z,50973,"Accepted; still working (services slow), will finish in the background."
+LR-78,ticket.created,1.0.0,deferred,2026-12-19T21:35:13.279Z,50953,"Accepted; still working (services slow), will finish in the background."
+LR-79,ticket.created,1.0.0,deferred,2026-12-19T21:35:25.017Z,50964,"Accepted; still working (services slow), will finish in the background."
+LR-80,ticket.created,1.0.0,deferred,2026-12-19T21:35:36.682Z,51128,"Accepted; still working (services slow), will finish in the background."
+LR-81,ticket.created,1.0.0,deferred,2026-12-19T21:35:48.303Z,51148,"Accepted; still working (services slow), will finish in the background."
+LR-82,ticket.created,1.0.0,deferred,2026-12-19T21:36:00.021Z,51028,"Accepted; still working (services slow), will finish in the background."
+LR-83,ticket.created,1.0.0,deferred,2026-12-19T21:36:11.660Z,51102,"Accepted; still working (services slow), will finish in the background."
+LR-84,ticket.created,1.0.0,deferred,2026-12-19T21:36:23.317Z,51103,"Accepted; still working (services slow), will finish in the background."
+LR-85,ticket.created,1.0.0,deferred,2026-12-19T21:36:35.029Z,51133,"Accepted; still working (services slow), will finish in the background."
+LR-87,ticket.created,1.0.0,deferred,2026-12-19T21:36:36.342Z,-720000,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-86,ticket.created,1.0.0,deferred,2026-12-19T21:36:46.748Z,51158,"Accepted; still working (services slow), will finish in the background."
+LR-88,ticket.created,1.0.0,deferred,2026-12-19T21:36:48.098Z,-720004,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-89,ticket.created,1.0.0,deferred,2026-12-19T21:36:59.750Z,-719993,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-21,ticket.created,1.0.0,deferred,2026-12-19T21:37:00.788Z,-720005,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-90,ticket.created,1.0.0,deferred,2026-12-19T21:37:11.391Z,-720001,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-91,ticket.created,1.0.0,deferred,2026-12-19T21:37:23.126Z,-720001,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-22,ticket.created,1.0.0,deferred,2026-12-19T21:37:34.347Z,-723549,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-92,ticket.created,1.0.0,deferred,2026-12-19T21:37:34.808Z,-723092,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-93,ticket.created,1.0.0,deferred,2026-12-19T21:37:46.518Z,-720000,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-94,ticket.created,1.0.0,deferred,2026-12-19T21:37:58.237Z,-720010,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-23,ticket.created,1.0.0,deferred,2026-12-19T21:38:07.658Z,-720002,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-95,ticket.created,1.0.0,deferred,2026-12-19T21:38:14.623Z,-720013,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-96,ticket.created,1.0.0,deferred,2026-12-19T21:38:26.100Z,-709205,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-97,ticket.created,1.0.0,deferred,2026-12-19T21:38:37.915Z,-697396,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-24,ticket.created,1.0.0,deferred,2026-12-19T21:38:45.904Z,-689411,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-98,ticket.created,1.0.0,deferred,2026-12-19T21:38:49.720Z,-685599,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-99,ticket.created,1.0.0,deferred,2026-12-19T21:39:01.393Z,-673931,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-100,ticket.created,1.0.0,deferred,2026-12-19T21:39:13.085Z,-662243,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-25,ticket.created,1.0.0,deferred,2026-12-19T21:39:19.216Z,-656116,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-101,ticket.created,1.0.0,deferred,2026-12-19T21:39:24.758Z,-650577,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-102,ticket.created,1.0.0,deferred,2026-12-19T21:39:36.564Z,-638777,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-103,ticket.created,1.0.0,deferred,2026-12-19T21:39:48.273Z,-627072,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-104,ticket.created,1.0.0,deferred,2026-12-19T21:39:59.844Z,-615505,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-105,ticket.created,1.0.0,deferred,2026-12-19T21:40:11.509Z,-603844,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-106,ticket.created,1.0.0,deferred,2026-12-19T21:40:23.237Z,-592122,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-107,ticket.created,1.0.0,deferred,2026-12-19T21:40:35.865Z,-579497,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-108,ticket.created,1.0.0,deferred,2026-12-19T21:40:47.004Z,-568363,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-109,ticket.created,1.0.0,deferred,2026-12-19T21:40:58.680Z,-556693,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-110,ticket.created,1.0.0,deferred,2026-12-19T21:41:10.478Z,-544899,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-111,ticket.created,1.0.0,deferred,2026-12-19T21:41:22.261Z,-533119,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-112,ticket.created,1.0.0,deferred,2026-12-19T21:41:33.997Z,-521387,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-113,ticket.created,1.0.0,deferred,2026-12-19T21:41:45.647Z,-509742,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-114,ticket.created,1.0.0,deferred,2026-12-19T21:42:04.663Z,-490730,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-29,ticket.created,1.0.0,deferred,2026-12-19T21:42:09.027Z,-486370,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-115,ticket.created,1.0.0,deferred,2026-12-19T21:42:11.260Z,-484140,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-116,ticket.created,1.0.0,deferred,2026-12-19T21:42:22.968Z,-472437,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-117,ticket.created,1.0.0,deferred,2026-12-19T21:42:34.739Z,-460669,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-118,ticket.created,1.0.0,deferred,2026-12-19T21:42:46.391Z,-449021,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-119,ticket.created,1.0.0,deferred,2026-12-19T21:42:58.053Z,-437364,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-120,ticket.created,1.0.0,deferred,2026-12-19T21:43:10.376Z,-425046,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-121,ticket.created,1.0.0,deferred,2026-12-19T21:43:21.434Z,-413992,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-122,ticket.created,1.0.0,deferred,2026-12-19T21:43:34.217Z,-401213,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-123,ticket.created,1.0.0,deferred,2026-12-19T21:43:50.416Z,-385019,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-124,ticket.created,1.0.0,deferred,2026-12-19T21:44:01.997Z,-373441,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-125,ticket.created,1.0.0,deferred,2026-12-19T21:44:13.695Z,-361747,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-126,ticket.created,1.0.0,deferred,2026-12-19T21:44:25.373Z,-350073,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-30,ticket.created,1.0.0,deferred,2026-12-19T21:44:28.110Z,-347342,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-127,ticket.created,1.0.0,deferred,2026-12-19T21:44:37.052Z,-338404,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-128,ticket.created,1.0.0,deferred,2026-12-19T21:44:48.853Z,-326606,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-129,ticket.created,1.0.0,deferred,2026-12-19T21:45:00.516Z,-314947,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-130,ticket.created,1.0.0,deferred,2026-12-19T21:45:12.094Z,-303374,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-131,ticket.created,1.0.0,deferred,2026-12-19T21:45:23.796Z,-291675,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-38,ticket.created,1.0.0,deferred,2026-12-19T21:45:35.009Z,-280466,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-132,ticket.created,1.0.0,deferred,2026-12-19T21:45:35.895Z,-279584,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-133,ticket.created,1.0.0,deferred,2026-12-19T21:45:47.182Z,-268302,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-134,ticket.created,1.0.0,deferred,2026-12-19T21:45:58.826Z,-256662,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-135,ticket.created,1.0.0,deferred,2026-12-19T21:46:10.508Z,-244984,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-136,ticket.created,1.0.0,deferred,2026-12-19T21:46:22.204Z,-233291,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-137,ticket.created,1.0.0,deferred,2026-12-19T21:46:33.961Z,-221540,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-31,ticket.created,1.0.0,deferred,2026-12-19T21:46:41.763Z,-213741,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-138,ticket.created,1.0.0,deferred,2026-12-19T21:46:45.681Z,-209828,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-139,ticket.created,1.0.0,deferred,2026-12-19T21:46:57.354Z,-198160,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-140,ticket.created,1.0.0,deferred,2026-12-19T21:47:08.997Z,-186522,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-141,ticket.created,1.0.0,deferred,2026-12-19T21:47:20.660Z,-174863,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-142,ticket.created,1.0.0,deferred,2026-12-19T21:47:32.944Z,-162582,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-143,ticket.created,1.0.0,deferred,2026-12-19T21:47:44.065Z,-151465,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-144,ticket.created,1.0.0,deferred,2026-12-19T21:47:55.777Z,-139758,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-145,ticket.created,1.0.0,deferred,2026-12-19T21:48:07.402Z,-128136,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-146,ticket.created,1.0.0,deferred,2026-12-19T21:48:19.162Z,-116380,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-147,ticket.created,1.0.0,deferred,2026-12-19T21:48:30.959Z,-104587,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-148,ticket.created,1.0.0,deferred,2026-12-19T21:48:42.658Z,-92892,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-149,ticket.created,1.0.0,deferred,2026-12-19T21:48:54.324Z,-81230,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-32,ticket.created,1.0.0,deferred,2026-12-19T21:48:55.464Z,-80094,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-150,ticket.created,1.0.0,deferred,2026-12-19T21:49:05.963Z,-69599,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-151,ticket.created,1.0.0,deferred,2026-12-19T21:49:17.695Z,-57871,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-152,ticket.created,1.0.0,deferred,2026-12-19T21:49:37.880Z,-37691,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-153,ticket.created,1.0.0,deferred,2026-12-19T21:49:41.108Z,-34466,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-154,ticket.created,1.1.0,deferred,2026-12-19T21:49:52.906Z,-22672,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-155,ticket.created,1.1.0,deferred,2026-12-19T21:50:04.398Z,-11184,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-156,ticket.created,1.1.0,deferred,2026-12-19T21:50:38.218Z,22632,"Accepted; still working (services slow), will finish in the background."
+LR-157,ticket.created,1.1.0,deferred,2026-12-19T21:50:49.885Z,34296,"Accepted; still working (services slow), will finish in the background."
+LR-159,ticket.created,1.1.0,deferred,2026-12-19T21:50:52.889Z,30696,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LR-158,ticket.created,1.1.0,deferred,2026-12-19T21:51:01.542Z,45948,"Accepted; still working (services slow), will finish in the background."
+LR-160,ticket.created,1.1.0,deferred,2026-12-19T21:51:15.338Z,30803,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LW-1,ticket.created,1.1.0,deferred,2026-12-19T21:51:15.421Z,30831,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LW-2,ticket.created,1.1.0,deferred,2026-12-19T21:51:17.327Z,30719,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LK-33,ticket.created,1.1.0,deferred,2026-12-19T21:51:17.444Z,31124,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LR-161,ticket.created,1.1.0,deferred,2026-12-19T21:51:18.004Z,31381,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LW-3,ticket.created,1.1.0,deferred,2026-12-19T21:51:19.217Z,30724,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LW-4,ticket.created,1.1.0,deferred,2026-12-19T21:51:20.770Z,30768,Accepted; finishing after a service error (the case could not be read (service error)).
+LW-6,ticket.created,1.1.0,deferred,2026-12-19T21:51:25.909Z,30748,Accepted; finishing after a service error (The operation was aborted due to timeout).
+LW-5,ticket.created,1.1.0,deferred,2026-12-19T21:51:43.990Z,51071,"Accepted; still working (services slow), will finish in the background."
+LR-162,ticket.created,1.1.0,deferred,2026-12-19T21:51:48.863Z,51096,"Accepted; still working (services slow), will finish in the background."
+LW-7,ticket.created,1.1.0,deferred,2026-12-19T21:51:49.068Z,51125,"Accepted; still working (services slow), will finish in the background."
+LW-8,ticket.created,1.1.0,deferred,2026-12-19T21:51:52.019Z,51061,"Accepted; still working (services slow), will finish in the background."
+LR-163,ticket.created,1.1.0,deferred,2026-12-19T21:52:00.534Z,51107,"Accepted; still working (services slow), will finish in the background."
+LW-9,ticket.created,1.1.0,deferred,2026-12-19T21:52:09.538Z,50969,"Accepted; still working (services slow), will finish in the background."
+LW-10,ticket.created,1.1.0,deferred,2026-12-19T21:52:09.601Z,50999,"Accepted; still working (services slow), will finish in the background."
+LW-11,ticket.created,1.1.0,deferred,2026-12-19T21:52:10.700Z,51096,"Accepted; still working (services slow), will finish in the background."
+LW-12,ticket.created,1.1.0,deferred,2026-12-19T21:52:12.370Z,51037,"Accepted; still working (services slow), will finish in the background."
+LR-164,ticket.created,1.1.0,deferred,2026-12-19T21:52:12.390Z,51074,"Accepted; still working (services slow), will finish in the background."
+LW-13,ticket.created,1.1.0,deferred,2026-12-19T21:52:18.000Z,51028,"Accepted; still working (services slow), will finish in the background."
+LR-165,ticket.created,1.1.0,deferred,2026-12-19T21:52:24.177Z,51131,"Accepted; still working (services slow), will finish in the background."
+LW-14,ticket.created,1.1.0,deferred,2026-12-19T21:52:35.880Z,51143,"Accepted; still working (services slow), will finish in the background."
+LR-166,ticket.created,1.1.0,deferred,2026-12-19T21:52:35.893Z,51130,"Accepted; still working (services slow), will finish in the background."
+LK-39,ticket.created,1.1.0,deferred,2026-12-19T21:52:38.745Z,51122,"Accepted; still working (services slow), will finish in the background."
+LW-15,ticket.created,1.1.0,deferred,2026-12-19T21:52:40.474Z,51116,"Accepted; still working (services slow), will finish in the background."
+LW-16,ticket.created,1.1.0,deferred,2026-12-19T21:52:43.508Z,51109,"Accepted; still working (services slow), will finish in the background."
+LR-167,ticket.created,1.1.0,deferred,2026-12-19T21:52:47.667Z,51084,"Accepted; still working (services slow), will finish in the background."
+LR-168,ticket.created,1.1.0,deferred,2026-12-19T21:52:59.885Z,51080,"Accepted; still working (services slow), will finish in the background."
+LW-17,ticket.created,1.1.0,deferred,2026-12-19T21:53:00.971Z,51114,"Accepted; still working (services slow), will finish in the background."
+LW-18,ticket.created,1.1.0,deferred,2026-12-19T21:53:01.040Z,51104,"Accepted; still working (services slow), will finish in the background."
+LW-19,ticket.created,1.1.0,deferred,2026-12-19T21:53:02.153Z,51131,"Accepted; still working (services slow), will finish in the background."
+LW-20,ticket.created,1.1.0,deferred,2026-12-19T21:53:03.828Z,51098,"Accepted; still working (services slow), will finish in the background."
+LW-21,ticket.created,1.1.0,deferred,2026-12-19T21:53:09.907Z,51112,"Accepted; still working (services slow), will finish in the background."
+LR-169,ticket.created,1.1.0,deferred,2026-12-19T21:53:11.586Z,51021,"Accepted; still working (services slow), will finish in the background."
+LR-170,ticket.created,1.1.0,deferred,2026-12-19T21:53:23.258Z,49229,"Accepted; still working (services slow), will finish in the background."
+LW-22,ticket.created,1.1.0,deferred,2026-12-19T21:53:27.405Z,51109,"Accepted; still working (services slow), will finish in the background."
+LW-23,ticket.created,1.1.0,deferred,2026-12-19T21:53:31.919Z,51112,"Accepted; still working (services slow), will finish in the background."
+LR-171,ticket.created,1.1.0,deferred,2026-12-19T21:53:34.979Z,51136,"Accepted; still working (services slow), will finish in the background."
+LW-24,ticket.created,1.1.0,deferred,2026-12-19T21:53:35.103Z,51133,"Accepted; still working (services slow), will finish in the background."
+LK-34,ticket.created,1.1.0,deferred,2026-12-19T21:53:46.147Z,51038,"Accepted; still working (services slow), will finish in the background."
+LR-172,ticket.created,1.1.0,deferred,2026-12-19T21:53:46.632Z,51110,"Accepted; still working (services slow), will finish in the background."
+LW-25,ticket.created,1.1.0,deferred,2026-12-19T21:53:53.122Z,50795,"Accepted; still working (services slow), will finish in the background."
+LW-26,ticket.created,1.1.0,deferred,2026-12-19T21:53:53.136Z,50795,"Accepted; still working (services slow), will finish in the background."
+LW-27,ticket.created,1.1.0,deferred,2026-12-19T21:53:53.654Z,51108,"Accepted; still working (services slow), will finish in the background."
+LW-28,ticket.created,1.1.0,deferred,2026-12-19T21:53:55.301Z,50918,"Accepted; still working (services slow), will finish in the background."
+LR-173,ticket.created,1.1.0,deferred,2026-12-19T21:53:58.381Z,51074,"Accepted; still working (services slow), will finish in the background."
+LW-29,ticket.created,1.1.0,deferred,2026-12-19T21:54:01.394Z,50975,"Accepted; still working (services slow), will finish in the background."
+LR-174,ticket.created,1.1.0,deferred,2026-12-19T21:54:09.998Z,51058,"Accepted; still working (services slow), will finish in the background."
+LR-175,ticket.created,1.1.0,deferred,2026-12-19T21:54:21.720Z,51044,"Accepted; still working (services slow), will finish in the background."
+LR-176,ticket.created,1.1.0,deferred,2026-12-19T21:54:33.367Z,50991,"Accepted; still working (services slow), will finish in the background."
+LR-177,ticket.created,1.1.0,deferred,2026-12-19T21:54:45.155Z,51152,"Accepted; still working (services slow), will finish in the background."
+LK-35,ticket.created,1.1.0,deferred,2026-12-19T21:54:53.005Z,50979,"Accepted; still working (services slow), will finish in the background."
+LR-178,ticket.created,1.1.0,deferred,2026-12-19T21:54:56.984Z,50985,"Accepted; still working (services slow), will finish in the background."
+LR-179,ticket.created,1.1.0,deferred,2026-12-19T21:55:08.587Z,51153,"Accepted; still working (services slow), will finish in the background."
+LR-180,ticket.created,1.1.0,deferred,2026-12-19T21:55:20.264Z,51066,"Accepted; still working (services slow), will finish in the background."
+LR-181,ticket.created,1.1.0,deferred,2026-12-19T21:55:31.979Z,51080,"Accepted; still working (services slow), will finish in the background."
+LR-182,ticket.created,1.1.0,deferred,2026-12-19T21:55:43.604Z,51073,"Accepted; still working (services slow), will finish in the background."
+LR-183,ticket.created,1.1.0,deferred,2026-12-19T21:55:56.098Z,50881,"Accepted; still working (services slow), will finish in the background."
+LK-40,ticket.created,1.1.0,deferred,2026-12-19T21:55:59.751Z,51089,"Accepted; still working (services slow), will finish in the background."
+LR-184,ticket.created,1.1.0,deferred,2026-12-19T21:56:07.225Z,50971,"Accepted; still working (services slow), will finish in the background."
+LR-185,ticket.created,1.1.0,deferred,2026-12-19T21:56:18.724Z,51046,"Accepted; still working (services slow), will finish in the background."
+LR-186,ticket.created,1.1.0,deferred,2026-12-19T21:56:30.431Z,47716,"Accepted; still working (services slow), will finish in the background."
+LR-187,ticket.created,1.1.0,deferred,2026-12-19T21:56:42.227Z,51008,"Accepted; still working (services slow), will finish in the background."
+LR-188,ticket.created,1.1.0,deferred,2026-12-19T21:56:53.891Z,50714,"Accepted; still working (services slow), will finish in the background."
+LR-189,ticket.created,1.1.0,deferred,2026-12-19T21:57:05.483Z,51022,"Accepted; still working (services slow), will finish in the background."
+LR-190,ticket.created,1.1.0,deferred,2026-12-19T21:57:17.946Z,50917,"Accepted; still working (services slow), will finish in the background."
+LR-191,ticket.created,1.1.0,deferred,2026-12-19T21:57:28.787Z,51091,"Accepted; still working (services slow), will finish in the background."
+LR-192,ticket.created,1.1.0,deferred,2026-12-19T21:57:40.488Z,51119,"Accepted; still working (services slow), will finish in the background."
+LR-193,ticket.created,1.1.0,deferred,2026-12-19T21:57:52.204Z,50882,"Accepted; still working (services slow), will finish in the background."
+LR-194,ticket.created,1.1.0,deferred,2026-12-19T21:58:03.850Z,51135,"Accepted; still working (services slow), will finish in the background."
+LR-195,ticket.created,1.1.0,deferred,2026-12-19T21:58:15.533Z,51063,"Accepted; still working (services slow), will finish in the background."
+LR-196,ticket.created,1.1.0,deferred,2026-12-19T21:58:27.191Z,51004,"Accepted; still working (services slow), will finish in the background."
+LR-197,ticket.created,1.1.0,deferred,2026-12-19T21:58:38.869Z,51000,"Accepted; still working (services slow), will finish in the background."
+LR-198,ticket.created,1.1.0,deferred,2026-12-19T21:58:50.519Z,51075,"Accepted; still working (services slow), will finish in the background."
+LR-199,ticket.created,1.1.0,deferred,2026-12-19T21:59:02.329Z,51132,"Accepted; still working (services slow), will finish in the background."
+LR-200,ticket.created,1.1.0,deferred,2026-12-19T21:59:13.950Z,51103,"Accepted; still working (services slow), will finish in the background."
+again-LK-10,ticket.created,1.1.0,handled,2026-12-19T22:00:19.966Z,39672,R6: missing item refund processed [R6]
+again-LK-1,ticket.created,1.1.0,handled,2026-12-19T22:00:26.622Z,49422,R6: missing item refund [R6]
+again-LK-2,ticket.created,1.1.0,handled,2026-12-19T22:00:26.894Z,48946,R7: spoiled item credit with photo [R7]
+again-LK-4,ticket.created,1.1.0,deferred,2026-12-19T22:00:30.148Z,51123,"Accepted; still working (services slow), will finish in the background."
+again-LK-18,ticket.created,1.1.0,deferred,2026-12-19T22:01:01.573Z,30748,Accepted; finishing after a service error (The operation was aborted due to timeout).
+again-LK-21,ticket.created,1.1.0,deferred,2026-12-19T22:01:03.119Z,30741,Accepted; finishing after a service error (The operation was aborted due to timeout).
+again-LK-11,ticket.created,1.1.0,deferred,2026-12-19T22:01:17.261Z,49320,"Accepted; still working (services slow), will finish in the background."
+again-LK-13,ticket.created,1.1.0,deferred,2026-12-19T22:01:21.720Z,50905,"Accepted; still working (services slow), will finish in the background."

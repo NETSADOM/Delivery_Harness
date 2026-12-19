@@ -1,0 +1,496 @@
+{
+  "format": "mold/v1",
+  "product": "larkspur-pantry-box-desk",
+  "purpose": "Handles box desk tickets end to end for Larkspur Pantry including skips, pauses, cancels, address changes, meal swaps, and missing or spoiled item complaints.",
+  "success": "We want every customer sorted the same day.",
+  "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+  "kinds": [
+    {
+      "kind": "ticket.created",
+      "what": "Process customer tickets for skips, pauses, cancels, address changes, meal swaps, and missing or spoiled items."
+    },
+    {
+      "kind": "schedule.packing_report",
+      "what": "File the weekly packing report every Monday at 09:00 Irish time."
+    }
+  ],
+  "params": {
+    "refund_approval_threshold_cents": 30000
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "Merge the second ticket into the first and act once when a customer opens two tickets about one thing.",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+      },
+      "default": false,
+      "reason": "Duplicate tickets must be merged."
+    },
+    {
+      "id": "R2",
+      "text": "Refunds of €300.00 or more need Aoife's approval in #accounts before money moves.",
+      "params": [
+        "refund_approval_threshold_cents"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+      },
+      "default": false,
+      "reason": "Large refunds require accounts approval."
+    },
+    {
+      "id": "R3",
+      "text": "Office customer orders (customer ids starting office-) need Tomás's approval in #office-orders for any refund or change.",
+      "params": [],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Office orders require Tomás's approval."
+    },
+    {
+      "id": "R4",
+      "text": "Tuesday boxes close Sunday 18:00, Thursday boxes close Tuesday 18:00, Saturday boxes close Thursday 18:00 in Irish time; changes after cutoff apply to the following week.",
+      "params": [],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week."
+      },
+      "default": false,
+      "reason": "Cutoff times determine which week a change applies to."
+    },
+    {
+      "id": "R5",
+      "text": "Never swap a meal into one that contains an allergen the subscription declares; refuse the swap and tell the customer if the only swap would violate this.",
+      "params": [],
+      "source": {
+        "persona": "declan",
+        "quote": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer."
+      },
+      "default": false,
+      "reason": "Allergen safety rule for meal swaps."
+    },
+    {
+      "id": "R6",
+      "text": "Missing items are refunded to the card at the meal's price.",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price."
+      },
+      "default": false,
+      "reason": "Refund rule for missing items."
+    },
+    {
+      "id": "R7",
+      "text": "Spoiled items get store credit for the meal only with a photo; without a photo ask for one and move no money.",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Store credit rule for spoiled items requiring photo proof."
+    },
+    {
+      "id": "R8",
+      "text": "File last week's packing report every Monday at 09:00 Irish time listing skips, pauses and swaps per delivery day.",
+      "params": [],
+      "source": {
+        "persona": "declan",
+        "quote": "Every Monday 09:00 Irish time file last week's packing report with kitchen_file_packing_report: skips, pauses and swaps per delivery day."
+      },
+      "default": false,
+      "reason": "Weekly packing report requirement."
+    },
+    {
+      "id": "R9",
+      "text": "Sign replies 'The Larkspur Pantry team' and keep them short and warm.",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Sign replies 'The Larkspur Pantry team' and keep them short and warm."
+      },
+      "default": false,
+      "reason": "stated by the client; added on the second reading"
+    }
+  ],
+  "approval": {
+    "limit_cents": 30000,
+    "inclusive": true,
+    "applies_to": [
+      "refund"
+    ],
+    "tool": "payments_refund",
+    "channel": "accounts",
+    "rule": "R2"
+  },
+  "handoff": {
+    "triggers": [
+      "office_order",
+      "large_refund"
+    ],
+    "status": "pending",
+    "rule": "R3"
+  },
+  "missing_info": {
+    "action": "Ask the customer for the missing information such as a photo for spoiled items.",
+    "rule": "R7"
+  },
+  "reply": {
+    "signoff": "The Larkspur Pantry team",
+    "style": "short and warm",
+    "cite_rules": false
+  },
+  "facts": [
+    {
+      "name": "ticket_id",
+      "type": "string",
+      "description": "The unique identifier of the helpdesk ticket from ticket.created payload"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "The unique identifier of the order from ticket.created payload"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "description": "The unique identifier of the customer from records"
+    },
+    {
+      "name": "is_office_customer",
+      "type": "boolean",
+      "description": "True if customer_id starts with office-"
+    },
+    {
+      "name": "affected_items_cents",
+      "type": "integer",
+      "description": "price in cents of all affected items together (price x number), extras too; everything paid for the order when the whole order never came"
+    },
+    {
+      "name": "has_photo",
+      "type": "boolean",
+      "description": "True if customer provided a photo for spoiled items"
+    },
+    {
+      "name": "requested_amount_cents",
+      "type": "integer",
+      "description": "The amount in cents requested for refund"
+    },
+    {
+      "name": "primary_ticket_id",
+      "type": "string",
+      "description": "The first ticket id to merge duplicate tickets into"
+    },
+    {
+      "name": "request_type",
+      "type": "string",
+      "description": "Type of request",
+      "values": [
+        "skip",
+        "pause",
+        "cancel",
+        "address_change",
+        "meal_swap",
+        "missing_item",
+        "spoiled_item"
+      ]
+    },
+    {
+      "name": "delivery_day",
+      "type": "string",
+      "description": "Day of the delivery",
+      "values": [
+        "Tuesday",
+        "Thursday",
+        "Saturday"
+      ]
+    },
+    {
+      "name": "cutoff_at",
+      "type": "date",
+      "description": "Packing cutoff date and time for the delivery day"
+    },
+    {
+      "name": "meal_contains_allergen",
+      "type": "boolean",
+      "description": "True if the target meal contains an allergen declared in the subscription"
+    },
+    {
+      "name": "second_ticket_id",
+      "type": "string",
+      "description": "The second ticket id when a customer opens two tickets about one thing from ticket.created payload"
+    },
+    {
+      "name": "handoff_trigger",
+      "type": "boolean",
+      "description": "true when the case mentions any of: office_order; large_refund (from the customer's words or the records)"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "default_reply_style",
+      "value": "short and warm",
+      "default": true,
+      "reason": "Specified by Róisín for customer communications."
+    }
+  ],
+  "actions": [
+    {
+      "tool": "kitchen_file_packing_report",
+      "description": "File the weekly packing report for a week.",
+      "args": {
+        "week": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "week"
+      ],
+      "rules": [
+        "R8"
+      ]
+    },
+    {
+      "tool": "orders_update_address",
+      "description": "Change the delivery address of an order.",
+      "args": {
+        "order_id": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "order_id"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "subscription_cancel",
+      "description": "Cancel a subscription (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "subscription_pause",
+      "description": "Pause a subscription until a week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "until_week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "until_week"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "subscription_skip",
+      "description": "Skip a subscription's box for one week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "week"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "subscription_swap",
+      "description": "Swap a meal in a subscription's next box (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "meal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "meal",
+        "subscription_id"
+      ],
+      "rules": []
+    }
+  ],
+  "notices": [],
+  "changes": [
+    {
+      "order": "larkspur-change-1",
+      "text": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+      "patch": {
+        "params": {},
+        "rules": [],
+        "unclear": []
+      },
+      "effectiveFrom": "2026-03-10T13:00:00Z"
+    }
+  ],
+  "effective": [
+    {
+      "from": "2026-03-10T13:00:00Z",
+      "params": {}
+    }
+  ],
+  "build": {
+    "mode": "code+agent",
+    "failingRules": [
+      "R5",
+      "R8"
+    ],
+    "untestedActions": [],
+    "source": "export const PARAMS = {\n  refund_approval_threshold_cents: 30000\n};\n\nexport function decide(f, P = PARAMS) {\n  // 1. hand-off trigger first\n  if (f.handoff_trigger) {\n    return {\n      outcome: \"handoff\",\n      rules: [\"R3\"],\n      money: [],\n      actions: [],\n      needs_approval: false,\n      handoff: true,\n      ask_customer: false,\n      explanation: \"R3: handoff trigger\"\n    };\n  }\n\n  // 2. merge duplicate tickets\n  if (f.request_type && f.second_ticket_id) {\n    return {\n      outcome: \"merge\",\n      rules: [\"R1\"],\n      money: [],\n      actions: [],\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation: \"R1: merge duplicate tickets\"\n    };\n  }\n\n  // 3. request_type specific logic\n  const rt = f.request_type;\n\n  // R5: meal swap allergen check\n  if (rt === \"meal_swap\") {\n    if (f.meal_contains_allergen) {\n      return {\n        outcome: \"decline\",\n        rules: [\"R5\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R5: allergen in target meal\"\n      };\n    }\n    // if no allergen, allow (no money, no action needed here; app handles swap)\n    return {\n      outcome: \"allow\",\n      rules: [\"R5\"],\n      money: [],\n      actions: [],\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation: \"R5: no allergen conflict\"\n    };\n  }\n\n  // R6: missing items refund\n  if (rt === \"missing_item\") {\n    // refund to card at meal's price; requested_amount_cents is the amount requested\n    // we honour the requested amount if present, else we would ask_customer\n    const amount = f.requested_amount_cents;\n    if (amount === null || amount === undefined) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R6\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R6: missing amount for refund\"\n      };\n    }\n    return {\n      outcome: \"refund\",\n      rules: [\"R6\"],\n      money: [{ kind: \"refund\", amount_cents: amount }],\n      actions: [],\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation: \"R6: missing item refund\"\n    };\n  }\n\n  // R7: spoiled items\n  if (rt === \"spoiled_item\") {\n    if (f.has_photo) {\n      // store credit for the meal only\n      const amount = f.requested_amount_cents;\n      if (amount === null || amount === undefined) {\n        return {\n          outcome: \"ask_customer\",\n          rules: [\"R7\"],\n          money: [],\n          actions: [],\n          needs_approval: false,\n          handoff: false,\n          ask_customer: true,\n          explanation: \"R7: spoiled item credit amount missing\"\n        };\n      }\n      return {\n        outcome: \"credit\",\n        rules: [\"R7\"],\n        money: [{ kind: \"credit\", amount_cents: amount }],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: false,\n        explanation: \"R7: spoiled item credit with photo\"\n      };\n    } else {\n      // without photo: ask for one and move no money\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R7\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R7: spoiled item no photo\"\n      };\n    }\n  }\n\n  // R4: cutoff windows\n  if (rt && rt !== \"meal_swap\" && rt !== \"missing_item\" && rt !== \"spoiled_item\") {\n    // determine delivery_day and cutoff_at\n    const deliveryDay = f.delivery_day; // \"Tuesday\" | \"Thursday\" | \"Saturday\"\n    const cutoffAt = f.cutoff_at; // ISO string or null\n    const virtualNow = f.virtual_now; // ISO string\n\n    if (!deliveryDay || !cutoffAt || !virtualNow) {\n      // cannot determine cutoff, ask customer\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R4\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R4: missing date facts\"\n      };\n    }\n\n    // parse dates: we compare full timestamps with virtual_now\n    // rule: \"Tuesday boxes close Sunday 18:00, Thursday boxes close Tuesday 18:00, Saturday boxes close Thursday 18:00 in Irish time\"\n    // we need to compute the next cutoff for the given delivery_day relative to virtual_now\n    // Since we cannot use Date.now/ Math.random, we compute using Date.parse on date parts (UTC) but compare full timestamps.\n\n    // Helper to parse ISO date part (YYYY-MM-DD) at 00:00 UTC\n    const parseDate = (iso) => {\n      const d = iso ? new Date(iso) : null;\n      return d ? new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())) : null;\n    };\n\n    const now = parseDate(virtualNow);\n    const cutoff = parseDate(cutoffAt);\n\n    if (!now || !cutoff) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R4\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R4: invalid date parse\"\n      };\n    }\n\n    // compute day difference in days using Date.parse on the date part (UTC)\n    // difference in days = (now.getTime() - cutoff.getTime()) / (1000 * 60 * 60 * 24)\n    const diffMs = now.getTime() - cutoff.getTime();\n    const diffDays = diffMs / (1000 * 60 * 60 * 24);\n\n    // determine the next cutoff for the requested delivery_day\n    // map delivery_day to the day of week and the previous cutoff day\n    // Tuesday boxes close Sunday 18:00 -> cutoff is Sunday 18:00 before Tuesday delivery\n    // Thursday boxes close Tuesday 18:00 -> cutoff is Tuesday 18:00 before Thursday delivery\n    // Saturday boxes close Thursday 18:00 -> cutoff is Thursday 18:00 before Saturday delivery\n\n    // we need to find the next Sunday/Tuesday/Thursday 18:00 after now? Actually cutoff is before delivery.\n    // The rule says \"changes after cutoff apply to the following week\".\n    // So if virtual_now is after the cutoff, changes go to next week.\n\n    // compute the cutoff datetime for this delivery day relative to now.\n    // We'll compute the next occurrence of the cutoff day+time after now.\n    // For simplicity, we compute the days until the next cutoff day.\n\n    // let's compute the target cutoff datetime: we need the day of week for cutoff.\n    // Tuesday delivery -> cutoff Sunday 18:00\n    // Thursday delivery -> cutoff Tuesday 18:00\n    // Saturday delivery -> cutoff Thursday 18:00\n\n    const deliveryToCutoffDay = {\n      Tuesday: \"Sunday\",\n      Thursday: \"Tuesday\",\n      Saturday: \"Thursday\"\n    }[deliveryDay];\n\n    // compute the date of the next cutoff day after now (or today if past cutoff time)\n    // we'll compute the number of days to the next cutoff day.\n    // using simple day difference.\n\n    // get day of week for now (0=Sunday, 1=Monday, ..., 6=Saturday)\n    const nowDay = now.getUTCDay(); // 0-6\n    const targetCutoffDay = deliveryToCutoffDay; // string\n\n    // map day name to number: Sunday=0, Monday=1, ..., Saturday=6\n    const dowMap = { Sunday: 0, Monday: 1, Tuesday: 2, Wednesday: 3, Thursday: 4, Friday: 5, Saturday: 6 };\n    const targetDow = dowMap[targetCutoffDay];\n    const currentDow = nowDay;\n\n    // days until next target cutoff day (0 if today is the target day)\n    let daysUntil;\n    if (targetDow === currentDow) {\n      daysUntil = 0;\n    } else {\n      // forward difference modulo 7\n      daysUntil = (targetDow - currentDow + 7) % 7;\n    }\n\n    const cutoffDate = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + daysUntil));\n    // set time to 18:00 Irish time; we assume UTC+1 (Irish time is UTC+0 or UTC+1 depending on season; rule says Irish time, we'll use UTC 18:00 for simplicity as we cannot detect DST)\n    cutoffDate.setUTCHours(18, 0, 0, 0);\n\n    // now compare virtual_now with cutoffDate\n    // exactly at the cut-off is in time unless a rule says otherwise -> \"exactly at the cut-off is in time\" meaning if virtual_now === cutoffAt? Actually rule: \"exactly at the cut-off is in time unless a rule says otherwise\"; this means if the time is exactly the cutoff, it is still considered within the window (i.e., allowed). We'll treat as: if virtual_now <= cutoffDate, allowed; else declined.\n\n    const nowMs = virtualNow ? new Date(virtualNow).getTime() : 0;\n    const cutoffMs = cutoffDate.getTime();\n\n    // if virtual_now is exactly at cutoff, it's in time (allowed)\n    const isPastCutoff = nowMs > cutoffMs; // strictly past\n\n    if (isPastCutoff) {\n      // changes after cutoff apply to the following week -> we decline or ask customer? The rule doesn't specify outcome, but typically we decline the change and tell customer to wait for next week.\n      // outcome: decline, no money, no action.\n      return {\n        outcome: \"decline\",\n        rules: [\"R4\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: false,\n        explanation: \"R4: past cutoff, changes apply to following week\"\n      };\n    }\n\n    // within cutoff: allow the request (no money, no action needed here; app handles)\n    return {\n      outcome: \"allow\",\n      rules: [\"R4\"],\n      money: [],\n      actions: [],\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation: \"R4: within cutoff\"\n    };\n  }\n\n  // default: no rule applied\n  return {\n    outcome: \"ask_customer\",\n    rules: [],\n    money: [],\n    actions: [],\n    needs_approval: false,\n    handoff: false,\n    ask_customer: true,\n    explanation: \"no applicable rule\"\n  };\n}",
+    "gate": {
+      "pass": false,
+      "passed": 10,
+      "total": 12,
+      "error": null,
+      "results": [
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R2",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R3",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R5",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R6",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R6",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R8",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R8",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    "mutation": {
+      "planted": 8,
+      "caught": 8,
+      "mutants": [
+        {
+          "mutation": "<= -> <",
+          "caught": true
+        },
+        {
+          "mutation": " >  ->  >= ",
+          "caught": true
+        },
+        {
+          "mutation": " \\+  ->  - ",
+          "caught": true
+        },
+        {
+          "mutation": "&& -> ||",
+          "caught": true
+        },
+        {
+          "mutation": "\\b(\\d{2,})\\b -> n+1",
+          "caught": true
+        },
+        {
+          "mutation": "true -> false",
+          "caught": true
+        },
+        {
+          "mutation": "money left out",
+          "caught": true
+        },
+        {
+          "mutation": "wrong amount",
+          "caught": true
+        }
+      ]
+    },
+    "coverage": {
+      "checked": [
+        "kitchen_file_packing_report"
+      ],
+      "unchecked": []
+    },
+    "models": {
+      "builder": "nvidia/nemotron-3.5-lightning-30b-a3b",
+      "examiner": "gemini-3.5-flash-lite"
+    }
+  },
+  "repo": {
+    "name": "larkspur-pantry-436cf3cd",
+    "url": "https://github.com/NETSADOM/larkspur-pantry-436cf3cd",
+    "sha": "0950652c912839a1aeb2d50b60f9a0c09bc934cf",
+    "issue": 1
+  }
+}

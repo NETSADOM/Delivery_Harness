@@ -1,0 +1,263 @@
+{
+  "mold_product": "larkspur-pantry-box-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t1",
+        "order_id": "o1",
+        "customer_id": "c100",
+        "is_office_customer": false,
+        "affected_items_cents": 29999,
+        "has_photo": null,
+        "requested_amount_cents": 29999,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "missing_item",
+        "delivery_day": "Tuesday",
+        "cutoff_at": null,
+        "meal_contains_allergen": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-03-11T10:00:00Z"
+      },
+      "why": "Missing item refund is 29999 cents, which is below the 30000 cents threshold, so no approval needed.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 29999,
+        "payout_cents": 29999
+      }
+    },
+    {
+      "id": "c2",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t2",
+        "order_id": "o2",
+        "customer_id": "c101",
+        "is_office_customer": false,
+        "affected_items_cents": 30000,
+        "has_photo": null,
+        "requested_amount_cents": 30000,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "missing_item",
+        "delivery_day": "Tuesday",
+        "cutoff_at": null,
+        "meal_contains_allergen": null,
+        "handoff_trigger": true,
+        "virtual_now": "2026-03-11T10:00:00Z"
+      },
+      "why": "Missing item refund is exactly 30000 cents (€300.00), triggering Aoife's approval threshold.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 30000,
+        "payout_cents": 30000
+      }
+    },
+    {
+      "id": "c3",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t3",
+        "order_id": "o3",
+        "customer_id": "office-99",
+        "is_office_customer": true,
+        "affected_items_cents": 1500,
+        "has_photo": null,
+        "requested_amount_cents": 1500,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "missing_item",
+        "delivery_day": "Tuesday",
+        "cutoff_at": null,
+        "meal_contains_allergen": null,
+        "handoff_trigger": true,
+        "virtual_now": "2026-03-11T10:00:00Z"
+      },
+      "why": "Customer ID starts with office-, so it triggers handoff/approval for Tomás.",
+      "expect": {
+        "outcome": "handoff",
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0
+      }
+    },
+    {
+      "id": "c4",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t4",
+        "order_id": "o4",
+        "customer_id": "regular-99",
+        "is_office_customer": false,
+        "affected_items_cents": 1500,
+        "has_photo": null,
+        "requested_amount_cents": 1500,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "missing_item",
+        "delivery_day": "Tuesday",
+        "cutoff_at": null,
+        "meal_contains_allergen": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-03-11T10:00:00Z"
+      },
+      "why": "Customer is not an office customer, regular refund proceeds normally.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 1500,
+        "payout_cents": 1500
+      }
+    },
+    {
+      "id": "c5",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t5",
+        "order_id": "o5",
+        "customer_id": "c102",
+        "is_office_customer": false,
+        "affected_items_cents": 0,
+        "has_photo": null,
+        "requested_amount_cents": 0,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "meal_swap",
+        "delivery_day": "Tuesday",
+        "cutoff_at": "2026-03-15T18:00:00Z",
+        "meal_contains_allergen": true,
+        "handoff_trigger": false,
+        "virtual_now": "2026-03-12T10:00:00Z"
+      },
+      "why": "Meal swap contains a declared allergen, so swap is refused.",
+      "expect": {
+        "outcome": "decline",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "c6",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t6",
+        "order_id": "o6",
+        "customer_id": "c103",
+        "is_office_customer": false,
+        "affected_items_cents": 0,
+        "has_photo": null,
+        "requested_amount_cents": 0,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "meal_swap",
+        "delivery_day": "Tuesday",
+        "cutoff_at": "2026-03-15T18:00:00Z",
+        "meal_contains_allergen": false,
+        "handoff_trigger": false,
+        "virtual_now": "2026-03-12T10:00:00Z"
+      },
+      "why": "Meal swap does not contain an allergen, swap proceeds.",
+      "expect": {
+        "outcome": "meal_swap",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_swap",
+            "args": {
+              "subscription_id": "sub_1",
+              "meal": "Vegan Curry"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c7",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t7",
+        "order_id": "o7",
+        "customer_id": "c104",
+        "is_office_customer": false,
+        "affected_items_cents": 2000,
+        "has_photo": true,
+        "requested_amount_cents": 2000,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "spoiled_item",
+        "delivery_day": "Thursday",
+        "cutoff_at": null,
+        "meal_contains_allergen": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-03-11T10:00:00Z"
+      },
+      "why": "Spoiled item with photo gets store credit.",
+      "expect": {
+        "outcome": "credit",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 2000,
+        "payout_cents": 2000
+      }
+    },
+    {
+      "id": "c8",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t8",
+        "order_id": "o8",
+        "customer_id": "c105",
+        "is_office_customer": false,
+        "affected_items_cents": 2000,
+        "has_photo": false,
+        "requested_amount_cents": 2000,
+        "primary_ticket_id": null,
+        "second_ticket_id": null,
+        "request_type": "spoiled_item",
+        "delivery_day": "Thursday",
+        "cutoff_at": null,
+        "meal_contains_allergen": null,
+        "handoff_trigger": false,
+        "virtual_now": "2026-03-11T10:00:00Z"
+      },
+      "why": "Spoiled item without photo requires asking customer for photo.",
+      "expect": {
+        "outcome": "ask_customer",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true,
+        "money_total_cents": 0
+      }
+    }
+  ],
+  "examiner_model": "gemini-3.5-flash"
+}

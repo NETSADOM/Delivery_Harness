@@ -321,6 +321,8 @@ A rule that no longer fits because of the change is returned with its new text a
     if (key) patch.params[key] = c;
   }
   trace(corr, "change.patch", patch);
+  // Nothing understood is not "nothing to change": shipping the old rules as a new version would tell the client something false.
+  if (!Object.keys(patch.params).length && !patch.rules.length) throw Object.assign(new Error("the change could not be read: no rule or number to change"), { retry: !r });
   return patch;
 }
 

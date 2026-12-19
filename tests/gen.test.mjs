@@ -521,3 +521,19 @@ test("a model that timed out is asked last for five minutes, then in its own pla
   assert.equal(names(2000), "t-b,t-c,t-a");
   assert.equal(names(1000 + 5 * 60000 + 1), "t-a,t-b,t-c");
 });
+test("a refund that is due but whose amount is not known goes to a person, never to the payment service as 0", async () => {
+  const w = desk({ mode: "guarded-agent" }); script = agent({ money: [{ kind: "refund", amount_cents: 0 }] }, w, [{ tool: "billing_refund", args: { charge_id: "C-1", amount: 0, reason: "R1" } }]);
+  await w.send(); assert.equal(w.of("billing_refund").length, 0); assert.equal(w.of("helpdesk_set_status").at(-1).status, "with_person");
+});
+test("a change nobody could read is not shipped as a new version", async () => {
+  const mold = { params: { approval_limit_cents: 30000 }, rules: [{ id: "R2", text: "Refunds of $300 or more need approval", params: ["approval_limit_cents"] }] };
+  script = { other: { params: {}, rules: [] } };
+  await assert.rejects(M.parseChangeGeneric({ text: "Refunds over $20 need approval now", mold, corr: "c", orderId: "c" }), e => /could not be read/.test(e.message) && !e.retry);
+  script = { other: { params: { approval_limit_cents: 2000 }, rules: [] } };
+  assert.equal((await M.parseChangeGeneric({ text: "Refunds over $20 need approval now", mold, corr: "c", orderId: "c" })).params.approval_limit_cents, 2000);
+});
+test("retries take turns: never more than three at once, and one that fails lets the next one go", async () => {
+  const { inTurn } = await import("../src/harness.mjs"); let now = 0, most = 0, done = 0;
+  await Promise.allSettled(Array.from({ length: 12 }, (_, i) => inTurn(async () => { most = Math.max(most, ++now); await new Promise(r => setTimeout(r, 5)); now--; done++; if (i % 3 === 0) throw new Error("x"); })));
+  assert.equal(most, 3); assert.equal(done, 12);
+});

@@ -1,0 +1,128 @@
+{
+  "version": "1.0.0",
+  "mode": "code+agent",
+  "failing_rules": [
+    "R5",
+    "R8"
+  ],
+  "untested_actions": [],
+  "set_aside_checks": 3,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "nvidia/nemotron-3.5-lightning-30b-a3b",
+    "examiner": "gemini-3.5-flash-lite"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 10,
+    "total": 12,
+    "error": null,
+    "results": [
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R8",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R8",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      }
+    ]
+  },
+  "mutation": {
+    "planted": 8,
+    "caught": 8,
+    "mutants": [
+      {
+        "mutation": "<= -> <",
+        "caught": true
+      },
+      {
+        "mutation": " >  ->  >= ",
+        "caught": true
+      },
+      {
+        "mutation": " \\+  ->  - ",
+        "caught": true
+      },
+      {
+        "mutation": "&& -> ||",
+        "caught": true
+      },
+      {
+        "mutation": "\\b(\\d{2,})\\b -> n+1",
+        "caught": true
+      },
+      {
+        "mutation": "true -> false",
+        "caught": true
+      },
+      {
+        "mutation": "money left out",
+        "caught": true
+      },
+      {
+        "mutation": "wrong amount",
+        "caught": true
+      }
+    ]
+  },
+  "action_coverage": {
+    "checked": [
+      "kitchen_file_packing_report"
+    ],
+    "unchecked": []
+  },
+  "at": "2026-12-19T21:18:53.720Z"
+}

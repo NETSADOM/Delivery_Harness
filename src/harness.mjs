@@ -291,11 +291,18 @@ export const tools = {
 const WORK_MS = Number(env.CHANGE_WORK_MS ?? 30000);  // left of the deadline for the work itself after waiting for a change
 const HOLD_MS = 12 * 60000;                           // a change that takes longer than this is not waited for
 
+// Retries take turns, three at a time: when models or services are short, hundreds of cases retried together use up what the new ones need.
+const RETRIES = 3, queue = []; let retrying = 0;
+export async function inTurn(work) {
+  if (retrying >= RETRIES) await new Promise(go => queue.push(go)); else retrying++;
+  try { return await work(); } finally { const next = queue.shift(); if (next) next(); else retrying--; }
+}
+
 /** A delivery that failed part-way is finished in the background. Every side effect is keyed, so a retry is safe. */
 function retryLater(desk, a, attempt) {
   if (attempt > 12) { trace(a.request_id, "deliver.gave_up", {}); // never left lying: a person gets it
     desk.giveUp?.(a, { corr: a.request_id }).catch(e => trace(a.request_id, "deliver.give_up_error", { error: e.message })); return; }
-  setTimeout(() => desk.deliver(a, { corr: a.request_id })
+  setTimeout(() => inTurn(() => desk.deliver(a, { corr: a.request_id }))
     .then(r => trace(a.request_id, "deliver.retry_done", { attempt, r }))
     .catch(e => { trace(a.request_id, "deliver.retry_error", { attempt, error: e.message }); if (!e.ended) retryLater(desk, a, attempt + 1); }), Math.min(90000, 15000 * attempt)); // about 15 minutes in all: an outage can last that long
 }
