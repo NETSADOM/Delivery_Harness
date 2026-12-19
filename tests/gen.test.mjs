@@ -512,3 +512,12 @@ test("an approval is asked for with an approval tool, also when the mold names a
     mold: { format: "mold/v1", params: {}, reply: {}, notices: null, rules, kinds: [], approval: { limit_cents: 20000, inclusive: true, channel: "money", tool: "payments_refund", rule: "Q2" }, facts: [{ name: "customer_id", type: "string", description: "" }, { name: "affected_items_cents", type: "integer", description: "" }] } });
   await w.send("K-40"); assert.equal(w.of("teamchat_request_approval").length, 1); assert.equal(w.of("payments_refund").length, 0);
 });
+
+test("a model that timed out is asked last for five minutes, then in its own place again", async () => {
+  const { slowLast, markSlow } = await import("../src/infra.mjs");
+  const chain = [{ model: "t-a" }, { model: "t-b" }, { model: "t-c" }], names = at => slowLast(chain, at).map(p => p.model).join();
+  assert.equal(names(1000), "t-a,t-b,t-c");
+  markSlow("t-a", 1000);
+  assert.equal(names(2000), "t-b,t-c,t-a");
+  assert.equal(names(1000 + 5 * 60000 + 1), "t-a,t-b,t-c");
+});

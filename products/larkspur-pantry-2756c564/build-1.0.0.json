@@ -1,0 +1,259 @@
+{
+  "version": "1.0.0",
+  "mode": "code+agent",
+  "failing_rules": [
+    "R1"
+  ],
+  "untested_actions": [
+    "kitchen_file_packing_report"
+  ],
+  "set_aside_checks": 0,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "anthropic/claude-sonnet-5.5",
+    "examiner": "openai/gpt-6.1-terra"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 19,
+    "total": 20,
+    "error": null,
+    "results": [
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R2,R4,R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R2,R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R3,R9",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R10",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R9",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R9",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R11",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R11",
+        "runs": 3,
+        "pass": true
+      }
+    ]
+  },
+  "mutation": {
+    "planted": 29,
+    "caught": 29,
+    "mutants": [
+      {
+        "mutation": ">= -> >",
+        "caught": true
+      },
+      {
+        "mutation": "<= -> <",
+        "caught": true
+      },
+      {
+        "mutation": " >  ->  >= ",
+        "caught": true
+      },
+      {
+        "mutation": " \\+  ->  - ",
+        "caught": true
+      },
+      {
+        "mutation": "&& -> ||",
+        "caught": true
+      },
+      {
+        "mutation": "\\b(\\d{2,})\\b -> n+1",
+        "caught": true
+      },
+      {
+        "mutation": "true -> false",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "money left out",
+        "caught": true
+      },
+      {
+        "mutation": "wrong amount",
+        "caught": true
+      }
+    ]
+  },
+  "action_coverage": {
+    "checked": [
+      "orders_update_address",
+      "subscription_cancel",
+      "subscription_pause",
+      "subscription_skip",
+      "subscription_swap"
+    ],
+    "unchecked": [
+      "kitchen_file_packing_report"
+    ]
+  },
+  "at": "2026-12-19T13:19:32.160Z"
+}

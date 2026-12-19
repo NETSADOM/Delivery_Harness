@@ -40,6 +40,7 @@ npm run e2e:nollm             # the same with models switched off (keyword reade
 npm run e2e:relay             # through a fake relay
 npm run test:resume           # a delivery cut off by a restart finishes once
 npm run test:connection       # an order survives dropped connections; a second run of the same scenario starts clean
+npm run test:changeover       # tickets that arrive while a change is being shipped follow the new rules
 npm run test:gen              # the generic gate and app with scripted models: wrong actions, wrong money, approvals, restarts (free, repeatable)
 npm run e2e:generic           # generic path, real models: an unseen client (tests/fake-client.mjs, "Kestrel Fitness")
 npm run e2e:clinic            # generic path, real models: a client with no money at all (tests/fake-clinic.mjs, a vet's appointment desk)
@@ -55,6 +56,8 @@ npm run trace -- <id>         # follow one delivery or order through every step
 | `ledger/<run>.csv` | every model call and stage run: product, order, stage, harness, model, tokens, cost, time, outcome, commit, run | `scripts/export.mjs` from the run database |
 | `conversations/` | every question asked during discovery, and the reply | `scripts/export.mjs` |
 | `deliveries/<run>.csv` | every delivery: request id, kind, version that served it, status, time to answer | `scripts/export.mjs` |
+| `molds/` | the rules of every released version, with who said each one | `scripts/export.mjs` |
+| `products/<name>/` | a copy of what the product and checks repositories hold: mold, checks, gate record, issues, commits; `TRACE.md` links them and `CHECKS.md` shows which rule each check covers | `scripts/export-products.mjs` |
 | `RELEASES.md` | every release: product, version, commit, time, run, gate | `scripts/export.mjs` |
 | `RESULTS.figures.md` | per-stage, per-change and per-delivery cost and time; model calls by outcome | `scripts/export.mjs` |
 | `evidence/` | rehearsal logs, test logs, the builder benchmark, service errors per minute, scores | the tests and scripts named in each file |

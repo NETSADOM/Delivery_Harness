@@ -190,6 +190,10 @@ const NV = (model, price) => ({ name: "nvidia", url: "https://integrate.api.nvid
 // The strong Gemini models allow 20 calls a day each, Flash-Lite 500, NVIDIA 40 a minute: the scarce ones are kept for the rules, the code and the cases that
 // move money, and a model that says its day is used up is not asked again before tomorrow.
 const spent = new Map();
+// A model that gave no answer in time is asked last for five minutes: otherwise every ticket waits for it again.
+const slow = new Map(), SLOW_MS = 5 * 60000;
+export const slowLast = (chain, at = Date.now()) => [...chain.filter(p => !(slow.get(p.model) > at)), ...chain.filter(p => slow.get(p.model) > at)];
+export const markSlow = (model, at = Date.now()) => slow.set(model, at + SLOW_MS);
 const dayUsed = text => /per day/i.test(text);
 function freeChain(prefer, stage) {
   const flash = m => GEM(m, [0.5e-6, 3e-6], "low"), f37 = flash("gemini-3.7-flash"), f36 = flash("gemini-3.6-flash"), f35 = flash("gemini-3.5-flash"), f3 = flash("gemini-3-flash-preview"), lite = GEM(env.LLM_MODEL ?? "gemini-3.1-flash-lite", [0.25e-6, 1.5e-6]),
@@ -200,7 +204,7 @@ function freeChain(prefer, stage) {
     : prefer === "alt" ? [nemo, lite, lite35] : prefer === "strong" || prefer === "reader" ? [lite35, lite, qwen, nemo]
     : stage === "app.gather" ? [nemo, qwen, lite] : stage === "app.third_opinion" ? [lite, qwen, nemo] : [qwen, lite, nemo, lite35];
   const today = now().slice(0, 10), fresh = chain.filter(p => p.key && !(env.LLM_SAVE_FLASH === "1" && /flash(-preview)?$/.test(p.model)) /* rehearsals leave the 20-a-day models alone */ && spent.get(p.model) !== today);
-  return fresh.length ? fresh : chain.filter(p => p.key);
+  return slowLast(fresh.length ? fresh : chain.filter(p => p.key));
 }
 const WAIT = Number(env.LLM_WAIT_SCALE ?? 1); // tests shorten the pauses between attempts
 let active = 0; const waiters = [];
@@ -234,6 +238,7 @@ export async function llmCall(system, user, { ref = "", stage = "llm", product =
   const first = router(prefer);
   if (first && first.model !== avoid) { providers.unshift(first); if (building) timeoutMs = Math.max(timeoutMs, 110000); } // a better model takes longer over a long answer
   if (free && (building || prefer === "examiner")) { timeoutMs = 60000; } // a free model that takes longer is stuck in a queue: the next one is asked
+  if (free && /^app\./.test(stage)) timeoutMs = Math.min(timeoutMs, 15000); // a customer is waiting: the models that work answer in 1 to 4 seconds
   await slot();
   try {
     for (let round = 0; Date.now() < until; round++) {
@@ -256,7 +261,8 @@ export async function llmCall(system, user, { ref = "", stage = "llm", product =
           if (json) { const m = content.match(/\{[\s\S]*\}/); try { parsed = m ? JSON.parse(m[0]) : null; } catch { parsed = null; } ok = !!parsed; }
           ledger({ stage, order_id: ref, product_id: product, harness: p.name, model: p.model, tokens_in: u.prompt_tokens, tokens_out: u.completion_tokens, cost_usd: p.name === "openrouter" && Number.isFinite(u.cost) ? u.cost : (u.prompt_tokens ?? 0) * p.price[0] + (u.completion_tokens ?? 0) * p.price[1], ms: Date.now() - t0, outcome: ok ? "ok" : "unparseable", ref });
           if (ok) return { content, parsed, model: p.model, provider: p.name };
-        } catch (e) { ledger({ stage, order_id: ref, product_id: product, harness: p.name, model: p.model, ms: Date.now() - t0, outcome: `error ${e.name}`, ref }); }
+        } catch (e) { if (free && e.name === "TimeoutError") { markSlow(p.model); trace("llm", "llm.slow", { model: p.model, ms: Date.now() - t0 }); }
+          ledger({ stage, order_id: ref, product_id: product, harness: p.name, model: p.model, ms: Date.now() - t0, outcome: `error ${e.name}`, ref }); }
       }
       await sleep(WAIT * Math.min(8000, 1500 * 2 ** round));
     }

@@ -17,7 +17,7 @@ Each claim names the file or test that shows it. Anything the harness does **not
 | Claim | Evidence |
 |---|---|
 | People are interviewed in rounds: each round's questions are written from the answers so far, one topic per question, and everybody is asked about approvals (since the afternoon of 19 Dec; run 01a28e70 used a list written in advance) | `src/discovery.mjs`, `src/gen/mold.mjs` (`planRound`); `tests/gen.test.mjs` |
-| Each rule in the mold names who said it (person and quote); anything nobody said is a marked default with a reason | `src/gen/mold.mjs` (`MOLD_SPEC`, `normalizeMold`); `mold.json` in each product repo; release notes (`releaseNotes`) |
+| Each rule in the mold names who said it (person and quote); anything nobody said is a marked default with a reason | `src/gen/mold.mjs` (`MOLD_SPEC`, `normalizeMold`); `molds/` and `products/*/mold-*.json`; release notes (`releaseNotes`) |
 | The facts list covers every rule input: a second pass adds what's missing, and plumbing and parameters are removed from it | `src/gen/mold.mjs` (`auditFacts`) |
 
 ## Building and checking
@@ -25,9 +25,11 @@ Each claim names the file or test that shows it. Anything the harness does **not
 | Claim | Evidence |
 |---|---|
 | The builder sees only the mold. The examiner writes checks on a different model, and they are stored in a separate checks repo | `src/gen/build.mjs` (`implement`, `examine`); `src/gen/pipeline.mjs`; the `<product>-checks` repo |
+| Every released version can be traced to its issue, commit, run and models | `src/gen/repo.mjs`; `products/*/TRACE.md`, `products/*/issues.json`, `RELEASES.md` |
+| Which rules the checks cover, and which have none, is listed per version | `products/*/CHECKS.md` |
 | On a failure the builder is told only rule ids, never a check's facts or expected values | `src/gen/build.mjs` (`buildVersion`: `feedback`) |
 | The gate compares the exact actions the code decides (tool and arguments), not only the money | `src/gen/actions.mjs` (`compareActions`), `src/gen/build.mjs` (`judge`, `actionCoverage`); `tests/gen.test.mjs` |
-| Money and action checks run 3 times; mutation testing plants logic, action and money bugs and records how many the checks catch | `src/gen/build.mjs` (`runChecks`, `mutate`); `build/<version>.json` in each product repo; ledger rows `evaluate.mutation` |
+| Money and action checks run 3 times; mutation testing plants logic, action and money bugs and records how many the checks catch | `src/gen/build.mjs` (`runChecks`, `mutate`); `products/*/build-*.json`; ledger rows `evaluate.mutation` |
 | Code that reads undeclared facts is rejected | `src/gen/build.mjs` (`undeclaredFacts`) |
 | Checks the referee rules wrong are set aside (at most a third of them) and recorded, not silently dropped | `src/gen/build.mjs` (`adjudicate`); `set-aside.json` in the checks repo; ledger rows `evaluate.gate` |
 
@@ -42,8 +44,9 @@ Each claim names the file or test that shows it. Anything the harness does **not
 | Each approval rule uses its own channel; when two apply, both are needed | `src/gen/app.mjs` (`routesFor`); `tests/gen.test.mjs` |
 | A scheduled job makes its call, or fails and is retried; it is not reported as done otherwise (since the afternoon of 19 Dec, see gap 13) | `src/gen/app.mjs` (`jobTools`, `jobCalls`); `tests/gen.test.mjs` |
 | A delivery cut off by a restart finishes once | `tests/resume.mjs` |
-| Changes go live blue-green: the new version starts beside the old, the switch happens while traffic continues, and each answer names the version that served it | `src/harness.mjs`, `src/gen/pipeline.mjs` (`shipGenericChange`); `deliveries/*.csv` (`served_by_version`) |
-| Every model call is a ledger row with stage, model, tokens, cost, time and outcome; stage rows carry their commit and run | `src/infra.mjs` (`ledger`, `llmCall`); `ledger/*.csv` |
+| Changes go live blue-green: the new version starts beside the old, the switch happens while traffic continues, and each answer names the version that served it | `src/harness.mjs`, `src/gen/pipeline.mjs` (`shipGenericChange`); `deliveries/*.csv` (`served_by_version`), `evidence/change-over/` |
+| A ticket opened after a change is never answered by the old version while the change ships, unless the change fails or takes more than 12 minutes (since the evening of 19 Dec, see gap 20) | `src/harness.mjs` (`deliver`); `tests/change-over.mjs` |
+| Every model call is a ledger row with stage, model, tokens, cost, time and outcome; rows carry their run and, for building, the released commit | `src/infra.mjs` (`ledger`, `llmCall`); `ledger/*.csv` |
 | A budget stop and a kill switch | `src/infra.mjs` (`modelsAllowed`) |
 
 ## Gaps (disclosed)
@@ -67,6 +70,10 @@ Each claim names the file or test that shows it. Anything the harness does **not
 17. **A default that is ours, not the client's.** If nobody says what happens to an order that never arrived, the mold assumes it is paid back in full, fees included. It is marked as a default, but it is an assumption about the client's money.
 18. **No finished version was shown to the client's people for approval** before it went live. The contract has no step for it and we did not add one.
 19. **Free models have daily limits.** When they are used up, weaker models take over and more cases go to a person. After a service outage longer than about 15 minutes, a case stays deferred and is not picked up again by itself.
+20. **In run 01a28e70, nine tickets were answered under the old rules after the change was ordered.** They were meant to wait for the new version, but the wait was about one second and the build took 82 seconds (`evidence/change-over/friday-run2.csv`: `waited_for_change` yes, `served_by_version` 1.0.0). Fixed and tested since.
+21. **The harness's own identity covers the commits only.** They are made by `halden-factory-bot`. The repositories and issues are created through the GitHub CLI signed in with the trainee's account, so GitHub shows that account as their creator (`products/*/issues.json`). The issues were left open after the release.
+22. **The packing report rule (R8) had no check in version 1.0.0**, and that is the rule behind gap 13 (`products/larkspur-pantry-2756c564/CHECKS.md`).
+23. **The commit on building rows in the ledger is the released commit of that version**, also on the rows of the mold, which has an earlier commit of its own (`products/*/TRACE.md`). Where a model call had no run recorded, `scripts/export.mjs` fills it in from the order.
 
 ## Note to a client
 

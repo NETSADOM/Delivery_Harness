@@ -24,11 +24,12 @@ The four contract tools are written once and reached by relay (how every ranked 
 | Looking up, wording | Nemotron 30B, Qwen4 35B | Claude Haiku 5.5 | Many calls, low risk; plain code checks the result |
 | Gate, planted bugs, deploy, guards | none | none | Plain code, so repeatable |
 
-Each free model has its own daily limit, so work is spread over several and a model whose day is used up is skipped. The benchmark behind the choice is in `evidence/builder-benchmark/`. Every model call is a `ledger` row with stage, model, tokens, cost, time, outcome and commit. Model calls stop at 90% of the budget or when a `KILL` file appears.
+Each free model has its own daily limit, so work is spread over several and a model whose day is used up is skipped. A live call waits 15 seconds at most, and a model that gave no answer in time is asked last for five minutes. The benchmark behind the choice is in `evidence/builder-benchmark/`. Every model call is a `ledger` row with stage, model, tokens, cost, time, outcome and commit. Model calls stop at 90% of the budget or when a `KILL` file appears.
 
 ## Where the checks live, and how the builder is kept from them
 
-- The examiner writes its checks from the mold, into a **separate repository** (`<product>-checks`).
+- The examiner writes its checks from the mold, into a **separate repository** (`<product>-checks`). After a run they are copied here: `products/<name>/checks-<version>.json`, and `CHECKS.md` there lists which rule each check covers and which failed.
+- **Examiner configuration:** its instructions are in `examineOnce` (`src/gen/build.mjs`) and its models in `freeChain` (`src/infra.mjs`). It sees only the mold, must write at least two cases per rule with the exact limits, gives at most 20 cases per call, and is asked again for rules and actions that have none. Rules about scheduled jobs, retries and reply wording get no check, because `decide()` does not handle them.
 - The builder's function receives the mold and nothing else. When the gate fails it is told **only the rule ids**, never a check's facts or expected answer.
 - The generated app is a pure function, `decide(facts, params)`. The gate compares its exact actions and money with the checks, runs them 3 times, and rejects code that reads undeclared facts.
 - Planted bugs (wrong comparisons, missing or doubled actions, wrong money) measure how strong the checks are. The result is recorded in `build/<version>.json`, not enforced.
@@ -48,6 +49,6 @@ Each delivery: look up the records → read the ticket into facts → decide →
 
 ## Deployment and changes (`src/gen/pipeline.mjs`)
 
-Each product has a map of versions and a pointer to the live one. A change is parsed into new numbers and rule texts, opened as an issue, built, checked and committed. The new version starts beside the old one, its health is checked, and the pointer moves. Work in progress finishes on the old version; tickets opened after the change's time wait for the new one. Both versions share one store, so a switch cannot pay twice. They run in one process, not in separate containers.
+The harness creates each product's repository, issues and commits (`src/gen/repo.mjs`); `products/<name>/TRACE.md` links each version to its issue, commit, run and models. Each product has a map of versions and a pointer to the live one. A change is parsed into new numbers and rule texts, opened as an issue, built, checked and committed. The new version starts beside the old one, its health is checked, and the pointer moves. Work in progress finishes on the old version. A ticket opened after the change's time waits for the switch. If it is not live 30 seconds before the ticket's deadline, the ticket is accepted as deferred and the new version finishes it (`deliver` in `src/harness.mjs`, `tests/change-over.mjs`). Until the evening of 19 December the wait was about one second (CLAIMS, gap 20). Both versions share one store, so a switch cannot pay twice. They run in one process, not in separate containers.
 
 Halden Trail (Wednesday) still uses its hand-written desk in `src/app/`. Every other client goes through the path above.

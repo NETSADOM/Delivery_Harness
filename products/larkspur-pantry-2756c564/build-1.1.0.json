@@ -1,0 +1,184 @@
+{
+  "version": "1.1.0",
+  "mode": "guarded-agent",
+  "failing_rules": [],
+  "untested_actions": [],
+  "set_aside_checks": 0,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "gemini-3.5-flash-lite",
+    "examiner": "gemini-3.1-flash-lite"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 8,
+    "total": 30,
+    "error": null,
+    "results": [
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2, R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2, R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R8",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R9",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R10",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R11",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R5, R11",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R9",
+        "runs": 3,
+        "pass": true
+      }
+    ]
+  },
+  "mutation": null,
+  "action_coverage": {
+    "checked": [
+      "kitchen_file_packing_report",
+      "subscription_skip"
+    ],
+    "unchecked": [
+      "orders_update_address",
+      "subscription_cancel",
+      "subscription_pause",
+      "subscription_swap"
+    ]
+  },
+  "at": "2026-12-19T13:37:37.519Z"
+}

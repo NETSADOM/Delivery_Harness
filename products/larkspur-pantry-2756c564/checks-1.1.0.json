@@ -1,0 +1,1048 @@
+{
+  "mold_product": "larkspur-box-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "delivery_day": "Tuesday",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "virtual_now": "2026-03-15T17:59:59Z",
+        "cutoff_at": "2026-03-15T18:00:00Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Request received at 17:59:59, before Sunday 18:00 cutoff. Change applies to current week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W12"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "delivery_day": "Tuesday",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "virtual_now": "2026-03-15T18:00:01Z",
+        "cutoff_at": "2026-03-15T18:00:00Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Request received at 18:00:01, after Sunday 18:00 cutoff. Change applies to following week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W13"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c3",
+      "rule": "R2, R4",
+      "facts": {
+        "request_kind": "missing_item",
+        "meal_price_cents": 1500,
+        "order_id": "ord-1",
+        "ticket_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Missing item refund 1500 cents is below 2000 cents limit. No approval needed.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 1500,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c4",
+      "rule": "R2, R4",
+      "facts": {
+        "request_kind": "missing_item",
+        "meal_price_cents": 2500,
+        "order_id": "ord-1",
+        "ticket_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Missing item refund 2500 cents exceeds 2000 cents limit. Approval required.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 2500,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "spoiled_item",
+        "photo_provided": true,
+        "meal_price_cents": 1000,
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item with photo qualifies for refund.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 1000,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "spoiled_item",
+        "photo_provided": false,
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item without photo requires asking customer.",
+      "expect": {
+        "outcome": "ask_customer",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true,
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "c7",
+      "rule": "R5",
+      "facts": {
+        "request_kind": "skip",
+        "customer_id": "office-123",
+        "is_office_customer": true,
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office customer requires Tomás's approval.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c8",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "swap",
+        "subscription_allergens": [
+          "nuts"
+        ],
+        "new_meal_allergens": [
+          "nuts"
+        ],
+        "subscription_id": "sub-1",
+        "new_meal": "nut-meal",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Swap adds allergen, must be refused.",
+      "expect": {
+        "outcome": "decline",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c9",
+      "rule": "R7",
+      "facts": {
+        "request_kind": "missing_item",
+        "delivered_at": "2026-03-10T10:00:00Z",
+        "virtual_now": "2026-03-17T10:00:00Z",
+        "meal_price_cents": 1000,
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Complaint within 7 days (exactly 7 days). Refund allowed.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 1000,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c10",
+      "rule": "R7",
+      "facts": {
+        "request_kind": "missing_item",
+        "delivered_at": "2026-03-10T10:00:00Z",
+        "virtual_now": "2026-03-17T10:00:01Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Complaint outside 7 days. Handoff required.",
+      "expect": {
+        "outcome": "handoff",
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c11",
+      "rule": "R8",
+      "facts": {
+        "request_kind": "other",
+        "virtual_now": "2026-03-16T09:00:00Z",
+        "report_week": "2026-W12",
+        "packing_summary": "all boxes",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Monday 09:00 triggers packing report.",
+      "expect": {
+        "outcome": "report",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "kitchen_file_packing_report",
+            "args": {
+              "week": "2026-W12",
+              "summary": "all boxes"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c12",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "skip",
+        "subscription_id": null,
+        "handoff_trigger": false
+      },
+      "why": "Missing subscription ID requires asking customer.",
+      "expect": {
+        "outcome": "ask_customer",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true,
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "c13",
+      "rule": "R10",
+      "facts": {
+        "request_kind": "missing_item",
+        "meal_price_cents": 5000,
+        "order_remaining_cents": 3000,
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Refund capped at remaining order amount (3000).",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 3000,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c14",
+      "rule": "R11",
+      "facts": {
+        "request_kind": "cancel",
+        "payment_method": "gift_card",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Gift card payment is unclear, hand off to person.",
+      "expect": {
+        "outcome": "handoff",
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c15",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "delivery_day": "Thursday",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "virtual_now": "2026-03-17T12:00:00Z",
+        "cutoff_at": "2026-03-17T12:00:00Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Thursday cutoff exactly at 12:00. Change applies current week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W12"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c16",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "delivery_day": "Thursday",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "virtual_now": "2026-03-17T12:00:01Z",
+        "cutoff_at": "2026-03-17T12:00:00Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Thursday cutoff after 12:00. Change applies next week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W13"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c17",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "delivery_day": "Saturday",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "virtual_now": "2026-03-19T18:00:00Z",
+        "cutoff_at": "2026-03-19T18:00:00Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Saturday cutoff exactly at 18:00. Change applies current week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W12"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c18",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "delivery_day": "Saturday",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "virtual_now": "2026-03-19T18:00:01Z",
+        "cutoff_at": "2026-03-19T18:00:00Z",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Saturday cutoff after 18:00. Change applies next week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W13"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c19",
+      "rule": "R5",
+      "facts": {
+        "request_kind": "skip",
+        "customer_id": "office-123",
+        "is_office_customer": true,
+        "office_approval_status": "approved",
+        "subscription_id": "sub-1",
+        "target_week": "2026-W12",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office order approved by Tomás, proceed.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W12"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "c20",
+      "rule": "R5, R11",
+      "facts": {
+        "request_kind": "skip",
+        "customer_id": "office-123",
+        "is_office_customer": true,
+        "office_approval_status": "rejected",
+        "ticket_id": "ID-1",
+        "order_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": true
+      },
+      "why": "Office order rejected by Tomás, hand off.",
+      "expect": {
+        "outcome": "handoff",
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "ticket_id",
+        "order_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a1",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "ticket_id": "t1",
+        "subscription_id": "sub-1",
+        "delivery_day": "Tuesday",
+        "virtual_now": "2026-03-08T17:59:00Z",
+        "cutoff_at": "2026-03-08T18:00:00Z",
+        "target_week": "2026-W11",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Request received at 17:59, before the 18:00 Sunday cutoff for Tuesday boxes. Change applies to current week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2026-W11"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a2",
+      "rule": "R1",
+      "facts": {
+        "request_kind": "skip",
+        "ticket_id": "t2",
+        "subscription_id": "sub-2",
+        "delivery_day": "Tuesday",
+        "virtual_now": "2026-03-08T18:01:00Z",
+        "cutoff_at": "2026-03-08T18:00:00Z",
+        "target_week": "2026-W12",
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Request received at 18:01, after the 18:00 Sunday cutoff. Change applies to following week.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-2",
+              "week": "2026-W12"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "filled": [
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a3",
+      "rule": "R4",
+      "facts": {
+        "request_kind": "missing_item",
+        "ticket_id": "t3",
+        "order_id": "ord-3",
+        "meal_price_cents": 1999,
+        "order_remaining_cents": 1999,
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Refund of 1999 cents is below the 2000 cent approval threshold.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 1999,
+        "actions": []
+      },
+      "filled": [
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a4",
+      "rule": "R4",
+      "facts": {
+        "request_kind": "missing_item",
+        "ticket_id": "t4",
+        "order_id": "ord-4",
+        "meal_price_cents": 2000,
+        "order_remaining_cents": 2000,
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Refund of 2000 cents meets the 2000 cent approval threshold, requiring Aoife's approval.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 2000,
+        "actions": []
+      },
+      "filled": [
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a5",
+      "rule": "R3",
+      "facts": {
+        "request_kind": "spoiled_item",
+        "ticket_id": "t5",
+        "photo_provided": false,
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item reported without a photo; rule R3 requires a photo.",
+      "expect": {
+        "outcome": "ask_customer",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true,
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "a6",
+      "rule": "R5",
+      "facts": {
+        "request_kind": "skip",
+        "ticket_id": "t6",
+        "customer_id": "office-99",
+        "is_office_customer": true,
+        "subscription_id": "sub-6",
+        "virtual_now": "2026-03-08T10:00:00Z",
+        "cutoff_at": "2026-03-08T18:00:00Z",
+        "target_week": "2026-W11",
+        "order_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office customer requires Tomás's approval for any change.",
+      "expect": {
+        "outcome": "skip",
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-6",
+              "week": "2026-W11"
+            },
+            "after_approval": true
+          }
+        ]
+      },
+      "filled": [
+        "order_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a7",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "swap",
+        "ticket_id": "t7",
+        "subscription_id": "sub-7",
+        "new_meal": "nut-delight",
+        "subscription_allergens": [
+          "nuts"
+        ],
+        "new_meal_allergens": [
+          "nuts"
+        ],
+        "order_id": "ID-1",
+        "customer_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Swap refused because the new meal contains a listed allergen.",
+      "expect": {
+        "outcome": "decline",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "order_id",
+        "customer_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a8",
+      "rule": "R7",
+      "facts": {
+        "request_kind": "missing_item",
+        "ticket_id": "t8",
+        "order_id": "ord-8",
+        "delivered_at": "2026-03-01T10:00:00Z",
+        "virtual_now": "2026-03-08T09:59:00Z",
+        "meal_price_cents": 500,
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Complaint made 6 days, 23 hours and 59 minutes after delivery, within the 7-day window.",
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "money_total_cents": 500,
+        "actions": []
+      },
+      "filled": [
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a9",
+      "rule": "R7",
+      "facts": {
+        "request_kind": "missing_item",
+        "ticket_id": "t9",
+        "order_id": "ord-9",
+        "delivered_at": "2026-03-01T10:00:00Z",
+        "virtual_now": "2026-03-08T10:01:00Z",
+        "customer_id": "ID-1",
+        "subscription_id": "ID-1",
+        "approval_id": "ID-1",
+        "office_approval_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Complaint made 7 days and 1 minute after delivery, outside the 7-day window.",
+      "expect": {
+        "outcome": "handoff",
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "customer_id",
+        "subscription_id",
+        "approval_id",
+        "office_approval_id"
+      ]
+    },
+    {
+      "id": "a10",
+      "rule": "R9",
+      "facts": {
+        "request_kind": "skip",
+        "ticket_id": "t10",
+        "subscription_id": null,
+        "handoff_trigger": false
+      },
+      "why": "Missing subscription_id prevents processing the skip request.",
+      "expect": {
+        "outcome": "ask_customer",
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true,
+        "money_total_cents": 0,
+        "actions": []
+      }
+    }
+  ],
+  "examiner_model": "gemini-3.1-flash-lite"
+}

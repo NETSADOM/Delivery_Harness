@@ -1,0 +1,89 @@
+{
+  "product": "halden-refund-desk",
+  "client": null,
+  "version": 1,
+  "orderId": "halden-order-1",
+  "request": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
+  "settings": {
+    "approvalChannel": "refund-approvals",
+    "signoff": "Halden Trail Support",
+    "mode": "test"
+  },
+  "policies": [
+    {
+      "id": "returns-v1",
+      "fullWindowDays": 30,
+      "holiday": null,
+      "lateWindowEndDay": 60,
+      "defectCoverDays": 365,
+      "labelFeeCents": 800,
+      "incompleteDeductPct": 15,
+      "approvalLimitCents": 25000,
+      "creditBonusPct": 0,
+      "bonusExemptFromCap": true,
+      "handoffReturnsOver": 3,
+      "giftDefectAsCredit": true,
+      "approvalAppliesToCredit": true,
+      "effectiveFrom": null
+    }
+  ],
+  "decisions": [
+    {
+      "key": "approvalLimitCents",
+      "value": 25000,
+      "source": "answer",
+      "evidence": "Any single refund or credit above $250 needs approval"
+    },
+    {
+      "key": "labelFeeCents",
+      "value": 800,
+      "source": "answer",
+      "evidence": "Otherwise the shipping fee is not refunded and an $8 label fee is deducted"
+    },
+    {
+      "key": "fullWindowDays",
+      "value": 30,
+      "source": "answer",
+      "evidence": "the return window is 30 days from delivery"
+    },
+    {
+      "key": "lateWindowEndDay",
+      "value": 60,
+      "source": "answer",
+      "evidence": "unused items returned on days 31–60 can get store credit or an exchange"
+    },
+    {
+      "key": "defectCoverDays",
+      "value": 365,
+      "source": "answer",
+      "evidence": "covered for one year from delivery"
+    },
+    {
+      "key": "handoffReturnsOver",
+      "value": 3,
+      "source": "answer",
+      "evidence": "more than 3 returns by the same customer in the last 90 days should come to my team"
+    },
+    {
+      "key": "bonusExemptFromCap",
+      "value": true,
+      "source": "answer",
+      "evidence": null
+    },
+    {
+      "key": "approvalAppliesToCredit",
+      "value": true,
+      "source": "answer",
+      "evidence": null
+    },
+    {
+      "key": "giftDefectAsCredit",
+      "value": true,
+      "source": "answer",
+      "evidence": null
+    }
+  ],
+  "notes": [],
+  "success": "At least 70% of routine tickets closed without a person; zero refunds that break the policy.",
+  "modelUse": "One model call per ticket to read the customer's words into fields. Dates, amounts, eligibility and approvals are plain code."
+}

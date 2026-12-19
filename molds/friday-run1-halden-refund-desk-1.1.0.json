@@ -1,0 +1,133 @@
+{
+  "product": "halden-refund-desk",
+  "client": null,
+  "version": 2,
+  "orderId": "halden-order-1",
+  "request": "We sell outdoor gear online and get about 400 return and refund requests a week. We want software that reads each request, checks the order, applies our returns policy, refunds or offers credit or an exchange, asks the customer when something is missing, and passes the odd ones to my team. Any refund over our approval limit needs one of us to approve it in our team chat first. Every decision should say which part of the policy it rests on. We measure success by how many routine tickets close without my team touching them, with zero refunds that break the policy.",
+  "settings": {
+    "approvalChannel": "refund-approvals",
+    "signoff": "Halden Trail Support",
+    "mode": "test"
+  },
+  "policies": [
+    {
+      "id": "returns-v1",
+      "fullWindowDays": 30,
+      "holiday": null,
+      "lateWindowEndDay": 60,
+      "defectCoverDays": 365,
+      "labelFeeCents": 800,
+      "incompleteDeductPct": 15,
+      "approvalLimitCents": 25000,
+      "creditBonusPct": 0,
+      "bonusExemptFromCap": true,
+      "handoffReturnsOver": 3,
+      "giftDefectAsCredit": true,
+      "approvalAppliesToCredit": true,
+      "effectiveFrom": null
+    },
+    {
+      "id": "returns-v2",
+      "fullWindowDays": 30,
+      "holiday": {
+        "from": "11-15",
+        "to": "12-31",
+        "days": 45
+      },
+      "lateWindowEndDay": 60,
+      "defectCoverDays": 365,
+      "labelFeeCents": 800,
+      "incompleteDeductPct": 15,
+      "approvalLimitCents": 15000,
+      "creditBonusPct": 10,
+      "bonusExemptFromCap": true,
+      "handoffReturnsOver": 3,
+      "giftDefectAsCredit": true,
+      "approvalAppliesToCredit": true,
+      "effectiveFrom": "2026-12-14T20:00:00Z"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "approvalLimitCents",
+      "value": 25000,
+      "source": "answer",
+      "evidence": "Any single refund or credit above $250 waits for approval"
+    },
+    {
+      "key": "labelFeeCents",
+      "value": 800,
+      "source": "answer",
+      "evidence": "an $8 label fee is deducted once per return"
+    },
+    {
+      "key": "fullWindowDays",
+      "value": 30,
+      "source": "answer",
+      "evidence": "returned within 30 days of delivery get a full refund"
+    },
+    {
+      "key": "lateWindowEndDay",
+      "value": 60,
+      "source": "answer",
+      "evidence": "After day 60, no return"
+    },
+    {
+      "key": "defectCoverDays",
+      "value": 365,
+      "source": "answer",
+      "evidence": "covered for 1 year from delivery"
+    },
+    {
+      "key": "handoffReturnsOver",
+      "value": 3,
+      "source": "default"
+    },
+    {
+      "key": "bonusExemptFromCap",
+      "value": true,
+      "source": "default"
+    },
+    {
+      "key": "approvalAppliesToCredit",
+      "value": true,
+      "source": "default"
+    },
+    {
+      "key": "giftDefectAsCredit",
+      "value": true,
+      "source": "default"
+    }
+  ],
+  "notes": [
+    "Use idempotency keys for all money calls",
+    "Retry 503 errors with the same idempotency key",
+    "Pass injury, safety, legal, dispute, or >3 returns in 90 days to team",
+    "Test mode only",
+    "Defects: offer replacement first, then refund",
+    "Late returns (31-60 days): store credit or exchange only",
+    "Final sale items: no return unless defective",
+    "Gifts: store credit only",
+    "Missing order info: ask customer, take no action",
+    "Kits: refund based on proportional list price"
+  ],
+  "success": "At least 70% of routine tickets closed without a person; zero refunds that break the policy.",
+  "modelUse": "One model call per ticket to read the customer's words into fields. Dates, amounts, eligibility and approvals are plain code.",
+  "changes": [
+    {
+      "order": "halden-change-1",
+      "text": "Our holiday returns policy starts now. Orders delivered from November 15 to December 31 get 45 days for a full refund; other orders keep 30. Store credit for late returns gets a 10% bonus on the credit amount, after the label fee. And finance wants to see more of the refunds: the approval limit drops to $150. Everything else stays the same.",
+      "patch": {
+        "holiday": {
+          "from": "11-15",
+          "to": "12-31",
+          "days": 45
+        },
+        "creditBonusPct": 10,
+        "approvalLimitCents": 15000
+      },
+      "unclear": [],
+      "effectiveFrom": "2026-12-14T20:00:00Z"
+    }
+  ]
+}

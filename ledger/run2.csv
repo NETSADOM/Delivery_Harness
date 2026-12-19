@@ -1,7 +1,7 @@
 id,at,product_id,order_id,stage,harness,model,tokens_in,tokens_out,cost_usd,ms,outcome,ref,commit_sha,run_id
-1,2026-12-16T11:22:12.373Z,,,harness.mold,halden-factory,gemini-3.1-flash-lite,3372,474,0.001554,4086,ok,halden-order-1,,
-2,2026-12-16T11:22:12.384Z,halden-order-1,halden-order-1,analyse,halden-factory,,0,0,0,309768,56 answers,discovery,,
-3,2026-12-16T11:22:20.038Z,,halden-order-1,evaluate,halden-factory,,0,0,0,333,pass,,,
+1,2026-12-16T11:22:12.373Z,,,harness.mold,halden-factory,gemini-3.1-flash-lite,3372,474,0.001554,4086,ok,halden-order-1,,01a27e91-ab8c-7224-8876-2689041237ce
+2,2026-12-16T11:22:12.384Z,halden-order-1,halden-order-1,analyse,halden-factory,,0,0,0,309768,56 answers,discovery,,01a27e91-ab8c-7224-8876-2689041237ce
+3,2026-12-16T11:22:20.038Z,,halden-order-1,evaluate,halden-factory,,0,0,0,333,pass,,,01a27e91-ab8c-7224-8876-2689041237ce
 4,2026-12-16T11:22:43.944Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,624,137,0.0003615,1973,ok,TK-131,,
 5,2026-12-16T11:22:52.736Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,639,137,0.00036525,1504,ok,TK-101,,
 6,2026-12-16T11:22:54.982Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,633,139,0.00036675,1255,ok,TK-102,,
@@ -26,8 +26,8 @@ id,at,product_id,order_id,stage,harness,model,tokens_in,tokens_out,cost_usd,ms,o
 25,2026-12-16T11:26:25.626Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,622,138,0.0003625,2952,ok,TK-116,,
 26,2026-12-16T11:26:31.979Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,628,135,0.0003595,2640,ok,TK-117,,
 27,2026-12-16T11:26:41.471Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,626,137,0.000362,5542,ok,TK-135,,
-28,2026-12-16T11:26:47.853Z,,,harness.change.parse,halden-factory,gemini-3.1-flash-lite,346,86,0.00021549999999999998,5629,ok,halden-change-1,,
-29,2026-12-16T11:26:48.138Z,,halden-change-1,evaluate,halden-factory,,0,0,0,258,pass,,,
+28,2026-12-16T11:26:47.853Z,,,harness.change.parse,halden-factory,gemini-3.1-flash-lite,346,86,0.00021549999999999998,5629,ok,halden-change-1,,01a27e91-ab8c-7224-8876-2689041237ce
+29,2026-12-16T11:26:48.138Z,,halden-change-1,evaluate,halden-factory,,0,0,0,258,pass,,,01a27e91-ab8c-7224-8876-2689041237ce
 30,2026-12-16T11:27:41.097Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,631,137,0.00036324999999999997,18931,ok,TK-120,,
 31,2026-12-16T11:27:54.009Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,623,139,0.00036425,1816,ok,TK-136,,
 32,2026-12-16T11:27:58.385Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,630,137,0.000363,21302,ok,TK-121,,

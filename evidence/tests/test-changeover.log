@@ -1,0 +1,5 @@
+PASS  opened before the change: answered at once by the old version 
+PASS  opened after it, deadline first: accepted, and the old version does not touch it 
+PASS  opened after it, time left: waits 
+PASS  the waiting ticket is answered after the switch 
+PASS  the held ticket is finished after the switch, once 

@@ -1,0 +1,30 @@
+PASS  health → describe
+PASS  probe answered 200
+PASS  unknown tool → error code
+PASS  submit_order answers fast (<10 s)
+PASS  same order_id twice is one order
+PASS  order_status reaches live
+PASS  every delivery answered
+PASS  same request_id in flight twice → one result, one refund
+PASS  served_by_version 1.0.0
+PASS  E9 kit pan 43.43
+PASS  out of stock replacement → refund 45 + shipping 6.95
+PASS  approvals requested for E2 (412) and T14 (292)
+PASS  webhook answered with {}
+PASS  E2 one refund of 412 after duplicate approvals
+PASS  rejected approval: no money, with a person
+PASS  early approval picked up: refund 262
+PASS  E3 follow-up: credit 152 issued
+PASS  E6 follow-up with order number: refund 52
+PASS  slow delivery answered deferred before deadline
+PASS  slow delivery finishes in the background: refund 62
+PASS  schedule kind answered
+PASS  change accepted
+PASS  delivery during the switch answered
+PASS  change live as 1.1.0
+PASS  after change: E1-like needs approval for 172 on 1.1.0
+PASS  re-sent requests change nothing
+PASS  no charged labels (fee already deducted)
+PASS  all relay items acknowledged
+
+ALL PASSED

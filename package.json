@@ -19,6 +19,7 @@
     "stop": "node -e \"require('fs').writeFileSync('data/STOP','')\"",
     "start:http": "node --no-warnings bin/harness.mjs",
     "test:connection": "node --no-warnings tests/bad-connection.mjs",
+    "test:changeover": "node --no-warnings tests/change-over.mjs",
     "test:gen": "node --no-warnings --test tests/gen.test.mjs",
     "e2e:generic": "node --no-warnings tests/generic-e2e.mjs",
     "e2e:clinic": "node --no-warnings tests/clinic-e2e.mjs",

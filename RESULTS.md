@@ -23,10 +23,24 @@ Breakdown as shown on the run page (`evidence/scores.md`): outcome correctness 1
 | The client's services stopped answering | 1,190 calls answered up to 13:45 UTC; from 13:46 none answered and 1,442 failed (`evidence/friday-run2/service-errors.csv`). All 111 deliveries answered after that were deferred (`deliveries/friday-run2-*.csv`) | Outside the harness. Our own weakness was giving up on a case after a few minutes | Cases are tried again for about 15 minutes |
 | Routine cases went to a person | Before the outage: 146 handled, 50 deferred | The services give prices as text ("12.50"), which the harness did not count as numbers, so a correct refund looked like an invented amount | Prices as text are read; tested |
 | Discovery found 4 of 7 hidden rules | 53 questions (`conversations/friday-run2-*.md`) | A list of questions written in advance: long or general questions got small talk | Interview in rounds, short questions on one topic |
-| The change shipped with a weak build | Gate 8 of 30, ran as `guarded-agent` (`RELEASES.md`) | "Over €20" was read as "€20 or more", so code and checks disagreed | Wording is kept exactly; tested |
+| The change shipped with a weak build | Gate 8 of 30, ran as `guarded-agent` (`RELEASES.md`) | The paid credit ran out 90 seconds before the change was ordered (`ledger/friday-run2.csv`, first `http 402` at 13:34:56; the change at 13:36:26), so the weakest free models wrote it. Also, "over €20" was read as "€20 or more" | Stronger free models are asked first; wording is kept exactly; tested |
+| Tickets during the change followed the old rules | 9 tickets (`evidence/change-over/friday-run2.csv`) | They waited about one second; the change took 82 | They wait for the new version, or it finishes them; tested |
 | A report was said to be filed and was not | 1 (`evidence/friday-run2/packing-report.md`) | The call was dropped after the decision | A job makes its call or fails; tested |
 
 The share of the lost score due to the outage is not known: the run page does not say which cases it graded.
+
+## Routing: what the ledger shows
+
+From run 01a28e70 (`RESULTS.figures.md`, "Per stage and model" under friday-run2; every row is in `ledger/friday-run2.csv`).
+
+| Choice | Reason | What it gained | What it cost |
+|---|---|---|---|
+| Claude Sonnet 5.5 builds | An error in the code affects every ticket | Version 1.0.0 passed 19 of 20 checks with Sonnet. Version 1.1.0, built by Gemini 3.5 Flash-Lite, passed 8 of 30. The checks were different, so this is an indication, not a measurement | $0.0925 for 3 builds, against $0.0102 for 5 |
+| Another provider behind every live call | Free models refuse calls when busy | 214 of 941 live steps had a failed call. All 214 still got an answer from a retry or the next model | Extra waiting time |
+| Claude Sonnet 5.5 reads the tickets | Wrong facts make right code wrong | Not shown: we have no score per ticket. 133 of 134 calls answered | $0.89 of the run's $1.66, about $0.0067 per reading, against about $0.0008 with Gemini 3.1 Flash-Lite. It used up the credit before the change order |
+| Claude Haiku 5.5 looks up and words replies | Many calls, low risk | 264 of 265 calls answered | $0.133 for 265 calls |
+
+The third row was the wrong choice for this budget: the credit would have been worth more on the build of the change. Reading now starts on Gemini 3.5 Flash-Lite, and a second model reads only when money or an action depends on it.
 
 ## What changed between run 1 and run 2, and the measured effect
 
@@ -151,4 +165,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 19 December, 18:13 UTC, all passing: 18 policy tests, 64 tests of the gate and the app, and the Halden, restart and connection rehearsals (logs in `evidence/tests/`).
+Last run on 19 December, 18:25 UTC, all passing: 18 policy tests, 65 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).

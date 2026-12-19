@@ -21,7 +21,7 @@ const ROOT = fileURLToPath(new URL("../", import.meta.url));
 const commitSha = (() => { try { return execSync("git rev-parse HEAD", { cwd: fileURLToPath(new URL("../", import.meta.url)), stdio: ["ignore", "pipe", "ignore"] }).toString().trim(); } catch { return null; } })();
 const runtimes = new Map();   // productId -> { live, desks: Map(version -> desk), inflight: Map(version -> n) }
 const pending = new Map();    // in-flight deliveries by product:request_id, so a retry joins the first attempt
-const changing = new Map();   // productId -> { virtualNow, done: Promise } while a change order is being shipped
+export const changing = new Map();   // productId -> { virtualNow, done: Promise } while a change order is being shipped
 
 // ---------- order store ----------
 const getOrder = id => db.prepare("SELECT * FROM orders WHERE order_id=?").get(id);
@@ -249,7 +249,20 @@ export const tools = {
       const ch = changing.get(a.product_id);
       if (ch && (!ch.virtualNow || !a.virtual_now || Date.parse(a.virtual_now) >= Date.parse(ch.virtualNow))) {
         trace(a.request_id, "deliver.wait_for_change", { change_virtual_now: ch.virtualNow });
-        await Promise.race([ch.done, new Promise(r => setTimeout(r, Math.max(1000, (deadlineMs ?? Date.now() + 110000) - Date.now() - 60000)))]);
+        // Waiting stops while there is still time to do the work before the deadline. If the new version is not live by then, the
+        // ticket is accepted now and finished by the new version: the old one would answer it under rules that no longer hold.
+        const left = Math.max(1000, (deadlineMs ?? Date.now() + 60000) - Date.now() - WORK_MS);
+        const shipped = await Promise.race([ch.done.then(() => true), new Promise(r => setTimeout(r, left, false))]);
+        if (!shipped) {
+          trace(a.request_id, "deliver.held_for_change", {});
+          Promise.race([ch.done, new Promise(r => setTimeout(r, HOLD_MS))]).then(() => {
+            const rt = runtime(a.product_id), desk = rt?.desks.get(rt.live);
+            if (!desk) return;
+            trace(a.request_id, "deliver.start", { kind: a.kind, version: rt.live, virtual_now: a.virtual_now, payload: a.payload, product_id: a.product_id, held: true });
+            retryLater(desk, a, 0);
+          });
+          return { request_id: a.request_id, status: "deferred", served_by_version: runtime(a.product_id)?.live ?? "", summary: "Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules)." };
+        }
       }
       const rt = runtime(a.product_id) ?? runtime(kvGet(`run-product:${a.run_id}`));
       if (!rt?.live) return { request_id: a.request_id, status: "rejected", summary: "No live version for this product." };
@@ -274,6 +287,9 @@ export const tools = {
     } finally { pending.delete(key); }
   }
 };
+
+const WORK_MS = Number(env.CHANGE_WORK_MS ?? 30000);  // left of the deadline for the work itself after waiting for a change
+const HOLD_MS = 12 * 60000;                           // a change that takes longer than this is not waited for
 
 /** A delivery that failed part-way is finished in the background. Every side effect is keyed, so a retry is safe. */
 function retryLater(desk, a, attempt) {

@@ -8,7 +8,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const args = process.argv.slice(2);
 const sources = (args.length ? args : ["live=data/harness.sqlite"]).map(a => { const [label, path] = a.includes("=") ? a.split("=") : ["live", a]; return { label, path }; });
-for (const d of ["ledger", "conversations", "deliveries"]) mkdirSync(d, { recursive: true });
+for (const d of ["ledger", "conversations", "deliveries", "molds", "evidence/change-over"]) mkdirSync(d, { recursive: true });
 const csv = rows => { if (!rows.length) return ""; const cols = Object.keys(rows[0]); const q = v => v == null ? "" : /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v); return [cols.join(","), ...rows.map(r => cols.map(c => q(r[c])).join(","))].join("\n") + "\n"; };
 const usd = x => `$${(x ?? 0).toFixed(6)}`;
 const sec = ms => `${((ms ?? 0) / 1000).toFixed(1)} s`;
@@ -19,10 +19,17 @@ for (const { label, path } of sources) {
   const has = t => !!db.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name=?").get(t);
   const cols = db.prepare("PRAGMA table_info(ledger)").all().map(c => c.name);
   const ledger = db.prepare(`SELECT id, at, product_id, order_id, stage, harness, model, tokens_in, tokens_out, cost_usd, ms, outcome, ref${cols.includes("commit_sha") ? ", commit_sha" : ""}${cols.includes("run_id") ? ", run_id" : ""} FROM ledger ORDER BY id`).all();
-  writeFileSync(`ledger/${label}.csv`, csv(ledger));
 
   const kv = k => { const r = db.prepare("SELECT v FROM kv WHERE k=?").get(k); return r ? JSON.parse(r.v) : undefined; };
   const orders = db.prepare("SELECT order_id, run_id, kind, product_id, state, release, updated FROM orders WHERE order_id NOT LIKE 'check-%' ORDER BY updated").all();
+  // Model calls are written before their order's run is looked up; the run is filled in here from the orders table.
+  const runFor = r => orders.find(o => [r.order_id, r.ref, r.product_id].includes(o.order_id))?.run_id ?? "";
+  for (const r of ledger) if (!r.run_id) r.run_id = runFor(r);
+  writeFileSync(`ledger/${label}.csv`, csv(ledger));
+
+  // The mold of every released version (the generic path's molds are also in products/).
+  for (const o of orders.filter(o => o.kind !== "change")) for (const [v, m] of Object.entries(kv(`product:${o.product_id ?? o.order_id}`)?.versions ?? {})) writeFileSync(`molds/${label}-${m.product}-${v}.json`, JSON.stringify(m, null, 2) + "\n");
+
   for (const o of orders.filter(o => o.kind !== "change")) {
     const t = kv(`transcript:${o.order_id}`);
     if (!t) continue;
@@ -43,6 +50,14 @@ for (const { label, path } of sources) {
   }
   for (const [run, rows] of Object.entries(byRun)) writeFileSync(`deliveries/${label}-${run}.csv`, csv(rows));
 
+  // The change-over: when the new version took over, which deliveries waited for it, and which version answered around it.
+  const sw = db.prepare("SELECT at FROM trace WHERE event='switch' ORDER BY id").all().at(-1)?.at;
+  if (sw) {
+    const waited = new Set(db.prepare("SELECT corr FROM trace WHERE event='deliver.wait_for_change'").all().map(r => r.corr));
+    const near = dels.map(d => ({ request_id: d.request_id, started: starts[d.request_id] ?? "", answered: d.created, served_by_version: d.version, started_vs_switch: (starts[d.request_id] ?? "") < sw ? "before" : "after", waited_for_change: waited.has(d.request_id) ? "yes" : "no" })).filter(d => d.waited_for_change === "yes" || Math.abs(Date.parse(d.started) - Date.parse(sw)) < 60000).sort((a, b) => a.started < b.started ? -1 : 1);
+    writeFileSync(`evidence/change-over/${label}.csv`, `# switch at ${sw}\n` + csv(near));
+  }
+
   // Releases: from what was sent to Sim Hours (mark_build_complete / report_change_live) and the build records.
   for (const e of db.prepare("SELECT at, corr, event, data FROM trace WHERE event IN ('mark_build_complete','report_change_live') ORDER BY id").all()) {
     const d = JSON.parse(e.data), o = orders.find(x => x.order_id === e.corr) ?? {};
@@ -61,7 +76,12 @@ for (const { label, path } of sources) {
     wall: (() => { const a = db.prepare("SELECT MIN(at) a, MAX(at) b FROM trace WHERE corr=?").get(o.order_id); return a.a ? Date.parse(a.b) - Date.parse(a.a) : null; })() }));
   const perDel = dels.map(d => ({ id: d.request_id, ...db.prepare("SELECT COUNT(*) n, COALESCE(SUM(cost_usd),0) cost FROM ledger WHERE order_id=? OR (order_id IS NULL OR order_id='') AND ref=?").get(d.request_id, d.request_id), ms: starts[d.request_id] ? Date.parse(d.created) - Date.parse(starts[d.request_id]) : null }));
   const models = db.prepare("SELECT model, outcome, COUNT(*) n FROM ledger WHERE model != '' GROUP BY model, outcome ORDER BY model, n DESC").all();
-  results.push({ label, path, stage, changes, perDel, models });
+  const routes = db.prepare("SELECT stage, model, COUNT(*) n, SUM(outcome='ok') ok, SUM(cost_usd) cost, AVG(CASE WHEN outcome='ok' THEN ms END) ms FROM ledger WHERE model != '' GROUP BY stage, model ORDER BY stage, n DESC").all();
+  // One step = one stage of one delivery or order; its calls are the first choice and the models asked after it.
+  const steps = {};
+  for (const r of db.prepare("SELECT ref, order_id, stage, outcome FROM ledger WHERE model != '' AND stage LIKE 'app.%'").all()) (steps[`${r.ref}|${r.order_id}|${r.stage}`] ??= []).push(r.outcome);
+  const st = Object.values(steps), failed = st.filter(x => x.some(o => o !== "ok")), saved = failed.filter(x => x.includes("ok"));
+  results.push({ routes, fallback: [st.length, failed.length, saved.length], label, path, stage, changes, perDel, models });
 }
 
 writeFileSync("RELEASES.md", `# Releases\n\nGenerated by scripts/export.mjs from the harness databases (the release records sent to Sim Hours, and the build records). Times are UTC.\n\n| Product | Version | Kind | Commit | Time | Sim Hours run | Order | Gate | Built as | Source DB |\n|---|---|---|---|---|---|---|---|---|---|\n` +
@@ -75,6 +95,7 @@ for (const r of results) {
     const n = r.perDel.length, cost = r.perDel.reduce((s, d) => s + d.cost, 0), times = r.perDel.map(d => d.ms).filter(x => x != null).sort((a, b) => a - b);
     md += `\n### Per delivery\n\n${n} deliveries; model cost ${usd(cost)} in total, ${usd(cost / n)} per delivery; answer time median ${sec(times[Math.floor(times.length / 2)])}, max ${sec(times.at(-1))}. Per-delivery rows: deliveries/${r.label}-*.csv.\n`;
   }
+  md += `\n### Per stage and model (routing)\n\n| Stage | Model | Calls | Answered | Cost | Cost per answer | Average time |\n|---|---|---|---|---|---|---|\n` + r.routes.map(m => `| ${m.stage} | ${m.model} | ${m.n} | ${m.ok} | ${usd(m.cost)} | ${m.ok ? usd(m.cost / m.ok) : ""} | ${m.ms == null ? "" : sec(m.ms)} |`).join("\n") + `\n\nLive steps with a model (one stage of one delivery): ${r.fallback[0]}. Steps where at least one call failed: ${r.fallback[1]}. Of those, steps that still got an answer from a retry or the next model: ${r.fallback[2]}.\n`;
   md += `\n### Model calls by outcome (routing evidence)\n\n| Model | Outcome | Calls |\n|---|---|---|\n` + r.models.map(m => `| ${m.model} | ${m.outcome} | ${m.n} |`).join("\n") + "\n";
 }
 writeFileSync("RESULTS.figures.md", md);
