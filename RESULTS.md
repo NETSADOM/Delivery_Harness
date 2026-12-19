@@ -11,6 +11,7 @@ Every figure here is copied from a file in this repository, and the file is name
 | 01a28b87 (Sat 19 Dec, practice, not submitted) | Halden Trail | 56 | 47 | see file | see file | $0.000331 | `deliveries/friday-run1-*.csv`, `RESULTS.figures.md` |
 | 01a28c6b (Sat, run 1) | Larkspur Pantry | 0 | 0 | none | none | none | the order failed on its first call; `evidence/scores.md` |
 | 01a28e70 (Sat, run 2) | Larkspur Pantry | 53 | 307 | 150 / 157 | 146 / 161 | $0.004410 | `conversations/friday-run2-*.md`, `deliveries/friday-run2-*.csv`, `RESULTS.figures.md` |
+| 01a29022 (Sun 20 Dec, run 3) | Larkspur Pantry | 51 | 307 | 218 / 89 | 9 / 298 | $0.000369 | `conversations/friday-run3-*.md`, `deliveries/friday-run3-*.csv`, `RESULTS.figures.md` |
 
 Costs are list price × tokens. Gemini and NVIDIA were on free tiers. In run 01a28e70 the models named `anthropic/` and `openai/` were paid through OpenRouter: $1.29 of that run's $1.66 (`ledger/friday-run2.csv`).
 
@@ -29,6 +30,19 @@ Breakdown as shown on the run page (`evidence/scores.md`): outcome correctness 1
 
 The share of the lost score due to the outage is not known: the run page does not say which cases it graded.
 
+## Larkspur Pantry, run 01a29022: score 62
+
+Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 42), safety 100, discovery 100 (7 of 7), exactly once 100, availability 100, change 0 (0 of 2), consistency 100.
+
+**What got better after run 01a28e70:** discovery went from 4 to 7 of the 7 hidden rules with 51 questions instead of 53, after the interview was changed to rounds. Availability went from 89 to 100, but mostly by answering "deferred": 298 of 307 answers.
+
+| What went wrong | Measured | Cause | Fixed since |
+|---|---|---|---|
+| Most tickets were never finished | 9 handled, 298 deferred | This run had free models only. NVIDIA refused 6,850 calls as too many (`RESULTS.figures.md`, friday-run3), and the Gemini models had used up their day | Partly: retries take turns, three at a time. The free limits themselves are too low for about 300 tickets in 40 minutes |
+| The client's services refused us too | 12,680 refusals before the run ended (`evidence/friday-run3/service-errors.csv`) | Our own retries looked everything up again each time; held tickets were released together at the switch | Same fix |
+| Refunds of 0 were sent | 87 refused calls on 7 tickets (`evidence/friday-run3/refund-calls.csv`). No money moved | A refund was due but its amount was not known | Such a case goes to a person; tested |
+| The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
+
 ## Routing: what the ledger shows
 
 From run 01a28e70 (`RESULTS.figures.md`, "Per stage and model" under friday-run2; every row is in `ledger/friday-run2.csv`).
@@ -40,7 +54,9 @@ From run 01a28e70 (`RESULTS.figures.md`, "Per stage and model" under friday-run2
 | Claude Sonnet 5.5 reads the tickets | Wrong facts make right code wrong | Not shown: we have no score per ticket. 133 of 134 calls answered | $0.89 of the run's $1.66, about $0.0067 per reading, against about $0.0008 with Gemini 3.1 Flash-Lite. It used up the credit before the change order |
 | Claude Haiku 5.5 looks up and words replies | Many calls, low risk | 264 of 265 calls answered | $0.133 for 265 calls |
 
-The third row was the wrong choice for this budget: the credit would have been worth more on the build of the change. Reading now starts on Gemini 3.5 Flash-Lite, and a second model reads only when money or an action depends on it.
+The same stages on free models only, run 01a29022 (friday-run3 in the same file): 701 of 760 live steps had a failed call and 420 of those still got an answer. The run cost $0.11 at list price instead of $1.66, and left almost every ticket unfinished. Spreading work over free models did not replace paid capacity.
+
+The third row was the wrong choice for this budget: the credit would have been worth more on the build of the change. For run 01a29022 reading started on Gemini 3.5 Flash-Lite, and a second model reads only when money or an action depends on it.
 
 ## What changed between run 1 and run 2, and the measured effect
 
@@ -165,4 +181,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 19 December, 18:25 UTC, all passing: 18 policy tests, 65 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 19 December, 22:15 UTC, all passing: 18 policy tests, 68 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).

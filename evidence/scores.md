@@ -7,3 +7,4 @@ Copied by hand from the run pages. They are not produced by this repository; the
 | 01a27e91-ab8c-7224-8876-2689041237ce | halden-trail | 96 | (submitted on Wednesday) |
 | 01a28c6b-5beb-77f8-89ea-480e27666cf3 | larkspur-pantry | 0 | the order failed, nothing was delivered |
 | 01a28e70-d222-71e6-82e2-90792756c564 | larkspur-pantry | 60 | outcome correctness 10 (4 of 42), safety 100, discovery 57 (4 of 7), exactly once 100 (304 of 304), availability 89 (272 of 304), change 50 (1 of 2), consistency 100, cost not measured. Score without any app: 46 |
+| 01a29022-ce7b-72f2-aa99-65c7436cf3cd | larkspur-pantry | 62 | outcome correctness 7 (3 of 42), safety 100, discovery 100 (7 of 7), exactly once 100 (304 of 304), availability 100 (304 of 304), change 0 (0 of 2), consistency 100 (4 of 4), cost not measured. Score without any app: 46. Screenshots: `score-01a29022-summary.png`, `score-01a29022-phases.png` |

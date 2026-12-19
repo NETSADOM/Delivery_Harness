@@ -71,7 +71,7 @@ Product repositories (one per client, plus a `-checks` repository holding the ex
 |---|---|---|
 | `halden` endpoint (relay), this repository on a laptop | Halden Trail | Gemini 3.1 Flash-Lite; NVIDIA Nemotron 3.5 Lightning 30B as fallback |
 | `tenx` endpoint (relay), the same code | Larkspur Pantry, run 01a28e70 | Claude Sonnet 5.5, GPT-6.1 Terra and Claude Haiku 5.5 through OpenRouter until its $3 credit ran out; then Gemini Flash-Lite and Nemotron |
-| `tenx` endpoint, after that run | Larkspur Pantry, later runs | free models only, in the order given in [DESIGN.md](DESIGN.md) |
+| `halden1` endpoint, the same code | Larkspur Pantry, run 01a29022 | free models only, in the order given in [DESIGN.md](DESIGN.md) |
 
 The models each run really used are counted in [RESULTS.figures.md](RESULTS.figures.md).
 

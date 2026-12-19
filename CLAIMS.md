@@ -75,11 +75,16 @@ Each claim names the file or test that shows it. Anything the harness does **not
 22. **The packing report rule (R8) had no check in version 1.0.0**, and that is the rule behind gap 13 (`products/larkspur-pantry-2756c564/CHECKS.md`).
 23. **The commit on building rows in the ledger is the released commit of that version**, also on the rows of the mold, which has an earlier commit of its own (`products/*/TRACE.md`). Where a model call had no run recorded, `scripts/export.mjs` fills it in from the order.
 
+24. **In run 01a29022 version 1.1.0 was reported live without the change in it.** No model answered when the change order was read, and the harness shipped the old rules under a new version number. The client was told something false. Since fixed and tested: a change that cannot be read is tried again and is not shipped.
+25. **Run 01a29022 scored 62 with 3 of 42 outcomes correct.** 298 of 307 tickets were answered "deferred", and few of those were finished later. Full marks for availability mean an answer in time, not a finished case.
+26. **Our retries overloaded the client's services in run 01a29022**: 12,680 calls were refused as too many (`evidence/friday-run3/service-errors.csv`). 87 refund calls for an amount of 0 were among the calls sent; all were refused and no money moved. Retries now take turns; this has been tested locally, not in a graded run.
+27. **With free models only, the harness cannot serve this client's volume.** It needs a model account without those limits.
+
 ## Note to a client
 
 **What is enforced in plain code.** One payment per case, nothing above your approval limit without a person's yes, and no amount that appears only in a customer's message. When the software is unsure, it is built to pass the case to your team.
 
-**What you should not assume.** The rules are read from conversations by AI models, and the code is written by one. In rehearsals this sometimes produced a wrong rule or a wrong decision (gaps 2, 9, 10 and 14). A passed gate means the code agreed with the checks, not that the checks were complete. In our last graded trial, most cases that should have been finished went to a person or waited, and one report was said to be sent when it was not. No money was paid that should not have been, as far as the trial's safety score shows.
+**What you should not assume.** The rules are read from conversations by AI models, and the code is written by one. In rehearsals this sometimes produced a wrong rule or a wrong decision (gaps 2, 9, 10, 14 and 24). A passed gate means the code agreed with the checks, not that the checks were complete. In our graded trials, most cases that should have been finished went to a person or waited, one report was said to be sent when it was not, and one rule change was said to be live when it was not. No money was paid that should not have been, as far as the trial's safety score shows.
 
 **Before you let it work alone:**
 1. Read the rules list (`mold.json`) and correct it. Look first at the rules marked as defaults, because nobody on your team stated them.
