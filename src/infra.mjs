@@ -197,16 +197,28 @@ export const markSlow = (model, at = Date.now()) => slow.set(model, at + SLOW_MS
 const dayUsed = text => /per day/i.test(text);
 function freeChain(prefer, stage) {
   const flash = m => GEM(m, [0.5e-6, 3e-6], "low"), f37 = flash("gemini-3.7-flash"), f36 = flash("gemini-3.6-flash"), f35 = flash("gemini-3.5-flash"), f3 = flash("gemini-3-flash-preview"), lite = GEM(env.LLM_MODEL ?? "gemini-3.1-flash-lite", [0.25e-6, 1.5e-6]),
-    lite35 = GEM(env.LLM_STRONG_MODEL ?? "gemini-3.5-flash-lite", [0.3e-6, 2e-6], "low"), qwen = NV("qwen/qwen4-35b-a3b", [0.1e-6, 0.4e-6]), nemo = NV(env.LLM_FALLBACK_MODEL ?? "nvidia/nemotron-3.5-lightning-30b-a3b", [0.05e-6, 0.16e-6]);
+    lite35 = GEM(env.LLM_STRONG_MODEL ?? "gemini-3.5-flash-lite", [0.3e-6, 2e-6], "low"), qwen = NV("qwen/qwen4-35b-a3b", [0.1e-6, 0.4e-6]), laguna = NV("poolside/laguna-xs-2.1", [0.1e-6, 0.4e-6]), big = NV("nvidia/nemotron-3.5-super-vl-120b-a12b", [0.2e-6, 0.8e-6]), nemo = NV(env.LLM_FALLBACK_MODEL ?? "nvidia/nemotron-3.5-lightning-30b-a3b", [0.05e-6, 0.16e-6]);
   const live = /^app\./.test(stage);
-  const chain = prefer === "examiner" ? [f3, qwen, f36, f35, lite35, lite]
-    : prefer === "strong" && !live ? (/adjudicate|notices|facts_audit|rules_audit/.test(stage) ? [qwen, f36, f35, f3, lite35, lite, nemo] : /clarify|plan_questions/.test(stage) ? [f36, qwen, f35, f3, lite35, lite, nemo] : [f37, f35, f36, f3, qwen, lite35, lite, nemo])
-    : prefer === "alt" ? [nemo, lite, lite35] : prefer === "strong" || prefer === "reader" ? [lite35, lite, qwen, nemo]
-    : stage === "app.gather" ? [nemo, qwen, lite] : stage === "app.third_opinion" ? [lite, qwen, nemo] : [qwen, lite, nemo, lite35];
+  const chain = prefer === "examiner" ? [f3, f36, f35, big, qwen, lite35, lite, nemo]
+    : prefer === "strong" && !live ? (/adjudicate|notices|facts_audit|rules_audit/.test(stage) ? [big, qwen, f36, f35, f3, lite35, lite, nemo] : /clarify|plan_questions/.test(stage) ? [f36, f35, f3, big, laguna, lite35, qwen, lite, nemo] : [f37, f35, f36, f3, laguna, qwen, big, lite35, lite, nemo])
+    : prefer === "alt" ? [big, lite35, lite] : prefer === "strong" || prefer === "reader" ? [laguna, lite35, big, lite, qwen] // three readers, three models, each with a limit of its own
+    : stage === "app.gather" ? [nemo, laguna, qwen, lite] : stage === "app.third_opinion" ? [nemo, lite, qwen] : [nemo, laguna, big, lite, qwen];
   const today = now().slice(0, 10), fresh = chain.filter(p => p.key && !(env.LLM_SAVE_FLASH === "1" && /flash(-preview)?$/.test(p.model)) /* rehearsals leave the 20-a-day models alone */ && spent.get(p.model) !== today);
   return slowLast(fresh.length ? fresh : chain.filter(p => p.key));
 }
 const WAIT = Number(env.LLM_WAIT_SCALE ?? 1); // tests shorten the pauses between attempts
+// NVIDIA allows about 40 calls a minute for a model. Asking for more only brings refusals, so calls wait for their turn: live ones use at most 30 of
+// them, which leaves room for building a change while tickets keep coming.
+const lines = new Map();
+async function turn(model, live, until) {
+  if (!lines.has(model)) lines.set(model, { turns: [], hold: 0 }); const line = lines.get(model), turns = line.turns;
+  for (;;) {
+    const t = Date.now(); while (turns.length && turns[0] < t - 60000) turns.shift();
+    if (t >= line.hold && turns.length < (live ? 30 : 38)) { turns.push(t); return true; }
+    if (t + 1000 > until) return false;
+    await sleep(Math.min(1000, Math.max(100, until - t)));
+  }
+}
 let active = 0; const waiters = [];
 const LIMIT = Number(env.LLM_CONCURRENCY ?? (env.OPENROUTER_API_KEY ? 6 : 3));
 async function slot() { if (active < LIMIT) { active++; return; } await new Promise(r => waiters.push(r)); active++; }
@@ -220,7 +232,7 @@ function release() { active--; waiters.shift()?.(); }
 export async function llmCall(system, user, { ref = "", stage = "llm", product = "", timeoutMs = 40000, budgetMs = 60000, maxTokens = 1500, json = true, prefer = "main", avoid = null } = {}) {
   if (env.LLM_OFF === "1" || !modelsAllowed()) return null;
   if (env.SIMHOURS_MODEL_OPENAI_BASE_URL) await sandboxPick();
-  const until = Date.now() + (!env.SIMHOURS_MODEL_OPENAI_BASE_URL && !/^app\./.test(stage) ? Math.max(budgetMs, 180000) : budgetMs); // building is not in a hurry, a customer is
+  const until = Date.now() + (!env.SIMHOURS_MODEL_OPENAI_BASE_URL && !/^app\./.test(stage) ? Math.max(budgetMs, 600000) : budgetMs); // building is not in a hurry, a customer is
   const free = !env.SIMHOURS_MODEL_OPENAI_BASE_URL;
   let providers = free ? freeChain(prefer, stage) : PROVIDERS();
   if (!free && prefer === "strong") providers = providers.map((p, i) => i ? p : { ...p, model: p.name === "sandbox" ? (sandboxStrong ?? p.model) : (env.LLM_STRONG_MODEL ?? "gemini-3.5-flash-lite"), price: p.name === "gemini" ? [0.3e-6, 2e-6] : p.price, extra: p.name === "gemini" ? { reasoning_effort: "low" } : p.extra });
@@ -239,17 +251,20 @@ export async function llmCall(system, user, { ref = "", stage = "llm", product =
   if (first && first.model !== avoid) { providers.unshift(first); if (building) timeoutMs = Math.max(timeoutMs, 110000); } // a better model takes longer over a long answer
   if (free && (building || prefer === "examiner")) { timeoutMs = 60000; } // a free model that takes longer is stuck in a queue: the next one is asked
   if (free && /^app\./.test(stage)) timeoutMs = Math.min(timeoutMs, 15000); // a customer is waiting: the models that work answer in 1 to 4 seconds
-  await slot();
+  const live = /^app\./.test(stage); if (live || !free) await slot();
   try {
     for (let round = 0; Date.now() < until; round++) {
       for (let i = 0; i < providers.length; i++) {
-        const p = providers[i], t0 = Date.now();
+        const p = providers[i];
+        if (p.name === "nvidia" && free && !(await turn(p.model, live, Math.min(until, Date.now() + (i < providers.length - 1 ? 4000 : 1e9))))) continue;
+        const t0 = Date.now();
         try {
-          const r = await fetch(p.url, { method: "POST", signal: AbortSignal.timeout(Math.min(timeoutMs, Math.max(3000, until - Date.now()))),
+          const r = await fetch(p.url, { method: "POST", signal: AbortSignal.timeout(Math.min(free && !live && /laguna|qwen|super/.test(p.model) ? 290000 /* slow with long answers, and nobody is waiting */ : timeoutMs, Math.max(3000, until - Date.now()))),
             headers: { Authorization: `Bearer ${p.key}`, "Content-Type": "application/json" },
             body: JSON.stringify({ model: p.model, temperature: 0, max_tokens: maxTokens, ...(json && p.json ? { response_format: { type: "json_object" } } : {}), ...(p.extra ?? {}),
               messages: [{ role: "system", content: system + (json ? "\nReply with the JSON object only." : "") }, { role: "user", content: user }] }) });
           if (r.status === 429 && free && dayUsed(await r.clone().text().catch(() => ""))) { spent.set(p.model, now().slice(0, 10)); trace("llm", "llm.day_used", { model: p.model }); }
+          if (r.status === 429 && p.name === "nvidia") lines.get(p.model).hold = Date.now() + 10000;
           if (!r.ok) { ledger({ stage, order_id: ref, product_id: product, harness: p.name, model: p.model, ms: Date.now() - t0, outcome: `http ${r.status}`, ref });
             if (p.name === "openrouter" && [401, 402, 403].includes(r.status)) { routerOff = true; trace("llm", "llm.openrouter_off", { status: r.status }); continue; }
             if (i === 0 && holds.length && (r.status === 429 || r.status >= 500)) { await sleep(WAIT * holds.shift()); i--; }
@@ -267,7 +282,7 @@ export async function llmCall(system, user, { ref = "", stage = "llm", product =
       await sleep(WAIT * Math.min(8000, 1500 * 2 ** round));
     }
     return null;
-  } finally { release(); }
+  } finally { if (live || !free) release(); }
 }
 
 export async function llmJSON(system, user, opts = {}) {

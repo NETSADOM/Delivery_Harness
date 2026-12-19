@@ -6,7 +6,7 @@ import { llmJSON, trace } from "../infra.mjs";
 import { actionCatalog, isWriteTool, isActionTool, isMoneyTool } from "./actions.mjs";
 export { isWriteTool, isMoneyTool } from "./actions.mjs";
 
-const toolLine = t => `${t.name}(${Object.entries(t.inputSchema?.properties ?? {}).map(([k, v]) => `${k}${(t.inputSchema?.required ?? []).includes(k) ? "" : "?"}:${v.enum ? v.enum.map(e => JSON.stringify(e)).join("|") : (v.type ?? "any")}`).join(", ")})${t.description ? " - " + String(t.description).slice(0, 120) : ""}`;
+const toolLine = t => `${t.name}(${Object.entries(t.inputSchema?.properties ?? {}).map(([k, v]) => `${k}${(t.inputSchema?.required ?? []).includes(k) ? "" : "?"}:${v.enum ? v.enum.map(e => JSON.stringify(e)).join("|") : (v.type ?? "any")}`).join(", ")})${t.description ? " - " + String(t.description).slice(0, 320) : ""}`;
 export const toolsDigest = tools => Object.values(tools).filter(t => !/^(view|ask_person|mark_build_complete|report_change_live|practice_reset)$/.test(t.name)).map(toolLine).join("\n");
 
 /** Questions for each person, planned from the brief, their role, their suggested questions and the policy pages. */
@@ -132,6 +132,7 @@ them as two rules, each with its channel as "#name", and a case under both needs
 }
 
 /** Every approval rule with the channel it names, read from the rule's own words. */
+export const EARLIER = "earlier_case_id";
 export function approvalRoutes(mold) {
   const main = mold.approval?.channel ? [{ rule: mold.approval.rule ?? "", channel: mold.approval.channel }] : [];
   const read = mold.rules.filter(r => /approv/i.test(r.text)).map(r => ({ rule: r.id, channel: (/#([a-z0-9][\w-]*)/i.exec(r.text) ?? /\b(?:in|on) (?:the )?channel ["'“]?([a-z0-9][\w-]*)/i.exec(r.text) ?? /\b(?:in|on) (?:the )?([a-z0-9]+-[\w-]+)(?: channel)?\b/i.exec(r.text))?.[1] })).filter(r => r.channel);
@@ -212,7 +213,7 @@ values they were drawn from. Return {"missing": []} if complete.`,
   const conclusions = new Set((Array.isArray(r?.remove) ? r.remove : []).filter(x => x !== "handoff_trigger" && /^(is|was|within|eligible|qualif)/.test(String(x))));
   mold.facts = mold.facts.filter(f => !conclusions.has(f.name));
   const have = new Set(mold.facts.map(f => f.name));
-  const added = (r?.missing ?? []).filter(f => f?.name && !have.has(f.name)).map(f => ({ name: String(f.name), type: f.type ?? "string", description: f.description ?? "", ...(Array.isArray(f.values) && f.values.length ? { values: f.values } : {}) }));
+  const added = addedFacts(r?.missing ?? [], mold).filter(f => !have.has(f.name)).map(f => ({ name: String(f.name), type: f.type ?? "string", description: f.description ?? "", ...(Array.isArray(f.values) && f.values.length ? { values: f.values } : {}) }));
   mold.facts.push(...added);
   // Parameters are not facts (the app passes them separately), and plumbing (keys, webhooks, channels, outages) is not a case fact.
   mold.facts = mold.facts.filter(f => !(f.name in mold.params) && !/idempotency|webhook|service_unavailable|status_code|(^|_)channel(_|$)|reply_text|schedule_time|error_code/i.test(f.name));
@@ -229,12 +230,21 @@ values they were drawn from. Return {"missing": []} if complete.`,
   // Standard facts every case app gets: whether a hand-off trigger is present, and the request kind.
   // The reader says what the customer mentioned. Who the case is about, time windows and limits are for the code to work out: as "triggers"
   // they would send a case to a person that the rules say to ask about, or to decide.
+  // What a rule sends to somebody for approval is decided by that approval, not handed over before it is asked for.
+  const asks = mold.rules.filter(r => /approv/i.test(r.text)).map(r => flat(r.text).split(" ")), byApproval = t => { const w = flat(t).split(" ").filter(x => x.length > 3 && !/^(large|high|big|refunds?|orders?|requests?|customers?)$/.test(x)); return asks.some(r => w.every(x => r.some(y => y.startsWith(x.slice(0, 5))))); };
+  if (mold.handoff?.triggers) mold.handoff.triggers = mold.handoff.triggers.filter(t => t && !byApproval(t));
+  if (mold.handoff?.rule && mold.rules.some(r => r.id === mold.handoff.rule && /approv/i.test(r.text))) delete mold.handoff.rule; // an approval is asked for, not handed over
   const triggers = (mold.handoff?.triggers ?? []).filter(Boolean).filter(t => !/unknown|missing|unidentif|cannot tell|can't tell|short notice|\blate\b|within|less than|more than|\bover\b|above|limit|approval|\d/i.test(String(t).replace(/_/g, " ")));
   // Models miscount time: a fact that is already a distance ("hours_until_appointment") becomes the date it was counted from.
   mold.facts = mold.facts.flatMap(f => { const m = /^(?:hours|days|minutes|weeks)_(?:until|to|since|from|before|after)_(.+)$/.exec(f.name); if (!m) return [f];
     return mold.facts.some(g => g !== f && g.name.includes(m[1]) && (g.type === "date" || /_(start|at|on|date|time)$/.test(g.name))) ? [] : [{ name: /_(at|on|date|start)$/.test(m[1]) ? m[1] : `${m[1]}_at`, type: "date", description: `date and time of the ${m[1].replace(/_/g, " ")}, ISO, exactly as in the records` }]; });
   if (triggers.length && !mold.facts.some(f => f.name === "handoff_trigger"))
     mold.facts.push({ name: "handoff_trigger", type: "boolean", description: `true when the case mentions any of: ${triggers.join("; ")} (from the customer's words or the records)` });
+  const merge = mold.actions.find(a => /(^|_)merge(_|$)/i.test(a.tool));
+  if (merge && mold.rules.some(r => /merg|duplicat|twice|two (tickets|messages|requests)/i.test(r.text))) {
+    mold.facts = mold.facts.filter(f => !/(primary|first|second|duplicate|original|other|into)_(ticket|case|message|request)(_id)?$/i.test(f.name));
+    mold.facts.push({ name: EARLIER, type: "string", description: `id of an earlier case about the same order AND the same problem, from the record "earlier_cases"; null when there is none. Not null means this case repeats it: the only action is ${merge.tool} of this case into that one, nothing is paid or changed again` });
+  }
   trace(corr, "mold.facts_audit", { added: added.map(f => f.name), removed: [...conclusions, ...out] });
   return added;
 }
@@ -260,6 +270,24 @@ const SETTING = /^(limit_cents|inclusive|applies_to|triggers?|trigger_booleans|h
 const VAGUE_AMOUNT = /(^|_)(refund|credit|payout|compensation|reimbursement|amount|money)_(is_)?(due|owed|payable)(_|$)|^(total_|net_|final_|requested_)?(refund|credit|payout|compensation|reimbursement)(_amount|_value|_total)?(_due|_owed)?(_in)?(_cents)?$/i;
 const VERDICT = /short_notice|within_|in_window|eligib|qualif|is_late|is_early|overdue|expired/i;
 /** Facts that would let the reader (a model) make the decision the code must make. */
+/**
+ * Which proposed facts are about this client. A weaker model copies the examples of its own instructions ("joining fee", "annual charge"), says the
+ * request kind again as one yes/no per kind, or adds what the code works out (is it large, is it late): each of those slows the build and misleads it.
+ */
+export function addedFacts(proposed, mold) {
+  const said = flat([...mold.rules.map(r => r.text), JSON.stringify(mold.actions ?? []), JSON.stringify(mold.missing_info ?? ""), JSON.stringify(mold.handoff ?? "")].join(" ")).split(" ");
+  const stem = w => w.slice(0, 5), known = new Set(said.map(stem)), kinds = new Set(mold.facts.flatMap(f => f.values ?? []).map(v => flat(String(v).replace(/_/g, " "))));
+  const GENERIC = /^(the|and|for|has|have|was|were|is|are|of|in|at|on|by|to|or|id|ids|cents|amount|date|time|number|count|type|kind|name|status|list|value|current|customer|order|paid|total|price|fee|charge)$/;
+  return proposed.filter(f => {
+    if (!f?.name) return false;
+    const words = flat(String(f.name).replace(/_/g, " ")).split(" "), own = words.filter(w => !GENERIC.test(w));
+    if (own.length && !own.some(w => known.has(stem(w)))) return false;
+    if (own.length > 1 && /cents|integer|number/.test(`${f.name} ${f.type}`) && own.some(w => !known.has(stem(w)))) return false;
+    if (f.type === "boolean" && (kinds.has(words.slice(1).join(" ")) || /^is_(large|small|late|early|after|before|over|under|above|below|within|past)_/.test(f.name))) return false;
+    return true;
+  });
+}
+
 export function notFacts(facts, actions = []) {
   const dates = facts.some(f => f.type === "date" || /date|_at$|_on$|start|time/i.test(f.name) && f.type !== "boolean");
   const pools = facts.filter(f => f.type === "list" && /free|available|open|candidate/i.test(f.name)).map(f => f.name.split("_").at(-1).replace(/s$/, ""));
@@ -300,21 +328,38 @@ export function releaseNotes(mold, { version, gate, built }) {
 }
 
 /** A change order becomes new parameter values and rule texts, effective from the change's virtual time. */
+/** Numbers in a changed rule that neither the change nor the old rules hold: a model once made 200 of 20. Parameters in cents count as the sum they stand for. */
+export function strangeNumbers(r, text, mold) {
+  const nums = t => numbersIn(String(t).replace(/\bR\d+\b/g, "")), said = nums(text), old = nums(mold.rules.map(x => x.text).join(" ")), out = [];
+  for (const x of r?.rules ?? []) { const was = mold.rules.find(y => y.id === x?.id), had = was ? nums(was.text) : old; for (const n of nums(x?.text ?? "")) if (!said.has(n) && !had.has(n)) out.push(`${x.id}: ${n}`); }
+  for (const [k, v] of Object.entries(r?.params ?? {})) if (typeof v === "number" && v !== mold.params?.[k] && ![v, v / 100].some(n => said.has(n))) out.push(`${k}: ${v}`);
+  return out;
+}
+
 export async function parseChangeGeneric({ text, mold, corr, orderId }) {
-  const r = await llmJSON(
+  const read = problem => llmJSON(
     `A client changed the rules of their app. Given the current mold rules and params, return ONLY what changes:
 {"params": {"name": new value (money in integer cents)}, "rules": [{"id": "existing id or new id", "text": "the new rule with its numbers"}],
  "applies_to": "what the change covers (e.g. 'orders delivered Nov 15-Dec 31')", "unclear": ["anything ambiguous"]}.
 Keep everything the change does not mention. Use existing param names when the change adjusts them, and return EVERY param whose value changes, text ones
 too (a cut-off like "Tuesday 18:00"). Copy the client's own boundary: "over X" leaves exactly X out, "X or more" includes it; never turn one into the other.
-A rule that no longer fits because of the change is returned with its new text as well, so that no two rules contradict each other.`,
+A rule that no longer fits because of the change is returned with its new text as well, so that no two rules contradict each other.${problem ?? ""}`,
     `Change order:\n${text}\n\nCurrent params:\n${JSON.stringify(mold.params)}\n\nCurrent rules:\n${mold.rules.map(r => `${r.id}: ${r.text}`).join("\n")}`,
     { ref: orderId, stage: "plan.change", budgetMs: 90000, prefer: "strong" });
+  let r = await read();
+  for (let i = 0, odd = strangeNumbers(r, text, mold); i < 2 && odd.length; i++, odd = strangeNumbers(r, text, mold)) {
+    trace(corr, "change.reread", { odd });
+    const again = await read(`\nYour last answer held numbers that are neither in the change order nor in the old rule: ${odd.join("; ")}. Copy every number from the change order exactly (20 stays 20; as a param in cents it is 2000).`);
+    if (again && strangeNumbers(again, text, mold).length < odd.length) r = again;
+  }
+  // A number nobody stated never becomes a rule: that line keeps its old text, and the change's own sentence is added as a rule of its own.
+  const left = new Set(strangeNumbers(r, text, mold).map(x => x.split(":")[0]));
+  if (left.size) { r = { ...r, params: Object.fromEntries(Object.entries(r.params ?? {}).filter(([k]) => !left.has(k))), rules: [...(r.rules ?? []).filter(x => !left.has(String(x?.id))), { id: `C${(mold.changes?.length ?? 0) + 1}`, text: `From this change on, before any other rule: ${text}` }] }; }
   const patch = { params: {}, rules: [], unclear: r?.unclear ?? [] };
   for (const [k, v] of Object.entries(r?.params ?? {})) if (["number", "string", "boolean"].includes(typeof v)) patch.params[k] = v;
   for (const x of r?.rules ?? []) if (x?.text) patch.rules.push({ id: String(x.id ?? `C${patch.rules.length + 1}`), text: String(x.text) });
   // Cross-check money limits against the change text: "$150" style amounts must agree.
-  const lim = text.match(/(?:approval limit|limit)[^$]{0,40}\$\s?(\d[\d,]*(?:\.\d\d)?)/i);
+  const lim = text.match(/(?:approval limit|limit)[^$€£]{0,40}[$€£]\s?(\d[\d,]*(?:\.\d\d)?)/i);
   if (lim) {
     const c = Math.round(Number(lim[1].replace(/,/g, "")) * 100);
     const key = Object.keys(mold.params).find(k => /approv/i.test(k) && /limit|threshold|max/i.test(k));

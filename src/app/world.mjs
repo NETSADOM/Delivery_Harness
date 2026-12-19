@@ -119,7 +119,8 @@ export function normTicket(raw) {
   const msgText = m => (typeof m === "string" ? m : get(m, "body", "text", "message", "content") ?? "");
   const fromCustomer = m => !/agent|support|staff|internal|system|halden/i.test(String(get(m, "author", "from", "role", "sender", "author_type") ?? "customer"));
   const customerMsgs = msgs.filter(m => typeof m === "string" || (fromCustomer(m) && !get(m, "internal", "is_internal")));
-  const body = get(t, "body", "description", "text", "message", "content") ?? "";
+  // Some desks leave the inner record's text empty and give the message beside it.
+  const body = get(t, "body", "description", "text", "message", "content") || (raw && raw !== t && typeof raw === "object" && typeof get(raw, "text", "body", "message") === "string" ? get(raw, "text", "body", "message") : "") || "";
   const parts = [body, ...customerMsgs.map(msgText)].filter(Boolean);
   const uniq = [...new Set(parts)];
   return {

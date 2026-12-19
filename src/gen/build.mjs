@@ -6,7 +6,8 @@
 // - The GATE releases generated code only when every check passes; money checks run 3 times.
 // - MUTATION planting: small bugs in the generated code; the record shows which the checks caught.
 import { llmCall, trace, ledger, sha } from "../infra.mjs";
-import { shapeProblems, compareActions, listOf, isPayout, paidOut } from "./actions.mjs";
+import { shapeProblems, compareActions, listOf, isPayout, paidOut, isMergeTool } from "./actions.mjs";
+import { EARLIER, approvalRoutes } from "./mold.mjs";
 
 const FIELDS = `decide(f, P) returns an object:
 { "outcome": the domain action as one word or snake_case (e.g. "cancel", "refund", "freeze", "decline", "handoff", "ask_customer"),
@@ -17,7 +18,7 @@ const FIELDS = `decide(f, P) returns an object:
       // (book, cancel, reschedule, freeze, reserve...), with EXACT argument values. [] when none. Money goes in "money", never here. Replies, notes
       // and ticket status are written by the app, never here. No actions on a handoff or ask_customer. Leave out idempotency keys.
       // after_approval: true when the action must wait for the approval; false only when a rule says it happens regardless.
-  "needs_approval": boolean,   // true when the approval rule says a person must approve first
+  "needs_approval": boolean,   // true when a rule says a named person must approve first, whatever the reason (an amount, a kind of customer). The money and actions that wait for the yes are still listed, and handoff stays false
   "handoff": boolean,          // true when the case must go to a person with no decision, also when a rule words it as "a person calls them" or "the team handles it"; needs_approval is then false
   "ask_customer": boolean,     // true when information is missing and the customer must be asked
   "explanation": short string naming the rules }`;
@@ -99,6 +100,12 @@ export function unreal(c, declared) {
 export async function examine(mold, opts) {
   const a = await examineOnce(mold, opts);
   const enough = opts.only || opts.rules ? true : a.cases.length >= Math.max(1, 2 * a.offSchema.length);
+  // Two or three checks in all prove little: a thin set is asked for once more, and both are kept.
+  if (enough && !opts.only && !opts.rules && !opts.focus && a.cases.length && a.cases.length < Math.min(12, 2 * mold.rules.length)) {
+    trace(opts.orderId, "checks.too_few", { usable: a.cases.length });
+    const b = await examineOnce(mold, { ...opts, problem: `A first set had only ${a.cases.length} cases. Write at least two per rule, also cases where two rules meet (for example a payment that also needs an approval for another reason).` });
+    return { ...a, cases: [...a.cases, ...b.cases.filter(c => !a.cases.some(x => JSON.stringify([x.facts, x.expect]) === JSON.stringify([c.facts, c.expect]))).map((c, i) => ({ ...c, id: `b${i + 1}` }))], offSchema: [...a.offSchema, ...b.offSchema] };
+  }
   if (enough) return a;
   const unknown = [...new Set(a.offSchema.flatMap(o => o.unknown))].slice(0, 12);
   trace(opts.orderId, "checks.examine_again", { usable: a.cases.length, off_schema: a.offSchema.length, unknown });
@@ -260,8 +267,28 @@ export async function mutate(source, cases, catalog = []) {
  * The whole loop for one version. Returns { source, mode, gate, mutation, checks, models } where mode is
  * "code" (generated decide() released) or "guarded-agent" (gate did not pass: decide() is not used).
  */
-export async function buildVersion(mold, { orderId, product, checksRepo, repairs = 2, reuse = null, focus = null }) {
-  const t0 = Date.now();
+/** Two messages about one thing are put together by the app itself: builder and examiner are not asked about that rule, its fact or its action. */
+export function withoutMerge(mold) {
+  if (!mold.facts?.some(f => f.name === EARLIER)) return mold;
+  return { ...mold, facts: mold.facts.filter(f => f.name !== EARLIER), actions: (mold.actions ?? []).filter(a => !isMergeTool({ name: a.tool })), rules: mold.rules.filter(r => !(/\bmerg/i.test(r.text) && /ticket|message|case|request/i.test(r.text))) };
+}
+
+/**
+ * Approval rules under which the code forgets what is to be approved: it hands the case over, or asks for a yes to nothing. Seen from the mold and the code
+ * alone (a case that pays, once more with each yes/no fact turned to yes), so the builder may be told.
+ */
+export function handsOverApprovals(mod, mold, cases) {
+  const asks = new Set(approvalRoutes(mold).map(r => r.rule)), out = new Set(), run = f => { try { return mod.decide(structuredClone(f)); } catch { return null; } };
+  const empty = d => { const rs = (d?.rules ?? []).map(String); return d && rs.some(r => asks.has(r)) && (d.handoff && rs.every(r => asks.has(r)) || d.needs_approval && !d.handoff && !d.ask_customer && !listOf(d).length && !(d.money ?? []).length) ? rs.filter(r => asks.has(r)) : []; };
+  for (const c of cases) {
+    const d = run(c.facts); if (d?.handoff) empty(d).forEach(r => out.add(r)); // an unknown amount may leave a yes to nothing; a known one may not
+    if (paidOut(d) && !d.handoff) for (const f of mold.facts ?? []) if (f.type === "boolean" && c.facts[f.name] !== true) empty(run({ ...c.facts, [f.name]: true })).forEach(r => out.add(r));
+  }
+  return [...out];
+}
+
+export async function buildVersion(full, { orderId, product, checksRepo, repairs = 2, reuse = null, focus = null }) {
+  const t0 = Date.now(), mold = withoutMerge(full);
   const catalog = mold.actions ?? [];
   const exam = await examine(mold, { orderId, product, focus });
   // Actions no check expects get one more request, aimed at them. What is still unchecked afterwards is recorded, not hidden.
@@ -303,7 +330,8 @@ export async function buildVersion(mold, { orderId, product, checksRepo, repairs
     if (typeof mod.decide !== "function") { gate = { pass: false, passed: 0, total: 0, results: [], error: "no decide()" }; feedback = "decide() missing"; continue; }
     const undeclared = undeclaredFacts(built.source, mold);
     if (undeclared.length) { noFacts = `Earlier code read fields that are not facts (${undeclared.join(", ")}): never read those`; gate = { pass: false, passed: 0, total: cases.length, results: [], error: `reads undeclared facts: ${undeclared.join(", ")}` }; feedback = `decide() reads fields that are not facts: ${undeclared.join(", ")}. Use only: ${mold.facts.map(f => f.name).join(", ")}, virtual_now`; ledger({ stage: "evaluate.gate", order_id: orderId, product_id: product, harness: "gate", outcome: "fail", ref: gate.error }); continue; }
-    gate = cases.length ? runChecks(mod, cases, undefined, catalog) : { pass: false, passed: 0, total: 0, results: [], error: "no checks" };
+    const forgot = handsOverApprovals(mod, mold, cases), probed = g => { for (const r of forgot) { g.results.push({ id: `approval-${r}`, rule: r, runs: 1, pass: false, why: "asks for an approval without the payment or action that waits for it" }); g.total++; g.pass = false; } return g; };
+    gate = cases.length ? probed(runChecks(mod, cases, undefined, catalog)) : { pass: false, passed: 0, total: 0, results: [], error: "no checks" };
     if (!gate.pass && gate.total) {
       const failing = cases.filter(c => gate.results.some(r => r.id === c.id && !r.pass));
       const wrong = await adjudicate(mold, failing, mod, null, { orderId, product });
@@ -311,15 +339,15 @@ export async function buildVersion(mold, { orderId, product, checksRepo, repairs
       const room = Math.max(0, Math.floor(exam.cases.length / 3) - setAside.length);
       for (const w of wrong.slice(0, room)) { setAside.push({ ...w, attempt: attempts + 1 }); }
       const ids = new Set(setAside.map(w => w.id));
-      if (wrong.length) { cases = exam.cases.filter(c => !ids.has(String(c.id))); gate = runChecks(mod, cases, undefined, catalog); }
+      if (wrong.length) { cases = exam.cases.filter(c => !ids.has(String(c.id))); gate = probed(runChecks(mod, cases, undefined, catalog)); }
     }
     ledger({ stage: "evaluate.gate", order_id: orderId, product_id: product, harness: "gate", outcome: gate.pass ? "pass" : "fail", ref: `${gate.passed}/${gate.total}${setAside.length ? ` (${setAside.length} checks set aside by referee)` : ""}` });
     if (!best || gate.passed / Math.max(1, gate.total) > best.gate.passed / Math.max(1, best.gate.total)) best = { built, gate, cases };
     if (gate.pass) break;
     feedback = [...new Set(gate.results.filter(r => !r.pass).map(r => r.rule))].join(", ") || gate.error; // rule ids only
     // Calling a tool that is not an action, or with the wrong arguments, is a mistake about the interface, not about a check: it may be named.
-    const shape = [...new Set(gate.results.flatMap(r => r.shape ?? []))].slice(0, 6);
-    misuse = shape.length ? `"actions" may only use ${catalog.map(c => c.tool).join(", ") || "nothing"}, with their own arguments (approval requests, replies and payments are never actions): ${shape.join("; ")}` : "";
+    const shape = [...new Set(gate.results.flatMap(r => r.shape ?? []))].slice(0, 6), over = forgot;
+    misuse = (over.length ? `${over.join(", ")} ask for an approval: return needs_approval true with the money or actions that wait, worked out by the other rules, never handoff. ` : "") + (shape.length ? `"actions" may only use ${catalog.map(c => c.tool).join(", ") || "nothing"}, with their own arguments (approval requests, replies and payments are never actions): ${shape.join("; ")}` : "");
   }
   // Partial pass: the code is released for the rules whose checks all pass; cases that touch a failing rule go to the guarded agent.
   let failingRules = [];

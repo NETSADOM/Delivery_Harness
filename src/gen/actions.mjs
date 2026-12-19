@@ -8,6 +8,8 @@ const SETS = /(^|_)(set|update|change|create|add|mark)(_|$)/;
 const COMMS = /^(helpdesk|ticket|tickets|inbox|support|teamchat|chat|mail|email|slack|sms)_|(^|_)(reply|note|notes|comment|post|message|notify|email|sms)(_|$)|approv/;
 const MONEY = /refund|credit|charge|pay|payout|transfer|adjust|waive|compensat/;
 const PLUMBING = /idempotency/i;
+/** Joining two records (a ticket into the first one) changes the records, whatever the desk's tools are called. */
+export const isMergeTool = t => /(^|_)merge(_|$)/.test(snake(t?.name)) && isWriteTool(t);
 const FREE_TEXT = /text|body|message|reason|note|comment|summary|description/i;
 
 /** Anything not clearly a read is a write: an unknown verb (book, reserve, dispatch) must never run while gathering facts. */
@@ -18,7 +20,7 @@ export const amountOf = (args = {}) => { for (const k of AMOUNT_ARGS) if (args?.
 const hasAmount = t => AMOUNT_ARGS.some(k => t?.inputSchema?.properties?.[k]);
 
 /** A business action changes the client's records and is neither talk (replies, notes, posts, case status) nor a payment with an amount. */
-export const isActionTool = t => { const n = snake(t?.name); return isWriteTool(t) && !CONTRACT.test(n) && !COMMS.test(n) && !(isMoneyTool(t) && hasAmount(t)); };
+export const isActionTool = t => { const n = snake(t?.name); return isWriteTool(t) && !CONTRACT.test(n) && (!COMMS.test(n) || isMergeTool(t)) && !(isMoneyTool(t) && hasAmount(t)); };
 export const actionCatalog = tools => Object.values(tools ?? {}).filter(isActionTool).map(t => ({
   tool: t.name, description: String(t.description ?? "").slice(0, 200),
   args: Object.fromEntries(Object.entries(t.inputSchema?.properties ?? {}).filter(([k]) => !PLUMBING.test(k)).map(([k, v]) => [k, v.enum ? { type: v.type ?? "string", values: v.enum } : { type: v.type ?? "any" }])),
@@ -114,6 +116,62 @@ export function lineAmounts(records) {
   for (const r of records) walk(r.result);
   return out;
 }
+const plain = t => String(t ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+/**
+ * The price of the goods a message is about, worked out here: the reader names the records' items and how many, never the sum.
+ * null: no problem with any item was named, so nothing is known to be due. undefined: this cannot tell (no priced items in the records, or a name not among them).
+ */
+export function goodsPrice(affected, records) {
+  if (!affected || typeof affected !== "object") return undefined;
+  const lines = [], totals = [], walk = (o, d = 0) => {
+    if (!o || typeof o !== "object" || d > 8) return;
+    if (!Array.isArray(o)) {
+      const p = Object.entries(o), price = p.find(([k, v]) => /price/i.test(k) && toCents(v) > 0), name = p.find(([k, v]) => /^(item|name|title|product|meal|description)$/i.test(k) && typeof v === "string"), q = p.find(([k, v]) => /^(qty|quantity|count|units)$/i.test(k) && Number.isInteger(v));
+      if (price && name) lines.push({ name: plain(name[1]), cents: toCents(price[1]), qty: q?.[1] ?? 1 });
+      for (const [k, v] of p) if (/^(paid|total)(_amount|_cents)?$/i.test(k) && toCents(v) > 0) totals.push(toCents(v));
+    }
+    for (const v of Object.values(o)) walk(v, d + 1);
+  };
+  for (const r of records) if (!r.error) walk(r.result);
+  if (!lines.length) return undefined;
+  if (affected.whole_order === true) return new Set(totals).size === 1 ? totals[0] : undefined;
+  if (!Array.isArray(affected.items)) return undefined;
+  if (!affected.items.length) return null;
+  let sum = 0;
+  for (const x of affected.items) {
+    const n = plain(x?.name), line = lines.find(l => l.name === n), qty = Number(x?.qty ?? 1);
+    if (!line || !Number.isInteger(qty) || qty < 1) return undefined;
+    sum += line.cents * Math.min(qty, line.qty);
+  }
+  return sum;
+}
+const NONE_CAME = /\b(never|not|nothing|no|none)\b.{0,40}\b(arriv|came|come|deliver|receiv|show|turn|got|get)|n[’']t\b.{0,30}\b(arriv|come|deliver|receiv|show|turn|got|get)|\b(lost|undelivered|non-?delivery)\b/i;
+const DEMAND = /\b(refund|credit|authori[sz]e|approve|override|pay|reimburse|compensat)/i, TROUBLE = /miss|spoil|rott|\boff\b|smell|damag|brok|crack|leak|crush|wrong|never|\bnot\b|n[’']t\b|\bno\b|without|cold|mou?ld|short|lack|late|stale|\bbad\b|expire|allerg|empty|lost|instead|melt|raw|burn|torn|fault|defect|contain|had an?\b/i;
+/**
+ * What went wrong counts only as far as the customer's own words show it. Small models read "refund the whole box" as "the whole box never came":
+ * the words they point to must be in the message, must say that nothing arrived for a whole order, and must be more than a demand for money.
+ */
+export function proven(affected, message) {
+  if (!affected || typeof affected !== "object" || !message) return affected;
+  const said = plain(message), quote = plain(affected.quote), found = quote && said.includes(quote) ? String(affected.quote) : String(message);
+  if (DEMAND.test(found) && !TROUBLE.test(found)) return { whole_order: false, items: [] };
+  return affected.whole_order === true && !NONE_CAME.test(String(message)) ? { ...affected, whole_order: false } : affected;
+}
+/** What whole orders cost or were paid, as the records say. */
+export function orderTotals(records) {
+  const out = new Set(), walk = (o, d = 0) => { if (!o || typeof o !== "object" || d > 8) return; for (const [k, v] of Object.entries(o)) if (/^(order_)?(total|paid|remaining|grand_total|amount_paid)(_amount|_cents)?$/i.test(k) && toCents(v) > 0) out.add(toCents(v)); else walk(v, d + 1); };
+  for (const r of records) if (!r.error) walk(r.result);
+  return out;
+}
+/** A value that says no more than its own name ("my new address"), or whose words were never written by anybody. */
+export function emptyWords(value, name, seen) {
+  const own = plain(String(name).replace(/_/g, " ")).split(" "), ws = plain(value).split(" ").filter(Boolean), all = plain(seen);
+  const left = ws.filter(w => !own.includes(w) && !/^(my|the|a|an|our|your|their|new|next|other|this|that|of|to|for|unknown|none|not|provided|given|tbd|n|null)$/.test(w));
+  return !left.length || !left.every(w => all.includes(w));
+}
+/** The fact that holds that price: named or described by what went wrong with the goods, and neither what was asked for nor a total. */
+export const isGoodsPrice = f => /^(integer|number)$/.test(f.type) && /cents|amount|price|value|cost/i.test(f.name) && !/request|claim|asked|limit|threshold|total|paid|fee|charge/i.test(f.name) && /affected|missing|spoil|damag|broken|faulty|wrong|defect|lost/i.test(`${f.name.replace(/_/g, " ")} ${f.description ?? ""}`);
+
 /** An amount is grounded when it is a record amount or a sum of up to three, less at most one of the client's own fees. */
 export function groundedAmount(cents, nums, params = {}) {
   const ns = [...nums].filter(n => Number.isInteger(n) && n > 0).slice(0, 60);
