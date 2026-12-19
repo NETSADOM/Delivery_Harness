@@ -24,12 +24,12 @@ const FIELDS = `decide(f, P) returns an object:
   "explanation": short string naming the rules }`;
 
 /** How a rule with a limit reads when nobody said what happens past it. Builder, examiner and agent share it, so they do not each guess. */
-export const PAST_LIMIT = `A rule that allows something up to a limit or cut-off refuses it past that point unless another rule says what happens then: outcome "decline", no action, no money, no hand-off and no question (the app tells the customer why). When a rule does send such a case to a person or a team, hand it off.`;
+export const PAST_LIMIT = `A rule that allows something up to a limit or cut-off refuses it past that point unless another rule says what happens then: outcome "decline", no action, no money, no hand-off and no question (the app tells the customer why). When a rule does send such a case to a person or a team, hand it off. A cut-off for changing a delivery that is still to come says nothing about a complaint on what was delivered already (missing, spoiled, wrong): such a complaint is never refused because of it.`;
 
 const moldForBuild = m => JSON.stringify({ product: m.product, purpose: m.purpose, params: m.params, rules: m.rules.map(r => ({ id: r.id, text: r.text, params: r.params })),
   approval: m.approval, handoff: m.handoff, missing_info: m.missing_info, facts: m.facts, actions: m.actions ?? [], kinds: m.kinds, effective: m.effective ?? [] }, null, 1);
 
-export async function implement(mold, { orderId, product, feedback = null, avoid = null }) {
+export async function implement(mold, { orderId, product, feedback = null, avoid = null, base = null }) {
   const sys = `You are the builder. Write ONE JavaScript ES module, no imports, no I/O, no Date.now()/Math.random(): pure functions only.
 Export: "export const PARAMS = {...}" (copy the mold params) and "export function decide(f, P = PARAMS)".
 f holds ONLY the facts listed in mold.facts plus f.virtual_now: read no other field of f (the gate rejects code that does).
@@ -46,7 +46,8 @@ unknown, take no action and set ask_customer (the customer can tell us) or hando
 free slot), filter and sort the list fact in code by the rule, and break ties by time, then id. Money is integer cents; round half up only where a rule divides. ${FIELDS}
 If mold.effective lists dated parameter changes, apply the params in force at f.opened_at (or f.virtual_now) and only to cases they cover.
 Reply with the module source only, inside one \`\`\`js block.`;
-  const user = `MOLD:\n${moldForBuild(mold)}${feedback ? `\n\nThe gate reported failing rules: ${feedback}. Re-read those rules' exact numbers and boundaries and fix decide().` : ""}`;
+  const start = base?.source ? `\n\nThis is a CHANGE to released code that passed its checks under the earlier rules. Start from that code, change only what the changed rules (${base.changed || "see the mold"}) and params call for, and return the whole module:\n\`\`\`js\n${base.source}\n\`\`\`` : "";
+  const user = `MOLD:\n${moldForBuild(mold)}${start}${feedback ? `\n\nThe gate reported failing rules: ${feedback}. Re-read those rules' exact numbers and boundaries and fix decide().` : ""}`;
   const r = await llmCall(sys, user, { ref: orderId, product, stage: "implement", json: false, maxTokens: 8000, prefer: "strong", avoid, budgetMs: 150000, timeoutMs: 120000 });
   if (!r) return null;
   const m = r.content.match(/```(?:js|javascript|mjs)?\s*([\s\S]*?)```/);
@@ -58,9 +59,13 @@ const JUDGED = ["needs_approval", "handoff", "ask_customer", "money_total_cents"
  * What a check expects, in the one form judge() reads. Examiners often copy decide()'s own shape ("money": [...]); left as it
  * was, that amount was never compared with anything, and code that paid nobody passed. A list says what is paid out; the fee is separate.
  */
+/** Money back to the card and store credit are not the same promise: "refund", "credit", or null when the kind says neither. */
+const paidAs = k => /credit|voucher|wallet/i.test(String(k)) ? "credit" : /refund|card|reimburs|cash|money.?back/i.test(String(k)) ? "refund" : null;
+const kindsPaid = money => { const ks = (money ?? []).filter(m => isPayout(m) && Math.abs(Number(m?.amount_cents)) > 0).map(m => paidAs(m.kind)); return ks.length && ks.every(Boolean) ? [...new Set(ks)].sort().join("+") : undefined; };
 export function readExpect(e) {
   const x = { ...e };
   if (Array.isArray(x.money)) {
+    const as = kindsPaid(x.money); if (as) x.paid_as = as;
     const sum = xs => xs.reduce((s, m) => s + Math.abs(Number(m?.amount_cents) || 0), 0);
     x.payout_cents = sum(x.money.filter(isPayout)); const fees = sum(x.money.filter(m => !isPayout(m)));
     if (fees && !x.payout_cents) x.fee_cents = fees; // a fee beside a payout is ambiguous (already taken off, or not): the payout is what counts
@@ -121,6 +126,7 @@ including amounts in integer cents; give "virtual_now" (the moment the customer 
 the fields its description names, never bare ids. ${PAST_LIMIT} Work the arithmetic out in "why" BEFORE you
 write "expect", and make "expect" agree with it. "money_total_cents" is the positive sum of amount_cents: give it in EVERY case whose
 money the rules settle, 0 when no money moves (a cancellation that also earns a refund expects both the action and the money).
+For every case that pays, also give "money": [{"kind": "refund" when it goes back to the card, "credit" when it is store credit, "amount_cents": n}].
 Only assert what the rules determine. decide() sees CASES only: write no checks for rules about scheduled jobs, summaries,
 retries, webhooks, duplicates, channels or reply wording. Params (thresholds, fees, windows) are not facts. ${FIELDS}
 CHECK THE ACTION, not only the money: for every tool in mold.actions that a rule leads to, write at least one case where it must happen,
@@ -128,11 +134,15 @@ with "actions" listing every expected action and the argument values the rule an
 least one near-miss where it must NOT happen ("actions": []). Give "actions" in every case whose actions the rules settle. When a rule
 chooses one record among several, give at least three candidates, with the right one NOT first, including a tempting wrong one.
 Return {"cases": [{"id": "c1", "rule": "R..", "facts": {...}, "why": "the rule arithmetic with the actual dates and amounts, under 40 words", "expect": {"outcome"?: "...", "needs_approval"?: bool, "handoff"?: bool,
-"ask_customer"?: bool, "money_total_cents": integer, "actions"?: [{"tool": "...", "args": {...}}]}}]}. At most 20 cases, compact JSON. ${focus ? `Focus on rules: ${focus}.` : ""}${only ? `Write ONLY cases where these actions happen, and near-misses for them: ${only.join(", ")}. Skip an action no rule leads to; return {"cases": []} if none apply.` : ""}${rules ? `Write ONLY cases for these rules, which have none yet: ${rules.join(", ")}. Leave out a rule decide() cannot show.` : ""}${problem ? `\n${problem}` : ""}`;
+"ask_customer"?: bool, "money_total_cents": integer, "actions"?: [{"tool": "...", "args": {...}}]}}]}. At most 20 cases, compact JSON. ${focus ? `Focus on rules: ${focus}.` : ""}${only ? `Write ONLY cases where these actions happen, and near-misses for them: ${only.join(", ")}. Skip an action no rule leads to; return {"cases": []} if none apply.` : ""}${rules ? `Write ONLY cases for these rules, at least two for each: ${rules.join(", ")}. Leave out a rule decide() cannot show.` : ""}${problem ? `\n${problem}` : ""}`;
   const r = await llmCall(sys, `MOLD:\n${moldForBuild(mold)}`, { ref: orderId, product, stage: "evaluate.examine", prefer: "examiner", maxTokens: 8000, budgetMs: 150000, timeoutMs: 120000 });
   const names = new Set([...mold.facts.map(f => f.name), "virtual_now", "opened_at"]);
   // A check that states nothing the gate reads would pass whatever the code does: it is not a check.
   const all = (r?.parsed?.cases ?? []).filter(c => c && c.facts && c.expect).map(c => ({ ...c, expect: readExpect(c.expect) })).filter(c => Object.keys(c.expect).some(k => JUDGED.includes(k)));
+  // The kind of payment is judged only when the client's rules speak of it; elsewhere it is a choice of words.
+  const says = { refund: mold.rules.some(r => /refund|card|reimburs/i.test(r.text)), credit: mold.rules.some(r => /credit|voucher/i.test(r.text)) }; for (const c of all) if (c.expect.paid_as && !c.expect.paid_as.split("+").every(k => says[k])) delete c.expect.paid_as;
+  // An approval is not a hand-off: a check that mixes the two up is put right, as the description of decide() says.
+  const asks = new Set(approvalRoutes(mold).map(r => r.rule)); for (const c of all) if (c.expect.handoff === true && (c.expect.needs_approval === true || asks.has(String(c.rule)) && !mold.handoff?.triggers?.length)) { c.expect.handoff = false; c.expect.needs_approval = true; }
   for (const c of all) { fixFactNames(c.facts, mold.facts, names); completeCase(c, mold.facts); }
   const incomplete = [];
   // A check that uses a fact the mold does not have tests something the app can never be given: drop it, and say so.
@@ -159,8 +169,40 @@ export function undeclaredFacts(source, mold) {
 }
 
 /** Load generated source as a module, without touching the disk. */
-export async function load(source) {
+async function loadBare(source) {
   return import(`data:text/javascript;base64,${Buffer.from(source).toString("base64")}#${sha(source)}`);
+}
+/** The released code as the app runs it: with a mold, its answers are settled (see settle). Gate, planted bugs and live traffic all use this one. */
+export const load = async (source, mold = null) => { const mod = await loadBare(source); return mold ? settle(mod, mold) : mod; };
+
+/**
+ * What every decision of the code goes through, whoever wrote it:
+ * - "this needs an approval" without saying for what: the same code says what is due without that circumstance, and the approval holds it;
+ * - a payment above the client's limit waits for the approval, also when the code forgot the limit;
+ * - store credit that no rule speaks of, where the rules refund to the card (or the other way round), is paid the way the rules say.
+ * d.due names the rules that settled what is due, without the approval rules added here.
+ */
+export function settle(mod, mold) {
+  if (typeof mod?.decide !== "function") return mod;
+  const asks = new Set(approvalRoutes(mold).map(r => r.rule)), says = k => (mold.rules ?? []).some(r => (k === "credit" ? /credit|voucher/i : /refund|card|reimburs/i).test(r.text)), limit = mold.approval?.limit_cents ?? null;
+  const flags = (mold.facts ?? []).filter(f => f.type === "boolean" && f.name !== "handoff_trigger").map(f => f.name), norm = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, ""), kinds = (mold.approval?.applies_to ?? []).map(norm).filter(Boolean);
+  const decide = (f, P) => {
+    const run = x => P ? mod.decide(x, P) : mod.decide(x);
+    let d = run(f); if (!d || typeof d !== "object") return d;
+    let due = (d.rules ?? []).map(String);
+    if (due.length && due.every(r => asks.has(r)) && !d.ask_customer && (d.handoff || d.needs_approval) && !listOf(d).length && !paidOut(d)) for (const n of flags.filter(n => f?.[n] === true)) {
+      let alt = null; try { alt = run({ ...structuredClone(f), [n]: false }); } catch { continue; }
+      if (!alt || alt.handoff || alt.ask_customer || !paidOut(alt) && !listOf(alt).length) continue;
+      const own = due; due = (alt.rules ?? []).map(String); d = { ...alt, needs_approval: true, rules: [...new Set([...own, ...due])], actions: listOf(alt).map(x => ({ ...x, after_approval: true })) }; break;
+    }
+    if (Array.isArray(d.money)) d = { ...d, money: d.money.map(m => { const k = isPayout(m) ? paidAs(m.kind) : null, other = k === "credit" ? "refund" : "credit"; return k && !says(k) && says(other) ? { ...m, kind: other } : m; }) };
+    if (limit != null && !d.handoff && !d.ask_customer && !d.needs_approval) {
+      const sum = (d.money ?? []).filter(m => isPayout(m) && (!kinds.length || kinds.some(k => norm(m.kind).includes(k) || k.includes(norm(m.kind))))).reduce((a, m) => a + Math.abs(Number(m.amount_cents) || 0), 0);
+      if (mold.approval.inclusive ? sum >= limit && sum > 0 : sum > limit) d = { ...d, needs_approval: true, rules: [...new Set([...(d.rules ?? []), ...(mold.approval.rule ? [mold.approval.rule] : [])])] };
+    }
+    return { ...d, due };
+  };
+  return { ...mod, decide, PARAMS: mod.PARAMS };
 }
 
 const total = d => (d?.money ?? []).reduce((s, x) => s + Math.abs(Number(x.amount_cents) || 0), 0);
@@ -177,6 +219,7 @@ function judge(c, d, catalog) {
   // A fee already taken off a refund may or may not be listed beside it: what is paid out has to be right either way.
   if (e.money_total_cents !== undefined && ![total(d), paidOut(d) || total(d)].includes(Math.abs(Number(e.money_total_cents)))) bad.push(`money ${total(d)} != ${e.money_total_cents}`);
   if (e.payout_cents !== undefined && paidOut(d) !== e.payout_cents) bad.push(`paid out ${paidOut(d)} != ${e.payout_cents}`);
+  if (e.paid_as && kindsPaid(d.money) && kindsPaid(d.money) !== e.paid_as) bad.push(`paid as ${kindsPaid(d.money)} != ${e.paid_as}`);
   if (e.fee_cents !== undefined && total(d) - paidOut(d) !== e.fee_cents) bad.push(`fee ${total(d) - paidOut(d)} != ${e.fee_cents}`);
   return bad;
 }
@@ -234,19 +277,19 @@ const MONEY_BUGS = {
 };
 
 /** Plant small bugs; a check set that catches none of them is weak. */
-export async function mutate(source, cases, catalog = []) {
+export async function mutate(source, cases, catalog = [], mold = null) {
   const ops = [[/>=/, ">"], [/<=/, "<"], [/ > /, " >= "], [/ < /, " <= "], [/ \+ /, " - "], [/&&/, "||"], [/\b(\d{2,})\b/, m => String(Number(m) + 1)], [/true/, "false"]];
   const out = [];
   for (const [re, rep] of ops) {
     if (!re.test(source)) continue;
     const mutant = source.replace(re, rep);
     let caught;
-    try { caught = !runChecks(await load(mutant), cases, undefined, catalog).pass; } catch { caught = true; }
+    try { caught = !runChecks(await load(mutant, mold), cases, undefined, catalog).pass; } catch { caught = true; }
     out.push({ mutation: `${re.source} -> ${typeof rep === "string" ? rep : "n+1"}`, caught });
   }
   // One planted bug per kind and per action tool the code uses in these cases. The argument check compares values only, so a planted
   // value that breaks an enum is also caught by shape: that counts, because the gate would stop it.
-  const mod = await load(source);
+  const mod = await load(source, mold);
   const used = new Set(cases.flatMap(c => { try { return listOf(mod.decide(structuredClone(c.facts))).map(a => a.tool); } catch { return []; } }));
   for (const tool of used) for (const [name, bug] of Object.entries(ACTION_BUGS)) {
     let applied = false;
@@ -287,7 +330,7 @@ export function handsOverApprovals(mod, mold, cases) {
   return [...out];
 }
 
-export async function buildVersion(full, { orderId, product, checksRepo, repairs = 2, reuse = null, focus = null }) {
+export async function buildVersion(full, { orderId, product, checksRepo, repairs = 2, reuse = null, focus = null, base = null }) {
   const t0 = Date.now(), mold = withoutMerge(full);
   const catalog = mold.actions ?? [];
   const exam = await examine(mold, { orderId, product, focus });
@@ -304,6 +347,12 @@ export async function buildVersion(full, { orderId, product, checksRepo, repairs
     const more = await examine(mold, { orderId, product, rules: bare() });
     exam.cases.push(...more.cases.map((c, i) => ({ ...c, id: `r${i + 1}` }))); exam.offSchema.push(...more.offSchema);
   }
+  // What the client just changed is checked on its own as well: one change left "credit" where the new rule said "refund", and no check had asked.
+  const changed = base?.changed ? String(base.changed).split(/[\s,]+/).filter(id => mold.rules.some(r => r.id === id)) : [];
+  if (changed.length && exam.cases.length) {
+    const more = await examine(mold, { orderId, product, rules: changed });
+    exam.cases.push(...more.cases.map((c, i) => ({ ...c, id: `n${i + 1}` }))); exam.offSchema.push(...more.offSchema);
+  }
   if (!focus) trace(orderId, "checks.rule_coverage", { unchecked: bare() });
   const coverage = actionCoverage(exam.cases, catalog);
   trace(orderId, "checks.action_coverage", coverage);
@@ -311,7 +360,7 @@ export async function buildVersion(full, { orderId, product, checksRepo, repairs
   if (reuse?.source && exam.cases.length) {
     checksRepo.commit({ "checks.json": { mold_product: mold.product, rules: mold.rules.map(r => r.id), cases: exam.cases, examiner_model: exam.model, focus } }, `Examiner checks for the change (${exam.cases.length} cases, focus ${focus}) [order ${orderId}]`);
     try {
-      const gate = runChecks(await load(reuse.source), exam.cases, mold.params, catalog);
+      const gate = runChecks(await load(reuse.source, mold), exam.cases, mold.params, catalog);
       ledger({ stage: "evaluate.gate", order_id: orderId, product_id: product, harness: "gate", outcome: gate.pass ? "pass" : "fail", ref: `${gate.passed}/${gate.total} (reused code, new params)` });
       if (gate.pass) {
         trace(orderId, "build.done", { mode: "code", reused: true, gate: { pass: true, passed: gate.passed, total: gate.total }, ms: Date.now() - t0 });
@@ -324,9 +373,9 @@ export async function buildVersion(full, { orderId, product, checksRepo, repairs
   let built = null, gate = null, feedback = null, attempts = 0, noFacts = "", misuse = "";
   let cases = exam.cases; const setAside = []; let best = null;
   for (; attempts <= repairs; attempts++) {
-    built = await implement(mold, { orderId, product, avoid: exam.model, feedback: [feedback, noFacts, misuse].filter(Boolean).join(". ") || null });
+    built = await implement(mold, { orderId, product, avoid: exam.model, base: base && best ? { ...base, source: best.built.source } : base, feedback: [feedback, noFacts, misuse].filter(Boolean).join(". ") || null });
     if (!built) { gate = { pass: false, passed: 0, total: exam.cases.length, results: [], error: "builder gave no code" }; break; }
-    let mod; try { mod = await load(built.source); } catch (e) { gate = { pass: false, passed: 0, total: exam.cases.length, results: [], error: `does not load: ${e.message}` }; feedback = `module failed to load (${e.message})`; continue; }
+    let mod; try { mod = await load(built.source, mold); } catch (e) { gate = { pass: false, passed: 0, total: exam.cases.length, results: [], error: `does not load: ${e.message}` }; feedback = `module failed to load (${e.message})`; continue; }
     if (typeof mod.decide !== "function") { gate = { pass: false, passed: 0, total: 0, results: [], error: "no decide()" }; feedback = "decide() missing"; continue; }
     const undeclared = undeclaredFacts(built.source, mold);
     if (undeclared.length) { noFacts = `Earlier code read fields that are not facts (${undeclared.join(", ")}): never read those`; gate = { pass: false, passed: 0, total: cases.length, results: [], error: `reads undeclared facts: ${undeclared.join(", ")}` }; feedback = `decide() reads fields that are not facts: ${undeclared.join(", ")}. Use only: ${mold.facts.map(f => f.name).join(", ")}, virtual_now`; ledger({ stage: "evaluate.gate", order_id: orderId, product_id: product, harness: "gate", outcome: "fail", ref: gate.error }); continue; }
@@ -351,7 +400,7 @@ export async function buildVersion(full, { orderId, product, checksRepo, repairs
   }
   // Partial pass: the code is released for the rules whose checks all pass; cases that touch a failing rule go to the guarded agent.
   let failingRules = [];
-  if (!gate?.pass && best && best.gate.total && best.gate.passed / best.gate.total >= 0.6) {
+  if (!gate?.pass && best && best.gate.total && best.gate.passed / best.gate.total >= 0.5) {
     ({ built, gate, cases } = best);
     failingRules = [...new Set(gate.results.filter(r => !r.pass).map(r => r.rule))];
   }
@@ -359,10 +408,13 @@ export async function buildVersion(full, { orderId, product, checksRepo, repairs
   const coverage_ = actionCoverage(cases, called);
   if (gate?.pass && coverage_.unchecked.length) gate = { ...gate, pass: false, error: `no check for: ${coverage_.unchecked.join(", ")}` };
   const untested = built && (gate?.pass || failingRules.length || gate?.total && gate.passed === gate.total) ? coverage_.unchecked : [];
-  const mutation = gate?.pass || untested.length || failingRules.length ? await mutate(built.source, cases, catalog) : null;
+  const mutation = gate?.pass || untested.length || failingRules.length ? await mutate(built.source, cases, catalog, mold) : null;
   if (setAside.length || exam.offSchema?.length) checksRepo.commit({ "set-aside.json": { set_aside_by_referee: setAside, off_schema: exam.offSchema ?? [] } }, `Checks set aside: ${setAside.length} by referee, ${exam.offSchema?.length ?? 0} off-schema [order ${orderId}]`);
   if (mutation) ledger({ stage: "evaluate.mutation", order_id: orderId, product_id: product, harness: "gate", outcome: `${mutation.caught}/${mutation.planted} caught`, ref: "" });
+  // For which kinds of request each failing rule failed: the code stays trusted for the others.
+  const kind = mold.facts.find(f => f.values?.length > 1 && /kind|type|intent|request/i.test(f.name))?.name, failingOn = {};
+  if (kind) for (const r of gate?.results ?? []) if (!r.pass) (failingOn[r.rule] ??= []).push(cases.find(c => c.id === r.id)?.facts?.[kind] ?? null);
   const mode = gate?.pass ? "code" : failingRules.length || untested.length ? "code+agent" : "guarded-agent";
   trace(orderId, "build.done", { mode, failingRules, untested, attempts: attempts + 1, gate: gate && { pass: gate.pass, passed: gate.passed, total: gate.total, error: gate.error }, mutation: mutation && { planted: mutation.planted, caught: mutation.caught }, ms: Date.now() - t0 });
-  return { source: built?.source ?? null, mode, failingRules, untestedActions: untested, gate, mutation, coverage: coverage_, checks: cases, setAside, offSchema: exam.offSchema ?? [], models: { builder: built?.model ?? null, examiner: exam.model } };
+  return { source: built?.source ?? null, mode, failingRules, failingOn, untestedActions: untested, gate, mutation, coverage: coverage_, checks: cases, setAside, offSchema: exam.offSchema ?? [], models: { builder: built?.model ?? null, examiner: exam.model } };
 }

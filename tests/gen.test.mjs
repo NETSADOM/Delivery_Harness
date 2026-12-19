@@ -643,3 +643,29 @@ test("code that says only 'this needs an approval': the payment is worked out wi
     await w.send("K-70"); assert.deepEqual(w.of("teamchat_request_approval").map(a => [a.channel, a.amount]), [["school-desk", 725]]); assert.equal(w.of("payments_refund").length, 0);
   }
 });
+test("a change reuses the released code only when the code reads the changed number and no rule says anything new", () => {
+  const mold = { params: { cutoff_time: "17:00", limit_cents: 3000 }, rules: [{ id: "R1", text: "Skip until 17:00" }, { id: "R7", text: "Spoiled items get store credit above $30" }] };
+  const uses = 'export const PARAMS = {\n  cutoff_time: "17:00",\n  limit_cents: 3000\n};\nexport function decide(f, P = PARAMS) { return f.t > P.cutoff_time || f.c > P.limit_cents; }', fixed = uses.replace("P.cutoff_time", '"17:00"');
+  const cut = { params: { cutoff_time: "12:00" }, rules: [{ id: "R1", text: "Skip until 12:00" }] };
+  assert.equal(M.onlyNumbersChanged(cut, mold, uses), true); assert.equal(M.onlyNumbersChanged(cut, mold, fixed), false);
+  assert.equal(M.onlyNumbersChanged({ params: { limit_cents: 2000 }, rules: [{ id: "R7", text: "Spoiled items are refunded to the card above $20" }] }, mold, uses), false);
+});
+test("store credit where the rule says the card is a failing check", () => {
+  const c = k => ({ id: "c1", rule: "R7", facts: {}, expect: B.readExpect({ money: [{ kind: k, amount_cents: 900 }] }) }), mod = { decide: () => ({ outcome: "credit", rules: ["R7"], money: [{ kind: "store_credit", amount_cents: 900 }], actions: [] }) };
+  assert.equal(B.runChecks(mod, [c("refund")], undefined, []).pass, false); assert.equal(B.runChecks(mod, [c("credit")], undefined, []).pass, true); assert.equal(B.runChecks(mod, [c("payout")], undefined, []).pass, true);
+});
+test("settled code: the limit, the payment kind and a bare approval are put right the same way in the gate and in the app", () => {
+  const mold = { approval: { limit_cents: 2000, inclusive: false, applies_to: ["refund"], rule: "R2", channel: "accounts" }, facts: [{ name: "office", type: "boolean" }], rules: [{ id: "R2", text: "Refunds above 20 need Al's approval in #accounts" }, { id: "R3", text: "Office orders need Tom's approval in #office-orders" }, { id: "R7", text: "Spoiled items are refunded to the card" }] };
+  const m = B.settle({ decide: f => f.office ? { rules: ["R3"], handoff: true, money: [] } : { rules: ["R7"], money: [{ kind: "credit", amount_cents: f.c }] } }, mold);
+  const few = m.decide({ c: 2000 }), many = m.decide({ c: 2001 }), office = m.decide({ c: 500, office: true });
+  assert.deepEqual([few.money[0].kind, !!few.needs_approval, many.needs_approval, many.due.join()], ["refund", false, true, "R7"]);
+  assert.deepEqual([office.needs_approval, !!office.handoff, office.money[0].amount_cents, office.rules.join()], [true, false, 500, "R3,R7"]);
+});
+test("a rule that failed its checks for one kind of request is still trusted for the others", async () => {
+  for (const [on, asked] of [[{ Q1: ["swap"] }, 0], [{ Q1: ["missing"] }, 1], [{ Q1: [null] }, 1], [null, 1]]) {
+    const w = shop(); let agents = 0; w.say(725); script.read.facts.request_kind = "missing"; script.agent = () => { agents = 1; return { rules: ["Q1"], outcome: "decline", money: [], actions: [] }; };
+    w.app = createGenericApp({ version: "1.0.0", productId: `trust-${w.order}`, build: { mode: "code+agent", failingRules: ["Q1"], failingOn: on, source: 'export function decide(f) { return { outcome: "refund", rules: ["Q1"], money: [{ kind: "refund", amount_cents: f.affected_items_cents }], actions: [], needs_approval: false, handoff: false, ask_customer: false }; }' }, worldMcp: { tools: SHOP, listTools: async () => SHOP, call: async (name, args) => { if (name === "helpdesk_get_ticket") return { ticket: { order_id: w.order, text: "the ink was missing" } }; if (name === "orders_get") return { order: { id: w.order, total: 4750, lines: [{ item: "ink", price: "7.25", qty: 6 }] } }; w.calls.push({ name, args }); return { ok: true }; } },
+      mold: { format: "mold/v1", params: {}, reply: {}, notices: null, rules: [{ id: "Q1", text: "Missing items are refunded" }], kinds: [], approval: {}, facts: [{ name: "request_kind", type: "string", values: ["missing", "swap"], description: "" }, { name: "affected_items_cents", type: "integer", description: "" }] } });
+    await w.send("K-80"); assert.equal(agents, asked, JSON.stringify(on));
+  }
+});

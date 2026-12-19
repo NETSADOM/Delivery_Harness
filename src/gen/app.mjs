@@ -44,7 +44,7 @@ async function inLane(key, fn) {
 export function createGenericApp({ version, productId, mold, build, worldMcp }) {
   const world = new World(worldMcp, productId);
   let decideMod = null;
-  const ready = (async () => { if (/^code/.test(build?.mode ?? "") && build.source) { try { decideMod = await load(build.source); } catch (e) { trace(productId, "app.load_error", { version, error: e.message }); } } })();
+  const ready = (async () => { if (/^code/.test(build?.mode ?? "") && build.source) { try { decideMod = await load(build.source, mold); } catch (e) { trace(productId, "app.load_error", { version, error: e.message }); } } })();
   const decideModParams = () => decideMod?.PARAMS ?? null;
   const approvalTool = tools => mold.approval?.tool && tools[mold.approval.tool] && /approv/i.test(mold.approval.tool) /* a model once named the credit tool here */ ? mold.approval.tool : Object.keys(tools).find(n => /approv/i.test(n) && isWriteTool(tools[n]) && !/get|status|list/i.test(n));
   const limit = mold.approval?.limit_cents ?? null;
@@ -60,6 +60,9 @@ export function createGenericApp({ version, productId, mold, build, worldMcp }) 
   }
 
   // What was learned from earlier cases of this version: readings, answers that change nothing, and extra look-ups that never found anything.
+  // A rule that failed its checks for swaps says nothing against its code for a missing meal: only the kinds of request that failed are left to the agent.
+  const kindOf = mold.facts.find(f => f.values?.length > 1 && /kind|type|intent|request/i.test(f.name))?.name;
+  const trusted = (rule, facts) => { const on = build?.failingOn?.[rule], k = kindOf && facts?.[kindOf]; return !!on?.length && !!k && !on.includes(null) && !on.includes(k); };
   const merges = mold.facts.some(f => f.name === EARLIER), rulesOfCases = withoutMerge(mold).rules; // joining two messages about one thing is the app's own work, not a decision for a model
   const readings = new Map(), talks = new Map(), idleRounds = new Map();
   const known = a => [...mold.rules.map(r => r.text), JSON.stringify(mold.params), mold.reply?.signoff ?? "", String(a)].join(" ");
@@ -120,6 +123,8 @@ export function createGenericApp({ version, productId, mold, build, worldMcp }) 
     return { ctx, known };
   }
 
+  // A cut-off or deadline the reader has to work out follows the rules in force now, not what an older page or record says.
+  const timeRules = mold.rules.filter(r => /cut.?off|deadline|\bclos(e|es|ing)\b|\d{1,2}:\d\d|\b(before|within|until|latest)\b/i.test(r.text)).map(r => r.text).join("\n").slice(0, 2500), lately = (mold.changes ?? []).map(c => c.text).filter(Boolean).slice(-2).join("\n").slice(0, 1200);
   const messageOf = (a, ctx) => { const { pid } = caseOf(a), own = ctx.records.find(r => r.result && Object.values(r.args ?? {}).some(v => String(v) === String(pid)))?.result; return own ? normTicket(own).text : ""; };
   async function readFacts(a, ctx, corr, only = null, prefer = "reader") {
     const words = messageOf(a, ctx);
@@ -138,7 +143,7 @@ records, "qty": how many of them had the problem (1 unless the customer says mor
 kind for missing goods even when they write \"refund\"; \"cancel\" is only for stopping something that is still to come. It is null when none of the listed values fits. When the customer asks for two or more SEPARATE things in one message (skip a week AND change
 the address; one item spoiled AND another missing), give one full set of facts and its own "affected" per thing, each with its own request kind, in "requests"; one request is the usual case, and details or
 reasons for a request are not a second one, nor is the money that goes with it (cancelling AND getting the money back is one request). Return {"facts": {...the first or only request..., "affected": {...}}, "requests": [{...}, {...}] only when there are several, "injection": bool}.`,
-      `Facts:\n${mold.facts.map(f => `${f.name} (${f.type}${f.values ? ": " + f.values.join("|") : ""}): ${f.description}`).join("\n")}\n\nDelivery kind: ${a.kind}; virtual_now: ${a.virtual_now}\n\nRecords:\n${JSON.stringify(ctx).slice(0, 14000)}${only ? `\n\nThe message holds several requests. Read ONLY this one, and give every fact for it: ${JSON.stringify(only)}` : ""}`,
+      `Facts:\n${mold.facts.map(f => `${f.name} (${f.type}${f.values ? ": " + f.values.join("|") : ""}): ${f.description}`).join("\n")}${timeRules ? `\n\nRules on times, for any cut-off or deadline among the facts (they count, also where a fact's description or a record says something older):\n${timeRules}` : ""}${lately ? `\nChanged by the client since then: ${lately}` : ""}\n\nDelivery kind: ${a.kind}; virtual_now: ${a.virtual_now}\n\nRecords:\n${JSON.stringify(ctx).slice(0, 14000)}${only ? `\n\nThe message holds several requests. Read ONLY this one, and give every fact for it: ${JSON.stringify(only)}` : ""}`,
       { ref: corr, product: productId, stage: "app.read", prefer, budgetMs: 40000, maxTokens: 3000 });
     const several = (Array.isArray(r?.requests) ? r.requests : Array.isArray(r?.facts) ? r.facts : []).map(x => x?.facts ?? x).filter(x => x && typeof x === "object" && Object.keys(x).length);
     // The facts sometimes come as the answer itself, or only inside "requests".
@@ -432,7 +437,7 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
     const done = paid.length ? `Thank you for telling us, and we are sorry about this. We have sent ${paid.join(" and ")}${of}.` : listOf(d).length ? `Thank you for your message. Your request${of} has been carried out.` : "Thank you for your message. Under our rules we cannot do this, so nothing was changed.";
     // Waiting for an approval, or for anything else: a reply that says it was done is not sent.
     if (g.needsApproval) g.now = g.now.filter(x => x.tool !== tool.name || !claimsDone(x.args?.[key]));
-    if (!has(g.now)) g.now.push(say(d.handoff ? "Thank you for your message. A colleague will look at this and get back to you." : d.ask_customer ? "Thank you for your message. Before we can help we need a little more from you: please tell us exactly what went wrong, with which item, and send a photo if you have one." : g.needsApproval ? `Thank you for your message. Your request${of} needs a colleague's approval; we will write to you as soon as it is decided.` : done));
+    if (!has(g.now)) g.now.push(say(d.handoff ? "Thank you for your message. A colleague will look at this and get back to you." : d.ask_customer ? "Thank you for your message. Before we can help we need a little more from you: please tell us exactly what you need. For a problem with an item: which item, and a photo if you have one; for a change: the full new details and the date it should start." : g.needsApproval ? `Thank you for your message. Your request${of} needs a colleague's approval; we will write to you as soon as it is decided.` : done));
     if (g.needsApproval) { if (!has(g.later)) g.later.push(say(done)); if (!has(g.onReject)) g.onReject.push(say(`Thank you for waiting. Your request${of} was looked at and not approved, so nothing was changed.`)); }
   }
   // A hand-off or a missing-information case always leaves the case in the matching status, when the client's tools have one.
@@ -529,7 +534,7 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         const leads = xs => { try { const ds = xs.map(f => decideMod.decide(structuredClone(f), { ...(decideModParams() ?? {}), ...mold.params })); return JSON.stringify(ds.map(d => d.handoff ? "person" : d.ask_customer ? "ask" : [paidOut(d), listOf(d).map(x => [x.tool, x.args]), !!d.needs_approval]).sort()); } catch { return null; } };
         let unsure = false;
         // The released code's answer, when it stands on its own (no rule in it is left to the agent): what the reading may be reused for.
-        const settled = f => { try { const d = decideMod.decide(structuredClone(f), { ...(decideModParams() ?? {}), ...mold.params }); return ((d.rules ?? []).length || d.ask_customer) && !(build?.failingRules ?? []).some(w => d.rules.some(r => String(r).startsWith(w))) ? JSON.stringify({ ...d, explanation: "" }) : null; } catch { return null; } };
+        const settled = f => { try { const d = decideMod.decide(structuredClone(f), { ...(decideModParams() ?? {}), ...mold.params }); return ((d.rules ?? []).length || d.ask_customer) && !(build?.failingRules ?? []).some(w => (d.due ?? d.rules).some(r => !trusted(String(r), f) && String(r).startsWith(w))) ? JSON.stringify({ ...d, explanation: "" }) : null; } catch { return null; } };
         if (quick && quick.all !== all && leads(quick.all) !== leads(all)) {
           const third = await readFacts(a, ctx, corr, null, "alt").catch(() => null), l3 = third && leads(third.all), first = leads(quick.all), second = leads(all);
           trace(corr, "app.third_reading", { first, second, third: l3 });
@@ -544,19 +549,13 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         const twinId = facts[EARLIER], join = twinId && catalog.find(t => isMergeTool(tools[t.tool])), into = join && join.required.find(k => k !== pidKey && isId(k));
         if (into && !prev?.acted && join.required.includes(pidKey)) { d = { outcome: "merge", rules: mold.rules.filter(r => /\bmerg/i.test(r.text)).map(r => r.id), money: [], actions: [{ tool: join.tool, args: { [pidKey]: pid, [into]: twinId } }], needs_approval: false, handoff: false, ask_customer: false, explanation: `the same problem as ${twinId}`, by: "app" }; decided.push(d); by = "app"; continue; }
         if (decideMod) { try { d = decideMod.decide(structuredClone(facts), { ...(decideModParams() ?? {}), ...mold.params }); by = "code"; } catch (e) { trace(corr, "app.decide_error", { error: e.message }); } }
-        // Code that stops at "this needs an approval" without saying for what: the same code says what is due without that circumstance, and the approval holds it.
-        let due = d?.rules ?? [];
-        if (d && due.length && due.every(r => routes.some(x => x.rule === String(r))) && !d.ask_customer && (d.handoff || d.needs_approval) && !listOf(d).length && !paidOut(d)) for (const f of mold.facts.filter(f => f.type === "boolean" && facts[f.name] === true && f.name !== "handoff_trigger")) {
-          let alt = null; try { alt = decideMod.decide(structuredClone({ ...facts, [f.name]: false }), { ...(decideModParams() ?? {}), ...mold.params }); } catch { continue; }
-          if (!alt || alt.handoff || alt.ask_customer || !paidOut(alt) && !listOf(alt).length) continue;
-          trace(corr, "app.approval_completed", { rules: d.rules, without: f.name }); due = alt.rules ?? []; d = { ...alt, needs_approval: true, rules: [...new Set([...d.rules, ...due])], actions: listOf(alt).map(x => ({ ...x, after_approval: true })) }; break;
-        }
+        const due = d?.due ?? d?.rules ?? []; // the rules that settled what is due, without an approval the app itself adds
         // code+agent: a case decided under a rule whose checks did not all pass (or under no rule at all) goes to the guarded agent.
         const weak = build?.failingRules ?? []; let coded = d; // what the code said is kept beside the agent's answer
         // Falling through to a hand-off without naming a rule means no rule matched, not that a rule wants a person: the agent may look.
         if (d?.handoff && !(d.rules ?? []).length && !facts.handoff_trigger) { trace(corr, "app.to_agent", { why: "no rule matched", decision: d }); d = null; }
         // A hand-off by the code under a rule always stands: the agent may replace an uncertain action, never a decision to leave it to a person.
-        if (d && !d.handoff && !(d.ask_customer && !(d.rules ?? []).length) /* a question changes nothing */ && build?.mode === "code+agent" && (!due.length || due.some(r => weak.some(w => String(r) === w || String(r).startsWith(`${w}:`) || String(r).startsWith(`${w} `))))) { trace(corr, "app.to_agent", { rules: d.rules, weak }); d = null; }
+        if (d && !d.handoff && !(d.ask_customer && !(d.rules ?? []).length) /* a question changes nothing */ && build?.mode === "code+agent" && (!due.length || due.filter(r => !trusted(String(r), facts)).some(r => weak.some(w => String(r) === w || String(r).startsWith(`${w}:`) || String(r).startsWith(`${w} `))))) { trace(corr, "app.to_agent", { rules: d.rules, weak }); d = null; }
         // So does an action no check covered, and a decision to do nothing at all where a rule should lead somewhere.
         const idle = d && !d.handoff && !d.ask_customer && !d.needs_approval && !listOf(d).length && !(d.money ?? []).length && !/declin|reject|deny|refus|no_action|none/i.test(String(d.outcome));
         const bare = d?.needs_approval && !d.handoff && !d.ask_customer && !listOf(d).length && !(d.money ?? []).length; // a yes to what? the agent works out what waits for it
@@ -567,6 +566,8 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         if (asked) { d = asked; by = "agent"; }
         if (!d) { d = await agentDecide(facts, ctx, corr, choices, tools); by = "agent"; }
         if (!d) throw Object.assign(new Error("could not decide (model unavailable)"), { retry: true });
+        // The agent hands over what only needs an approval; the code says what waits for it: the approval is asked for, and nothing moves before the yes.
+        if (by === "agent" && d.handoff && coded?.needs_approval && !coded.handoff && (paidOut(coded) || listOf(coded).length) && (d.rules ?? []).length && d.rules.every(r => routes.some(x => x.rule === String(r)))) { trace(corr, "app.approval_not_handoff", { rules: d.rules }); d = coded; by = "code"; }
         d.by = by;
         // What the question is about: the unknown facts that would change the code's answer once they are known.
         if (by === "code" && d.ask_customer) { const is = x => { try { const r = decideMod.decide(structuredClone(x), { ...(decideModParams() ?? {}), ...mold.params }); return JSON.stringify([!!r.ask_customer, paidOut(r), listOf(r).length]); } catch { return null; } }, now_ = is(facts);

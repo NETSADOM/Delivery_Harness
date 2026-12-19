@@ -371,6 +371,19 @@ A rule that no longer fits because of the change is returned with its new text a
   return patch;
 }
 
+/**
+ * May the released code run on with new parameters? Only when it reads every changed parameter (one had its cut-off written into the code, and the
+ * change did nothing), and no rule says anything new: "credited" that becomes "refunded" needs new code, whatever the numbers do.
+ */
+export function onlyNumbersChanged(patch, mold, source) {
+  const keys = Object.keys(patch.params ?? {}), bare = t => String(t ?? "").toLowerCase().replace(/\d+([.,:]\d+)*/g, "#").replace(/\s+/g, " ").trim();
+  if (!keys.length || !source) return false;
+  const body = String(source).replace(/PARAMS\s*=\s*\{[\s\S]*?\n\s*\};?/, "");
+  return keys.every(k => k in (mold.params ?? {}) && new RegExp(`\\b(P|PARAMS|params)\\??\\.${k}\\b`).test(body) && !hasLiteral(body, mold.params[k]))
+    && (patch.rules ?? []).every(r => { const was = mold.rules.find(x => x.id === r.id); return was && bare(was.text) === bare(r.text); });
+}
+const hasLiteral = (body, v) => typeof v === "string" ? v.length > 2 && body.includes(v) : typeof v === "number" && v > 99 && new RegExp(`\\b${v}\\b`).test(body);
+
 export function applyChange(mold, patch, { orderId, text, effectiveFrom }) {
   const rules = mold.rules.map(r => ({ ...r }));
   for (const nr of patch.rules) {
