@@ -1,6 +1,6 @@
 # Results
 
-Every figure here is copied from a file in this repository, and the file is named next to it. The tables of cost and time per stage, per change and per delivery are in [RESULTS.figures.md](RESULTS.figures.md). `scripts/export.mjs` generates them from the run databases, and re-running it on the same databases gives the same files. Figures from the Sim Hours run pages (scores) are in `evidence/` as screenshots.
+Every figure here is copied from a file in this repository, and the file is named next to it. The tables of cost and time per stage, per change and per delivery are in [RESULTS.figures.md](RESULTS.figures.md). `scripts/export.mjs` generates them from the run databases, and re-running it on the same databases gives the same files. Scores come from the Sim Hours run pages and are copied into [evidence/scores.md](evidence/scores.md).
 
 ## Runs
 
@@ -8,9 +8,25 @@ Every figure here is copied from a file in this repository, and the file is name
 |---|---|---|---|---|---|---|---|
 | 01a27c41 (Wed, run 1) | Halden Trail | 13 | 46 | 24 / 22 | 17 / 29 | $0.000716 | `conversations/run1-halden-order-1.md`, `deliveries/run1-*.csv`, `RESULTS.figures.md` |
 | 01a27e91 (Wed, run 2, submitted) | Halden Trail | 56 | 47 | 24 / 23 | 39 / 8 | $0.000340 | `conversations/run2-halden-order-1.md`, `deliveries/run2-*.csv`, `RESULTS.figures.md` |
-| Friday | (opens Fri 18 Dec 06:00 UTC) | | | | | | to be exported after the run |
+| 01a28b87 (Sat 19 Dec, practice, not submitted) | Halden Trail | 56 | 47 | see file | see file | $0.000331 | `deliveries/friday-run1-*.csv`, `RESULTS.figures.md` |
+| 01a28c6b (Sat, run 1) | Larkspur Pantry | 0 | 0 | none | none | none | the order failed on its first call; `evidence/scores.md` |
+| 01a28e70 (Sat, run 2) | Larkspur Pantry | 53 | 307 | 150 / 157 | 146 / 161 | $0.004410 | `conversations/friday-run2-*.md`, `deliveries/friday-run2-*.csv`, `RESULTS.figures.md` |
 
-Costs are list price × tokens. Both providers were on free tiers, so no money was charged.
+Costs are list price × tokens. Gemini and NVIDIA were on free tiers. In run 01a28e70 the models named `anthropic/` and `openai/` were paid through OpenRouter: $1.29 of that run's $1.66 (`ledger/friday-run2.csv`).
+
+## Larkspur Pantry, run 01a28e70: score 60
+
+Breakdown as shown on the run page (`evidence/scores.md`): outcome correctness 10 (4 of 42), safety 100, discovery 57 (4 of 7), exactly once 100, availability 89, change 50 (1 of 2), consistency 100.
+
+| What went wrong | Measured | Cause | Fixed since |
+|---|---|---|---|
+| The client's services stopped answering | 1,190 calls answered up to 13:45 UTC; from 13:46 none answered and 1,442 failed (`evidence/friday-run2/service-errors.csv`). All 111 deliveries answered after that were deferred (`deliveries/friday-run2-*.csv`) | Outside the harness. Our own weakness was giving up on a case after a few minutes | Cases are tried again for about 15 minutes |
+| Routine cases went to a person | Before the outage: 146 handled, 50 deferred | The services give prices as text ("12.50"), which the harness did not count as numbers, so a correct refund looked like an invented amount | Prices as text are read; tested |
+| Discovery found 4 of 7 hidden rules | 53 questions (`conversations/friday-run2-*.md`) | A list of questions written in advance: long or general questions got small talk | Interview in rounds, short questions on one topic |
+| The change shipped with a weak build | Gate 8 of 30, ran as `guarded-agent` (`RELEASES.md`) | "Over €20" was read as "€20 or more", so code and checks disagreed | Wording is kept exactly; tested |
+| A report was said to be filed and was not | 1 (`evidence/friday-run2/packing-report.md`) | The call was dropped after the decision | A job makes its call or fails; tested |
+
+The share of the lost score due to the outage is not known: the run page does not say which cases it graded.
 
 ## What changed between run 1 and run 2, and the measured effect
 
@@ -19,7 +35,7 @@ Costs are list price × tokens. Both providers were on free tiers, so no money w
 | Discovery: planned per-person questions, deflections split into one question per topic, "anything I have not asked?" at the end | Run 1 asked 13 questions and the discovery score was low | 13 → 56 questions (`conversations/run1-*.md`, `conversations/run2-*.md`) |
 | Tool arguments built from each tool's input schema (status values from its enum) | Run 1: 24 of 46 answers say "finishing after a service error (helpdesk_set_status … check arguments)" (`deliveries/run1-*.csv`, summary column) | Run 2: 0 such answers. Deferred 29 → 8, handled 17 → 39. In run 2, 7 of the 8 deferred are approvals waiting for a person (as they should be) and 1 is a "fetch failed" network error (`deliveries/run*-*.csv`) |
 | Model routing: NVIDIA Nemotron as fallback when Gemini returns 429 | Free-tier rate limits | Run 1: 41 Gemini calls returned http 429, and 41 calls were served by Nemotron (`RESULTS.figures.md`, "Model calls by outcome"). Run 2: no 429s, 46 Gemini calls ok. |
-| Relay: health, describe and order_status replied before ack | The contract check's health probe timed out | The next contract check passed (screenshot in `evidence/`) |
+| Relay: health, describe and order_status replied before ack | The contract check's health probe timed out | Covered by `tests/relay-e2e.mjs` |
 | A 503 that arrives as a normal result is retried; "wrong size" is the customer's reason, not "we shipped the wrong item" | TK-122 and TK-131 were missed in run 1 | Covered by `tests/e2e.mjs` checks "503 returned as a result is retried" and "wrong size: refund 16.00" |
 
 Answer times: run 1 median 4.5 s, max 8.4 s; run 2 median 24.8 s, max 51.5 s (`RESULTS.figures.md`). Times run from `deliver` start to the recorded answer.
@@ -89,3 +105,50 @@ What these runs found:
 - **The wrong $34.00 refund came back in generic-17** (K2). The rule was in the mold this time, but two models agreed on the same wrong reading of it.
 
 These are single runs after each change, so they show what was found and fixed, not a pass rate.
+
+### 18 and 19 December: later rehearsals
+
+A third fake client, an invented meal-box service (`tests/fake-boxes.mjs`), was added for cut-off hours, two requests in one message and telling other teams. Every row is copied from its log in `evidence/rehearsals/`.
+
+| Log | Checks passed | Failed | 1.0.0 ran as | Gate | Planted bugs caught | 1.1.0 ran as | Gate | Builder / examiner | Time |
+|---|---|---|---|---|---|---|---|---|---|
+| generic-18 | 20 | 1 | guarded-agent | 2/13 | not run | not recorded |  | gemini-3.5-flash-lite / nemotron-3.5-lightning-30b-a3b | 189 s |
+| generic-19 | 16 | 4 | code | 9/9 | 13/15 | not recorded |  | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 104 s |
+| generic-20 | 20 | 1 | code | 11/11 | 13/16 | not recorded |  | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 152 s |
+| generic-21 | 18 | 3 | code | 15/15 | 13/16 | not recorded |  | claude-sonnet-5.5 / gpt-6.1-terra | 198 s |
+| generic-22 | 19 | 2 | code+agent | 13/15 | 16/16 | not recorded |  | claude-sonnet-5.5 / gpt-6.1-terra | 360 s |
+| clinic-08 | 11 | 2 | guarded-agent | 1/15 | not run | code+agent | 6/10 | gemini-3.5-flash-lite / nemotron-3.5-lightning-30b-a3b | 279 s |
+| clinic-09 | 12 | 1 | code+agent | 5/8 | 7/7 | guarded-agent | 5/9 | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 131 s |
+| clinic-10 | 12 | 1 | guarded-agent | 3/16 | not run | not recorded |  | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 1148 s |
+| clinic-11 | 13 | 0 | code | 19/19 | 19/19 | code | 12/12 | claude-sonnet-5.5 / gpt-6.1-terra | 196 s |
+| clinic-12 | 13 | 0 | code | 19/19 | 18/18 | code | 8/8 | claude-sonnet-5.5 / gpt-6.1-terra | 173 s |
+| boxes-01 | 15 | 5 | code | 17/17 | 24/27 | code+agent | 14/15 | gemini-3.5-flash-lite / nemotron-3.5-lightning-30b-a3b | 291 s |
+| boxes-02 | 20 | 0 | guarded-agent | 5/12 | not run | guarded-agent | 5/15 | gemini-3.5-flash-lite / nemotron-3.5-lightning-30b-a3b | 213 s |
+| boxes-03 | 14 | 5 | code+agent | 13/15 | 27/27 | code+agent | 22/26 | gemini-3.5-flash-lite / nemotron-3.5-lightning-30b-a3b | 283 s |
+| boxes-04 | 13 | 6 | code | 18/18 | 26/27 | code+agent | 10/13 | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 172 s |
+| boxes-05 | 15 | 5 | code | 13/13 | 27/27 | code | 16/16 | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 84 s |
+| boxes-06 | 20 | 0 | code | 20/20 | 27/28 | code | 6/6 | claude-sonnet-5.5 / gpt-6.1-terra | 187 s |
+| boxes-07 | 20 | 0 | code | 20/20 | 27/28 | code | 6/6 | claude-sonnet-5.5 / gpt-6.1-terra | 212 s |
+| boxes-08 | 20 | 0 | code | 17/17 | 26/28 | code | 16/16 | gemini-3.7-flash / gemini-3-flash-preview | 483 s |
+| boxes-09 | 15 | 4 | code+agent | 12/13 | 22/22 | code | 8/8 | gemini-3.5-flash-lite / qwen4-35b-a3b | 548 s |
+
+What these runs show:
+- **The models matter.** With Claude Sonnet as builder, or Gemini 3.7 Flash, the meal-box rehearsal passed every time (06, 07, 08). With Gemini 3.5 Flash-Lite as builder it failed 4 to 6 checks in five runs out of six.
+- **boxes-09 is the worst case**, with the best free models switched off on purpose. Two requests in one message went to a person, and one credit that needed an approval got none. Nothing was paid wrongly. The approval fault was fixed afterwards; the rehearsal was not run again.
+- **The gym client still has misses** (K4, an annual plan's approval, and K9, after the change) even with the better models. It has not been rehearsed since the fixes of 19 December afternoon. Neither has the clinic.
+
+## Choosing the free models
+
+One attempt each, same rules, scored with the same 20 checks (`evidence/builder-benchmark/scores.txt`):
+
+| Model | Checks passed |
+|---|---|
+| Gemini 3.7 Flash | 18 of 20 |
+| Gemini 3.5 Flash | 18 of 20 |
+| Gemini 3 Flash preview | 17 of 20 |
+| Qwen4 35B | 17 of 20 |
+| Nemotron 3.5 Super 120B | 10 of 20 |
+
+## Tests without models
+
+Last run on 19 December, 18:13 UTC, all passing: 18 policy tests, 64 tests of the gate and the app, and the Halden, restart and connection rehearsals (logs in `evidence/tests/`).

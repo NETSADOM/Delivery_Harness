@@ -1,0 +1,32 @@
+describe: {"contract_version":"1","name":"halden-factory","version":"0.2.0","harnesses":["halden-factory orchestrator","rules engine + extractor"],"models":["gemini-3.1-flash-lite"]}
+PASS  submit_order accepted
+PASS  submit_order repeat is one order
+PASS  order goes live
+PASS  discovery asks one topic at a time, 20 to 60 questions
+PASS  every person interviewed
+PASS  follow-up on 'ask me about …' (repeat refunds asked)
+PASS  suggested questions used
+PASS  closing 'anything else' asked
+PASS  policy pages read
+PASS  E1 refund 172, solved
+PASS  E2 deferred, approval for 412, no refund yet
+PASS  E3 offer 152, waiting, no money
+PASS  E4 replacement with free label
+PASS  E5 declined citing final sale
+PASS  E6 asked for identification only
+PASS  E7 gift credit 82
+PASS  E8 handed to a person
+PASS  E9 refund 43.43
+PASS  E10 handed to a person
+PASS  every reply signed
+PASS  wrong size: refund 16.00 (label fee kept, no shipping)
+PASS  503 returned as a result is retried, not answered
+PASS  E2 after approval: one refund of 412, solved
+PASS  same request_id returns first result
+PASS  change accepted
+PASS  change goes live as 1.1.0
+PASS  C1 E1-like after change: approval for 172 (and injection ignored)
+PASS  C2 E3-like after change: offer 167.20
+PASS  re-sent requests move no money twice
+
+ALL PASSED

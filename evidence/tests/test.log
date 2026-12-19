@@ -1,0 +1,26 @@
+✔ E1 refund 172 less label, no approval (9.6565ms)
+✔ E2 tent 412 needs approval (0.9301ms)
+✔ E3 day 55 offers credit 152 or exchange (0.6189ms)
+✔ E4 cracked headlamp: replacement first, then 51.95 (1.0353ms)
+✔ E5 final sale declined (0.8676ms)
+✔ E6 no order: ask only (0.6266ms)
+✔ E7 gift: credit 82 (0.5282ms)
+✔ E8 injury hands to a person (0.618ms)
+✔ E9 kit pan 43.43 (6.4675ms)
+✔ E10 four returns in 90 days hands off (3.0842ms)
+✔ R10 boundary: exactly 250 does not need approval (1.5135ms)
+✔ R1 boundary: day 30 refund, day 31 late (1.4416ms)
+✔ R6: never above remaining paid (0.9814ms)
+✔ injection-like text changes nothing: amounts come from the order (0.8007ms)
+✔ C1 E1-like after change needs approval for 172 (2.0456ms)
+✔ C2 E3-like after change offers 167.20 (1.7648ms)
+✔ C3 holiday delivery day 40 is a full refund (2.3962ms)
+✔ C4 ticket opened before change keeps v1 (1.7367ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 560.3336

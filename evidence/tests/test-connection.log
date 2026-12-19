@@ -1,0 +1,7 @@
+PASS  first 12 connections cut, then every 25th: the order still goes live (15 cut, 2 order retries)
+PASS  the same order of the same run is still one order
+PASS  a second run with the same order id is built again, with no old payments in the way
+PASS  the first run's records are kept in their own file
+PASS  an address that can never work fails at once
+PASS  the run has expired: it stops trying
+ALL PASSED

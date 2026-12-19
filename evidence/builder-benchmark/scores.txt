@@ -1,0 +1,5 @@
+bench-gemini_3_5_flash.mjs 18/20
+bench-gemini_3_7_flash.mjs 18/20
+bench-gemini_3_flash_preview.mjs 17/20
+bench-nvidia_nemotron_3_5_super_vl_120b_a12b.mjs 10/20
+bench-qwen_qwen4_35b_a3b.mjs 17/20

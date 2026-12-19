@@ -1,4 +1,4 @@
-# halden-factory
+# Verified Delivery Harness (halden-factory)
 
 A delivery harness for Sim Hours (TRP2 Week 2). It implements Factory contract v1 and does the following:
 - takes a client's order and asks the client's people questions;
@@ -14,7 +14,7 @@ Requirements: Node 24 or later. There are no npm dependencies.
 
 **On a laptop, through the Sim Hours relay** (how the ranked runs were made):
 ```
-cp .env.example .env      # set SIMHOURS_RELAY_KEY, GEMINI_API_KEY, NVIDIA_API_KEY
+cp .env.example .env      # set SIMHOURS_RELAY_KEY, GEMINI_API_KEY, NVIDIA_API_KEY (OPENROUTER_API_KEY is optional)
 npm start                 # connects out to the relay; stop with `npm run stop` (it drains in-flight work)
 ```
 
@@ -57,20 +57,24 @@ npm run trace -- <id>         # follow one delivery or order through every step
 | `deliveries/<run>.csv` | every delivery: request id, kind, version that served it, status, time to answer | `scripts/export.mjs` |
 | `RELEASES.md` | every release: product, version, commit, time, run, gate | `scripts/export.mjs` |
 | `RESULTS.figures.md` | per-stage, per-change and per-delivery cost and time; model calls by outcome | `scripts/export.mjs` |
+| `evidence/` | rehearsal logs, test logs, the builder benchmark, service errors per minute, scores | the tests and scripts named in each file |
 | `RESULTS.md`, `CLAIMS.md` | what the figures mean; claims with their evidence and the known gaps | written by hand, citing the files above |
 
 Product repositories (one per client, plus a `-checks` repository holding the examiner's checks) are created by the harness during a run, under the bot identity `halden-factory-bot`. Each commit names its issue and its run.
 
 ## Registered harnesses and models
 
-| Harness | Where it runs | Models |
+| Harness | Runs | Models used |
 |---|---|---|
-| `halden` endpoint (relay), Wednesday and Friday runs | this repository on a laptop, `npm start` | main Gemini 3.1 Flash-Lite; strong Gemini 3.5 Flash-Lite; alt and fallback NVIDIA Nemotron 3.5 Lightning 30B-A3B |
-| sandbox image | `Dockerfile`, linux/amd64 | chosen at start from the sandbox model service's list (main: cheapest suitable; alt: another family; strong: a better one) |
+| `halden` endpoint (relay), this repository on a laptop | Halden Trail | Gemini 3.1 Flash-Lite; NVIDIA Nemotron 3.5 Lightning 30B as fallback |
+| `tenx` endpoint (relay), the same code | Larkspur Pantry, run 01a28e70 | Claude Sonnet 5.5, GPT-6.1 Terra and Claude Haiku 5.5 through OpenRouter until its $3 credit ran out; then Gemini Flash-Lite and Nemotron |
+| `tenx` endpoint, after that run | Larkspur Pantry, later runs | free models only, in the order given in [DESIGN.md](DESIGN.md) |
+
+The models each run really used are counted in [RESULTS.figures.md](RESULTS.figures.md).
 
 ## Credits
 
 - Built on Node 24 built-ins only: `node:sqlite`, `fetch`, `node:test` and `node:crypto`. No third-party packages.
-- Model providers: Google Gemini API and NVIDIA API Catalog, both on free tiers.
+- Model providers: Google Gemini API and NVIDIA API Catalog on free tiers, and OpenRouter with a $3 credit.
 - The code was written with an AI coding agent (Claude Code) and checked by running the tests above.
 - Classmates' notes in the cohort Slack about relay timeouts and model rate limits shaped the reply-before-ack and fallback designs.
