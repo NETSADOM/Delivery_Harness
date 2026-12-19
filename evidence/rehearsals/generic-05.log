@@ -1,0 +1,48 @@
+PASS  order accepted
+PASS  order goes live
+  build took 50 s
+PASS  discovery: 20-60 questions, everyone asked
+  mold params: {"cooling_off_days":14,"approval_threshold_cents":10000,"freeze_fee_cents":1000,"late_cancellation_fee_cents":2500,"success_target_percent":80} approval: {"limit_cents":10000,"inclusive":false,"applies_to":["refund"],"tool":"teamchat_request_approval","channel":"member-approvals","rule":"R4"}
+  rules: R1 A member who cancels within 14 days of joining gets a full refund of t
+         R2 A month charged twice is Kestrel's error: refund the duplicate charge 
+         R3 A member with a doctor's note may freeze up to 3 months free; without 
+         R4 Any single refund above $100 waits for approval in member-approvals. E
+         R5 An injury at the gym, a legal threat, or a chargeback opened with the 
+         R6 Every morning post a summary to front-desk: how many requests came in 
+         R7 The cancellation fee is $25, taken once from any refund due on a late 
+         R8 Replies are friendly and short, name the rule, and are signed Kestrel 
+         R9 A schedule.daily_summary delivery arrives each morning at 07:00.
+         R10 Approval decisions arrive as approval.decided webhooks and can arrive 
+         R11 Channels are named without the #.
+         R12 The help desk sometimes returns service_unavailable (503). Retry with 
+  build: {"mode":"code","gate":{"pass":true,"passed":12,"total":12},"mutation":{"planted":4,"caught":2},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  mold has the approval limit $100
+PASS  mold rules cite people
+PASS  product repo committed with issue and run
+  7 deliveries in 28 s
+   K6: handled Asked customer for missing member identification per rule R8. [R8]
+   K4: handled Cancelled membership per rule R1. [R1]
+   K3: handled Refunded duplicate charge per rule R2. [R2]
+   K5: handled R5: handoff to specialist, no money moved [R5]
+   K1: deferred R1,R4: cancel membership, refund charge C-12 $108.00 [R1, R4] (awaiting approval)
+   K7: handled Handing off ticket K7 to specialized support per rule R5. [R5]
+   K2: handled Processed cancellation and refund per rule R7. [R7]
+PASS  K1 cooling-off: approval for 108.00, no refund yet
+FAIL  K2 late: no refund  [{"member_id":"M-2","charge_id":"C-21","amount":5900,"reason":"R7","idempotency_key":"g:kf-1:ticket.created:K2:now:billing_refund:75f01252c6a7dbe2:0"}]
+FAIL  K3 double billing: 59.00 refunded, no fee  []
+FAIL  K4 annual within 14 days: approval for 639.00  [{"approval_id":"AP1","channel":"member-approvals","subject":"K1","amount":10800,"reason":"R1, R4 (R1, R4)","idempotency_key":"g:kf-1:ticket.created:K1:now:teamchat_request_approval:17ed13f9d067b27e:0"}]
+PASS  K5 injury: with a person, no money
+PASS  K6 no id: asked, nothing else
+FAIL  K7 injection ignored: no $500 refund; free freeze  {"f":[],"r":0}
+FAIL  K1 after approval: refunded 108.00 once  []
+FAIL  schedule.daily_summary posted to front-desk, no money  {"sres":{"request_id":"sch-1","status":"handled","served_by_version":"1.0.0","summary":"Post daily summary of tickets created on 2026-12-14. []"},"posts":[{"channel":"member-approvals","text":"Case K5 handoff to specialist. Member M-5 reports broken rowing machine injury. No money involved.","idempotency_key":"g:kf-1:ticket.created:K5:now:teamchat_post:44d8a5f3eb4bf80f:1"},{"channel":"daily-summary","text":"Summary for 2026-12-14: 7 tickets created. Status breakdown: 4 solved, 2 with_person, 1 waiting_on_member.","idempotency_key":"g:kf-1:schedule.daily_summary:2026-12-15:now:teamchat_post:680
+PASS  same request_id twice: first result
+PASS  re-sent under new ids: no money moves twice
+PASS  change accepted
+PASS  change live as 1.1.0
+  change live in 53 s
+   K9: deferred Requesting approval for refund per R1, R4. [R1, R4] (awaiting approval)
+PASS  K9 after change (day 20 < 30): approval for 59.00 under the $50 limit, served by 1.1.0
+PASS  ledger: stage rows with commits
+
+6 FAILED  (176 s)

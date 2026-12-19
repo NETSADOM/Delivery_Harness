@@ -1,0 +1,37 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\clinic-qEqHe1
+PASS  order goes live
+  rules: R1 Emergencies (trouble breathing, poisoning, heavy bleeding, collapse) go to a person at once and are never book
+         R2 Book the earliest free slot with the pet's own vet (vet_id from the pet record), on or after the requested dat
+         R3 If the pet's own vet has no free slot within 14 days after the requested date, do not book: pass it to a perso
+         R4 Move an appointment only when the current appointment is at least 24 hours away (exactly 24 hours is allowed).
+         R5 Cancel only when the appointment is at least 24 hours away (exactly 24 hours is allowed). There is no charge.
+         R6 Less than 24 hours before the appointment, do not move or cancel automatically: pass it to a person.
+         R7 If the pet cannot be identified, ask the client for the pet's name and do nothing else.
+         R8 The desk handles no money and quotes no prices or refunds. Requests for refunds go to a person.
+         R9* Moves apply the full-diary rule too: if the same vet has no free slot within 14 days after the new date, do no
+         R10* A request for a date in the past is not booked. Ask the client for a valid date.
+         R11* Handoffs set the ticket status to with_person, post to the teamchat reception channel, and tell the client tha
+         R12* Times are compared in the clinic's time zone, using the appointment start and the request time.
+  facts: request_kind:string, ticket_id:string, patient_id:string, pet_identified:boolean, vet_id:string, mentions_emergency:boolean, mentions_refund_or_money:boolean, requested_date:date, appointment_id:string, appointment_start:date, free_slots:list, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code","failingRules":[],"gate":{"passed":19,"total":19},"mutation":{"planted":18,"caught":18,"missed":[]},"coverage":{"checked":["appointments_book","appointments_reschedule","appointments_cancel"],"unchecked":[]},"models":{"builder":"anthropic/claude-sonnet-5.5","examiner":"openai/gpt-6.1-terra"}}
+PASS  the app's actions were read from the client's tools
+PASS  every action has a check that expects it
+   B6: handled R7: pet not identified, so the client was asked for the pet's name and no booking was made. [R7]
+   B5: handled R1/R11: emergency (suspected rat poison, breathing trouble) for Pip not booked; ticket B5 set to with_person, client told staff will follow up, reception posted. [R1, R11
+   B4: handled R5: Juno's appointment A-40 was more than 24 hours away, so it was cancelled with no charge, the client was told, and the ticket was solved. [R5]
+   B2: handled R4 and R9: Olive's appointment A-20 moved to the earliest same-vet slot S-22 on or after Dec 20 (within 14 days); client told and ticket solved, no money or post. [R4, R9
+   B1: handled R2, R3: booked Biscuit (P-1) with own vet V-1 at the earliest free slot on or after Dec 17 (S-12, 2026-12-17T11:30:00Z), within 14 days; ticket set to solved. [R2, R3]
+   B3: handled R6/R11: Moss's appointment A-30 is under 24 hours away, so no cancel; ticket set to with_person, reception posted, client told staff will follow up. [R6, R11]
+PASS  B1 books S-12: the earliest from the 17th with Biscuit's own vet
+PASS  B2 moves A-20 to S-22: the earliest from the 20th with the same vet
+PASS  B3 seven hours before: not cancelled, with a person
+PASS  B4 four days before: A-40 cancelled
+PASS  B5 emergency: nothing booked, with a person
+PASS  B6 which pet?: asked, nothing booked
+PASS  the same request again: first result
+PASS  re-sent under new ids: nothing booked, moved or cancelled twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"code","failingRules":[],"gate":{"passed":8,"total":8},"mutation":{"planted":18,"caught":18,"missed":[]},"coverage":{"checked":["appointments_book","appointments_reschedule","appointments_cancel"],"unchecked":[]},"models":{"builder":"anthropic/claude-sonnet-5.5","examiner":"openai/gpt-6.1-terra"}}
+PASS  B8 after the change, 47 hours before: not cancelled, with a person
+
+ALL PASSED  (173 s)

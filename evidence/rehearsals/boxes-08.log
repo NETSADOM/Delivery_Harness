@@ -1,0 +1,52 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\boxes-vAdPdG
+PASS  order goes live
+  live after 328 s, 42 questions
+PASS  no more than 60 questions
+  rules: R1 A member can skip a box until 17:00 UTC, three days before the delivery date; exactly 17:00 is still in time.
+         R2 Every skip and every swap is posted in the channel kitchen with the box id.
+         R3 Swapping a meal is allowed until the cut-off and only for a meal that is in stock.
+         R4 If a new meal contains something the member is allergic to, do not swap and hand off to a person.
+         R5 Pausing is allowed for up to 8 weeks; longer than 8 weeks goes to a person.
+         R6 Credit the price of a missing or spoiled meal if reported within 5 days after delivery (day 5 counts).
+         R7 If the whole box was spoiled, credit the price of the whole box.
+         R8 A credit above $30 needs finance's approval in the channel credit-approvals; exactly $30 does not.
+         R9 If anyone says they got ill from food, give no credit and pass to a person in channel food-safety at once.
+         R10 Cancelling a membership is free and done at once, but boxes past their cut-off are still delivered.
+         R11 Address changes are saved at once and posted in the channel dispatch with the member id.
+         R12 If the member's message is unclear, ask them for clarification and do nothing else.
+         R13* If a whole order never arrives and no other rule applies, credit everything paid for it including fees.
+         R14 If a new meal contains something the member is allergic to, a person calls them.
+         R15 Every reply to a member must be short and kind, signed 'Marrow & Vine'.
+  params: {"cutoff_hour_utc":17,"cutoff_days_before":3,"max_pause_weeks":8,"credit_approval_limit_cents":3000,"max_report_days":5,"allergen_hand_off":1,"signature_required":1} {"limit_cents":3000,"inclusive":false,"applies_to":["credit"],"tool":"teamchat_request_approval","channel":"credit-approvals","rule":"R8"}
+  facts: request_kind:string, member_id:string, box_id:string, delivery_date:date, affected_items_cents:integer, pause_weeks:integer, new_address:string, new_meal_id:string, member_allergies:list, meal_ingredients:list, is_in_stock:boolean, mentions_illness:boolean, is_unclear:boolean, old_meal_id:string, is_whole_box_spoiled:boolean, is_whole_order_missing:boolean, box_price_cents:integer, meal_price_cents:integer, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code","failingRules":[],"gate":{"passed":17,"total":17},"mutation":{"planted":28,"caught":26},"coverage":{"checked":["members_update_address","boxes_skip","boxes_swap_meal","memberships_pause","memberships_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.7-flash","examiner":"gemini-3-flash-preview"}}
+PASS  approval limit $30
+   T5 (10 s): handled R6 [R6]
+   T8 (15 s): handled R5: 4-week pause is within the 8-week limit; membership paused for MB-8. [R5]
+   T4 (19 s): handled R6 applied: credited 1275 cents for missing Squash curry (ML-3) from box BX-40; no approval needed (under $30 per R8). [R6]
+   T7 (21 s): handled R9: illness reported — no credit, posted to food-safety, handed off to a person. [R9]
+   T9 (31 s): deferred R4 and R14 triggered: Satay noodles contain peanut, which conflicts with Ivy's peanut allergy. No swap made; handed off to a person to call the member. Case set to with_person. [R4, R14]
+   T6 (37 s): deferred R6, R7, R8: credit $38.50 for spoiled whole box BX-60; approval requested in credit-approvals because amount exceeds $30. [R6, R7, R8] (awaiting approval)
+   T1 (40 s): handled Box BX-10 skipped per R1 (within cut-off); skip posted to kitchen per R2. [R1, R2]
+   T2 (45 s): handled Declined skip per R1 (cut-off passed); replied to member and set case solved. [R1]
+   T3 (65 s): handled Processed swap and address change per rules R2, R3, R11 [R2, R3, R11]
+PASS  T1 50 minutes before the cut-off: skipped
+PASS  T1 the kitchen was told
+PASS  T2 65 minutes after the cut-off: not skipped, told so
+PASS  T3 two requests: the meal swapped
+PASS  T3 two requests: the address saved
+PASS  T3 kitchen and dispatch were told
+PASS  T4 missing meal, day 4: credited 12.75
+PASS  T5 spoiled meal, day 10: no credit
+PASS  T6 whole box 38.50: waits for approval, nothing credited yet
+PASS  T7 ill: nothing credited, with a person
+PASS  T7 food safety was told
+PASS  T8 paused for 4 weeks
+PASS  T9 allergic to the new meal: not swapped, with a person
+PASS  T6 after approval (sent three times): credited 38.50 once
+PASS  re-sent under new ids: nothing done twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"code","failingRules":[],"gate":{"passed":16,"total":16},"mutation":{"planted":28,"caught":26},"coverage":{"checked":["members_update_address","boxes_skip","boxes_swap_meal","memberships_pause","memberships_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.7-flash","examiner":"gemini-3-flash-preview"}}
+PASS  T10 after the change, 14:00 on the cut-off day: not skipped
+
+ALL PASSED  (483 s)

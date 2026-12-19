@@ -1,0 +1,10 @@
+.env
+node_modules/
+data/
+*.sqlite
+*.log
+
+# rehearsal logs are evidence
+!evidence/**/*.log
+# local MCP client config (may hold a relay key)
+.mcp.json

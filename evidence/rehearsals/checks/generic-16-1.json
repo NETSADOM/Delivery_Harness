@@ -1,0 +1,532 @@
+{
+  "mold_product": "kestrel-membership-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t1",
+        "member_id": "m1",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-01-10",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 20000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 20000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m1",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: request_date 10 days after join, within 14 cooling_off_days, full refund of joining fee + first month = 20000 cents"
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t2",
+        "member_id": "m2",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-01-15",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 20000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "no_refund",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: request_date 15 days after join, exceeds 14 cooling_off_days, no refund per R1 boundary"
+    },
+    {
+      "id": "c3",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t3",
+        "member_id": "m3",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-01-15",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 20000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 17500,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m3",
+              "effective": "end_of_month"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R2: day 15 after join, no refund of past months, membership ends end_of_month, $2500 cancellation_fee_cents taken from 20000 refund = 17500 remaining"
+    },
+    {
+      "id": "c4",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t4",
+        "member_id": "m4",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-01-20",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 20000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 15000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m4",
+              "effective": "end_of_month"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R2: day 20 after join, cancellation_fee_cents 2500 taken from 20000 = 15000 remaining, effective end_of_month"
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t5",
+        "member_id": "m5",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 20000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 20000,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 20000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: duplicate_charge_cents 20000 matches first_month_paid_cents, full refund of duplicate, no fee per R3"
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t6",
+        "member_id": "m6",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 20000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 10000,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 10000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: duplicate_charge_cents 10000 matches half of first_month_paid_cents, but rule says refund duplicate charge in full; amount depends on which charge is duplicate"
+    },
+    {
+      "id": "c7",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t7",
+        "member_id": "m7",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": true,
+        "freeze_months": 2,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 2000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m7",
+              "months": 2,
+              "fee_cents": 0
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: has_doctors_note true, freeze_months 2 <= max_free_freeze_months 3, free freeze, fee_cents 0"
+    },
+    {
+      "id": "c8",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t8",
+        "member_id": "m8",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 2,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 2000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m8",
+              "months": 2,
+              "fee_cents": 2000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: has_doctors_note false, freeze_months 2, fee_cents = freeze_fee_monthly_cents 1000 * 2 = 2000"
+    },
+    {
+      "id": "c9",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t9",
+        "member_id": "m9",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 4,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 4000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m9",
+              "months": 3,
+              "fee_cents": 3000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: has_doctors_note false, freeze_months 4 > max_free_freeze_months 3, capped at 3 months, fee_cents = 1000 * 3 = 3000"
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t10",
+        "member_id": "m10",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 15000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 15000,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R5: refund_amount_cents 15000 > approval_limit_cents 10000, inclusive false, needs approval"
+    },
+    {
+      "id": "c11",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t11",
+        "member_id": "m11",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 10000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 10000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R5: refund_amount_cents 10000, inclusive false, exactly 10000 does not wait for approval"
+    },
+    {
+      "id": "c12",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t12",
+        "member_id": "m12",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 10000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": true,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false
+      },
+      "why": "R6: mentions_injury true, handoff to person, no refund decision per R6"
+    },
+    {
+      "id": "c13",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t13",
+        "member_id": "",
+        "member_email": "",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true
+      },
+      "why": "R7: no member_id and no member_email, missing_info action ask, do nothing else"
+    },
+    {
+      "id": "c14",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t14",
+        "member_id": "",
+        "member_email": "member@example.com",
+        "joined_on": "2024-01-01",
+        "request_date": "2024-02-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 10000,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R7: member_email provided, has valid contact, no ask needed despite missing member_id"
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

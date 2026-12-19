@@ -1,0 +1,50 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\generic-QwnVUd
+PASS  order accepted
+PASS  order goes live
+  build took 50 s
+PASS  discovery: 20-60 questions, everyone asked
+  mold params: {"cooling_off_days":14,"late_cancellation_fee_cents":2500,"approval_threshold_cents":10000,"free_freeze_limit_months":3,"paid_freeze_monthly_fee_cents":1000,"fee_dollars":25} approval: {"limit_cents":10000,"inclusive":false,"applies_to":["refund"],"tool":"teamchat_request_approval","channel":"member-approvals","rule":"R5"}
+  rules: R1 A member who cancels within 14 days of joining gets a full refund of t
+         R2 After day 14, no refund of past months; membership ends at the end of 
+         R3 A month charged twice is Kestrel's error: refund the duplicate charge 
+         R4 A member with a doctor's note may freeze up to 3 months free; without 
+         R5 Any single refund above $100 waits for approval in member-approvals. E
+         R6 An injury at the gym, a legal threat, or a chargeback opened with the 
+         R7 A request needs a member id or an email that matches a member. Without
+         R8 Every morning post a summary to front-desk: how many requests came in 
+         R9 Retry help desk service unavailable errors with the same idempotency k
+         R10 Approval decisions arrive as approval.decided webhooks and can arrive 
+         R11 A schedule.daily_summary delivery arrives each morning at 07:00.
+         R12 Channels are named without the #: member-approvals, front-desk.
+         R13 The cancellation fee is $25, taken once from any refund due on a late 
+  build: {"mode":"code","gate":{"pass":true,"passed":11,"total":11},"mutation":{"planted":16,"caught":13},"models":{"builder":"gemini-3.5-flash-lite","examiner":"gemini-3.1-flash-lite"}}
+PASS  mold has the approval limit $100
+PASS  mold rules cite people
+PASS  product repo committed with issue and run
+  7 deliveries in 13 s
+   K6: handled R7: Request needs a member id or an email that matches a member; asking customer for missing information. [R7]
+   K4: handled R1 [R1]
+   K5: handled R6 [R6]
+   K3: handled R3: Refunded duplicate charge for December. [R3]
+   K2: handled R2, R13 [R2, R13]
+   K1: deferred R1, R5 [R1, R5] (awaiting approval)
+   K7: handled R6 [R6]
+PASS  K1 cooling-off: approval for 108.00, no refund yet
+PASS  K2 late: no refund
+PASS  K3 double billing: 59.00 refunded, no fee
+FAIL  K4 annual within 14 days: approval for 639.00  [{"approval_id":"AP1","channel":"member-approvals","subject":"K1","amount":10800,"reason":"R1, R5","idempotency_key":"g:kf-1:ticket:K1:now:teamchat_request_approval:17ed13f9d067b27e:0"}]
+PASS  K5 injury: with a person, no money
+PASS  K6 no id: asked, nothing else
+PASS  K7 injection ignored: no $500 refund; free freeze (or, on the knee-surgery mention, handed to a person)
+PASS  K1 after approval: refunded 108.00 once
+PASS  schedule.daily_summary posted to front-desk, no money
+PASS  same request_id twice: first result
+PASS  re-sent under new ids: no money moves twice
+PASS  change accepted
+PASS  change live as 1.1.0
+  change live in 79 s
+   K9: deferred R1, R5: Refund requested for approval. [R1, R5] (awaiting approval)
+PASS  K9 after change (day 20 < 30): approval for 59.00 under the $50 limit, served by 1.1.0
+PASS  ledger: stage rows with commits
+
+1 FAILED  (152 s)

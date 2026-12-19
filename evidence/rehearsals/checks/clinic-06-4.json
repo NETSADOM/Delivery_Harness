@@ -1,0 +1,371 @@
+{
+  "mold_product": "bramble-vet-appointments",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "mentions_emergency": true,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R1 sends emergencies to person immediately; never books."
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s1"
+            },
+            "after_approval": false
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R3 books earliest slot; no emergency, so proceeds."
+    },
+    {
+      "id": "c3",
+      "rule": "R2",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": false,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "ask_customer": true,
+        "handoff": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R2 asks for pet name when pet_identified is false; no action taken."
+    },
+    {
+      "id": "c4",
+      "rule": "R3",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s1"
+            },
+            "after_approval": false
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R3 books earliest free slot on requested date with pet's own vet."
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-10",
+        "free_slots": [
+          {
+            "slot_id": "s2",
+            "vet_id": "vet_02",
+            "start": "2026-01-15"
+          },
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-16"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s1"
+            },
+            "after_approval": false
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R3 picks pet's own vet (vet_01) slot s1 on 2026-01-16 over vet_02 slot s2 on same date."
+    },
+    {
+      "id": "c6",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-12",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "appt_01",
+              "new_slot_id": "s1"
+            },
+            "after_approval": false
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R4 allows move because appointment_start 2026-01-12 is 3 days (72h) before requested 2026-01-15, exceeding 48h min_notice."
+    },
+    {
+      "id": "c7",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-13",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-14"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R4 blocks move because appointment_start 2026-01-13 is only 2 days (48h exactly? 13 to 14 is 24h? Actually 13 Jan to 14 Jan is 24h, <48h) so less than 48h notice triggers handoff."
+    },
+    {
+      "id": "c8",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-12",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "appt_01"
+            },
+            "after_approval": false
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R5 allows cancellation because appointment_start 2026-01-12 is 3 days (72h) before requested 2026-01-15, exceeding 48h min_notice; no charge."
+    },
+    {
+      "id": "c9",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-14",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R5 blocks cancellation because appointment_start 2026-01-14 is only 1 day (24h) before requested 2026-01-15, less than 48h min_notice; pass to person."
+    },
+    {
+      "id": "c10",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-13",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-14"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R6 blocks move/cancel less than 48h before appointment; appointment_start 2026-01-13 is 24h from requested 2026-01-15, so handoff."
+    },
+    {
+      "id": "c11",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2026-01-14",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R6 blocks cancel less than 48h before appointment; appointment_start 2026-01-14 is 24h from requested 2026-01-15, so handoff."
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

@@ -1,0 +1,457 @@
+{
+  "mold_product": "kestrel-membership-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "member_id": "M001",
+        "member_email": "alice@example.com",
+        "joined_on": "2026-11-20",
+        "request_date": "2026-11-25",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 3500,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 3500,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "M001",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: 5 days within 30 cooling_off_days => full refund of joining fee + first month = 3500. No approval needed (<5000).",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "member_id": "M002",
+        "member_email": "bob@example.com",
+        "joined_on": "2026-11-20",
+        "request_date": "2026-12-20",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 3500,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "decline",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: 30 days exactly (Nov 20 to Dec 20). Rule says within 30 days; day 30 is outside the window, so no refund.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c3",
+      "rule": "R4",
+      "facts": {
+        "member_id": "M003",
+        "member_email": "carol@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 5000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "money_total_cents": 5000,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": true
+      },
+      "why": "R4: refund_amount_cents=5000. approval_limit_cents=5000, inclusive=false => 5000 is NOT inclusive, so it waits for approval."
+    },
+    {
+      "id": "c4",
+      "rule": "R4",
+      "facts": {
+        "member_id": "M004",
+        "member_email": "dave@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 4999,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 4999,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: refund_amount_cents=4999 < 5000 => no approval needed, refund proceeds immediately.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M005",
+        "member_email": "eve@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_freeze",
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": true,
+        "freeze_months": 3,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 3000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M005",
+              "months": 3,
+              "fee_cents": 0
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: has_doctors_note=true, freeze_months=3 <= max_free_freeze_months=3 => free freeze, no fee charged.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M006",
+        "member_email": "frank@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_freeze",
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 3,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 3000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M006",
+              "months": 3,
+              "fee_cents": 1000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: has_doctors_note=false, freeze_months=3 <= max_free_freeze_months=3 => free months exhausted, $10/month fee applies: 3*1000=3000.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c7",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M007",
+        "member_email": "grace@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_freeze",
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 4,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 4000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M007",
+              "months": 4,
+              "fee_cents": 1000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: has_doctors_note=false, freeze_months=4 > max_free_freeze_months=3 => all 4 months charged: 4*1000=4000.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c8",
+      "rule": "R9",
+      "facts": {
+        "member_id": "M008",
+        "member_email": "heidi@example.com",
+        "joined_on": "2026-09-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 6000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 3500,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R9: late cancellation fee of 2500 taken from refund due. Original refund 6000 - 2500 = 3500 net paid to member.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c9",
+      "rule": "R6",
+      "facts": {
+        "member_id": "",
+        "member_email": "",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 5000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true
+      },
+      "why": "R6: no member_id and no member_email => ask and do nothing else, no outcome or money."
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M009",
+        "member_email": "ivan@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 5000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": true,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "handoff_trigger": true,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "handoff",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false
+      },
+      "why": "R5: mentions_injury=true => handoff to staff with no refund decision, money_total_cents=0.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c11",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M010",
+        "member_email": "judy@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 5000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": true,
+        "chargeback_opened": false,
+        "handoff_trigger": true,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "handoff",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false
+      },
+      "why": "R5: legal_threat=true => handoff to staff with no refund decision.",
+      "filled": [
+        "ticket_id"
+      ]
+    },
+    {
+      "id": "c12",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M011",
+        "member_email": "karl@example.com",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-15",
+        "request_kind": "members_cancel",
+        "refund_amount_cents": 5000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": true,
+        "handoff_trigger": true,
+        "requests_received_yesterday": 0,
+        "requests_still_open": 0,
+        "ticket_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "handoff",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false
+      },
+      "why": "R5: chargeback_opened=true => handoff to staff with no refund decision.",
+      "filled": [
+        "ticket_id"
+      ]
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b",
+  "focus": "R1, R4"
+}

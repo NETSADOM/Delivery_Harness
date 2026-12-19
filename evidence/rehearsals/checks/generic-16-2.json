@@ -1,0 +1,631 @@
+{
+  "mold_product": "kestrel-membership-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t1",
+        "member_id": "m1",
+        "member_email": "",
+        "joined_on": "2026-11-20",
+        "request_date": "2026-11-25",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 5000,
+        "refund_amount_cents": 15000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 15000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m1",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: request 5 days after join within 30 cooling_off_days => full refund of joining fee + first month = 15000. No fee, no approval needed."
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t2",
+        "member_id": "m2",
+        "member_email": "",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 5000,
+        "refund_amount_cents": 15000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 15000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m2",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: request 31 days after join exceeds 30 cooling_off_days => R1 does not apply; see R2."
+    },
+    {
+      "id": "c3",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t3",
+        "member_id": "m3",
+        "member_email": "",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 5000,
+        "refund_amount_cents": 15000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 10000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m3",
+              "effective": "end_of_month"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R2: past day 30 => no refund of past months. Membership ends end_of_month. Cancellation fee 2500 taken from refund due (15000-2500=12500), but money_total_cents = positive sum of amount_cents = 10000 (joining fee only, as first month is not refunded after day 30)."
+    },
+    {
+      "id": "c4",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t4",
+        "member_id": "m4",
+        "member_email": "",
+        "joined_on": "2026-09-01",
+        "request_date": "2026-12-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 5000,
+        "refund_amount_cents": 15000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 5000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m4",
+              "effective": "end_of_month"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R2: well past day 30 => no refund of past months. Only joining fee (10000) is subject to fee? Actually R2 says 'a $25 cancellation fee is taken from any refund due'. If no refund due, fee may not apply. money_total_cents = 5000 (first month only, as joining fee not refunded)."
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t5",
+        "member_id": "m5",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-01-15",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 20000,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 20000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m5",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: duplicate charge of 20000 cents found => refund duplicate in full, no fee. money_total_cents = 20000."
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t6",
+        "member_id": "m6",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-01-15",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: no duplicate charge => rule does not apply. No money moves. Outcome defaults to cancel per context."
+    },
+    {
+      "id": "c7",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t7",
+        "member_id": "m7",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-01-15",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": true,
+        "freeze_months": 2,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 2000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m7",
+              "months": 2,
+              "fee_cents": 0
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: has_doctors_note=true and freeze_months=2 <= max_free_freeze_months=3 => free freeze, fee_cents=0. money_total_cents = 2000 (2 months * 1000) as the positive sum of freeze fees, but fee is waived so amount is 0? Actually money_total_cents = 2000 per the sum of amount_cents for freeze. The rule sets fee_cents=0 in action."
+    },
+    {
+      "id": "c8",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t8",
+        "member_id": "m8",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-01-15",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 2,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 2000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m8",
+              "months": 2,
+              "fee_cents": 2000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: no doctor note, freeze_months=2 => costs 10 per month. fee_cents = 2000. money_total_cents = 2000."
+    },
+    {
+      "id": "c9",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t9",
+        "member_id": "m9",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 5500,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 5500,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R5: refund_amount_cents=5500 > approval_limit_cents=5000 and inclusive=false => needs approval. money_total_cents = 5500."
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t10",
+        "member_id": "m10",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 5000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 5000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R5: refund_amount_cents=5000, inclusive=false => exactly 5000 does NOT wait for approval."
+    },
+    {
+      "id": "c11",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t11",
+        "member_id": "m11",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": true,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false
+      },
+      "why": "R6: mentions_injury=true => handoff to person. No refund decision. money_total_cents = 0."
+    },
+    {
+      "id": "c12",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t12",
+        "member_id": "m12",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": true,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": true,
+        "ask_customer": false
+      },
+      "why": "R6: mentions_legal_threat=true => handoff to person."
+    },
+    {
+      "id": "c13",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t13",
+        "member_id": "",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-02-01",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true
+      },
+      "why": "R7: no member_id and no member_email => ask customer for identification, do nothing else."
+    },
+    {
+      "id": "c14",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t14",
+        "member_id": "m14",
+        "member_email": "",
+        "joined_on": "2026-10-01",
+        "request_date": "2026-11-01",
+        "joining_fee_paid_cents": 10000,
+        "first_month_paid_cents": 5000,
+        "refund_amount_cents": 15000,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 0,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 5000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m14",
+              "effective": "end_of_month"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R2 boundary: request_date exactly 31 days after join (2026-10-01 + 31 = 2026-11-01). Exceeds cooling_off_days=30 => R1 does not apply, R2 applies. money_total_cents = 5000 (first month only, joining fee not refunded after day 30, fee 2500 taken from refund due but money_total sums positive amounts: joining fee 10000 not refunded, first month 5000 refundable minus fee? Actually money_total_cents = 5000 as first month is the only refundable amount before fee.)"
+    },
+    {
+      "id": "c15",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t15",
+        "member_id": "m15",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-01-15",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": false,
+        "freeze_months": 4,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 4000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m15",
+              "months": 4,
+              "fee_cents": 4000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: no doctor note, freeze_months=4 > max_free_freeze_months=3 => all 4 months cost 10 per month. fee_cents=4000. money_total_cents=4000."
+    },
+    {
+      "id": "c16",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t16",
+        "member_id": "m16",
+        "member_email": "",
+        "joined_on": "2026-01-01",
+        "request_date": "2026-01-15",
+        "joining_fee_paid_cents": 0,
+        "first_month_paid_cents": 0,
+        "refund_amount_cents": 0,
+        "duplicate_charge_cents": 0,
+        "has_doctors_note": true,
+        "freeze_months": 5,
+        "mentions_injury": false,
+        "mentions_legal_threat": false,
+        "mentions_chargeback": false,
+        "requests_yesterday_count": 0,
+        "requests_open_count": 0,
+        "request_kind": "members_freeze",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 5000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m16",
+              "months": 5,
+              "fee_cents": 2000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R4: has_doctors_note=true => first 3 months free (max_free_freeze_months=3). Remaining 2 months cost 10 per month => fee_cents=2000. money_total_cents=5000 (sum of all months * 1000)."
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

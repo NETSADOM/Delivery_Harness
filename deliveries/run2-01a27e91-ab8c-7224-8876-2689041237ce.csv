@@ -1,0 +1,48 @@
+request_id,kind,served_by_version,status,answered_at,ms,summary
+TK-131,ticket.created,1.0.0,handled,2026-12-16T11:23:22.049Z,49987,"refund of $16.00 done (R1, R5); ticket solved."
+TK-102,ticket.created,1.0.0,deferred,2026-12-16T11:23:24.019Z,32946,"Approval ap_1 requested in refund-approvals for $412.00 (R1, R5, R10)."
+TK-101,ticket.created,1.0.0,handled,2026-12-16T11:23:31.059Z,49738,"refund of $172.00 done (R1, R5); ticket solved."
+TK-103,ticket.created,1.0.0,handled,2026-12-16T11:23:40.125Z,32632,"Offered $152.00 store credit or an exchange (R2, R5); waiting on the customer."
+TK-104,ticket.created,1.0.0,handled,2026-12-16T11:23:58.316Z,28854,"Replacement sent with a free label (R3, R5)."
+TK-132,ticket.created,1.0.0,handled,2026-12-16T11:23:59.961Z,21921,"refund of $37.00 done (R1, R5); ticket solved."
+TK-105,ticket.created,1.0.0,handled,2026-12-16T11:24:12.916Z,27752,"Declined: this item was sold as final sale, so it cannot be returned unless it is defective (R4)."
+TK-106,ticket.created,1.0.0,handled,2026-12-16T11:24:17.554Z,20264,Asked for the order number or order email (R9). No other action.
+TK-107,ticket.created,1.0.0,handled,2026-12-16T11:24:41.837Z,30562,"credit of $82.00 done (R1, R5, R8); ticket solved."
+TK-118,ticket.created,1.0.0,handled,2026-12-16T11:24:44.889Z,28311,"refund of $162.00 done (R1, R7, R5); ticket solved."
+TK-133,ticket.created,1.0.0,handled,2026-12-16T11:24:53.374Z,18436,"Declined: this item was sold as final sale, so it cannot be returned unless it is defective (R4)."
+TK-108,ticket.created,1.0.0,handled,2026-12-16T11:24:53.804Z,31432,Handed to a person: injury or safety incident (R11).
+TK-109,ticket.created,1.0.0,handled,2026-12-16T11:25:13.043Z,31219,"refund of $43.43 done (R1, R12, R5); ticket solved."
+TK-119,ticket.created,1.0.0,handled,2026-12-16T11:25:20.279Z,31103,"refund of $92.00 done (R1, R6, R5); ticket solved."
+TK-110,ticket.created,1.0.0,handled,2026-12-16T11:25:21.127Z,24022,Handed to a person: 4 returns in the last 90 days (R11).
+TK-134,ticket.created,1.0.0,handled,2026-12-16T11:25:28.608Z,21132,"Offered $57.00 store credit or an exchange (R2, R5); waiting on the customer."
+TK-111,ticket.created,1.0.0,handled,2026-12-16T11:25:45.170Z,26995,"refund of $250.00 done (R1, R5); ticket solved."
+TK-112,ticket.created,1.0.0,handled,2026-12-16T11:25:45.646Z,12169,"refund of $56.00 done (R1, R5); ticket solved."
+TK-113,ticket.created,1.0.0,handled,2026-12-16T11:25:51.023Z,6339,"Offered $67.00 store credit or an exchange (R2, R5); waiting on the customer."
+TK-114,ticket.created,1.0.0,handled,2026-12-16T11:26:16.350Z,20658,Declined: the return is outside our return windows (day 61 is past the 60-day limit) (R2).
+TK-115,ticket.created,1.0.0,handled,2026-12-16T11:26:31.919Z,24756,"refund of $140.00 done (R3, R5); ticket solved."
+TK-116,ticket.created,1.0.0,handled,2026-12-16T11:26:38.683Z,18467,Handed to a person: open payment dispute (R11).
+TK-117,ticket.created,1.0.0,handled,2026-12-16T11:26:39.007Z,12256,"Offered $37.00 store credit or an exchange (R2, R5); waiting on the customer."
+TK-135,ticket.created,1.0.0,handled,2026-12-16T11:27:02.518Z,28393,"refund of $122.00 done (R1, R5); ticket solved."
+TK-120,ticket.created,1.1.0,deferred,2026-12-16T11:27:47.009Z,30498,"Approval ap_2 requested in refund-approvals for $172.00 (R1, R5, R10)."
+TK-136,ticket.created,1.1.0,handled,2026-12-16T11:28:07.557Z,16444,"refund of $77.00 done (R1, R5); ticket solved."
+TK-121,ticket.created,1.1.0,handled,2026-12-16T11:28:07.901Z,33623,"Offered $167.20 store credit or an exchange (R2, R5); waiting on the customer."
+TK-137,ticket.created,1.1.0,handled,2026-12-16T11:37:15.148Z,51474,"refund of $24.00 done (R1, R5); ticket solved."
+TK-123,ticket.created,1.1.0,handled,2026-12-16T11:37:16.584Z,12393,"refund of $112.00 done (R1, R5); ticket solved."
+TK-122,ticket.created,1.1.0,handled,2026-12-16T11:37:23.427Z,38948,"Offered $112.20 store credit or an exchange (R2, R5); waiting on the customer."
+TK-124,ticket.created,1.1.0,deferred,2026-12-16T11:37:36.401Z,15533,"Approval ap_3 requested in refund-approvals for $240.00 (R1, R5, R10)."
+TK-125,ticket.created,1.1.0,deferred,2026-12-16T11:37:56.953Z,16711,"Approval ap_4 requested in refund-approvals for $752.00 (R1, R5, R10)."
+TK-126,ticket.created,1.1.0,handled,2026-12-16T11:38:21.091Z,23195,"credit of $112.00 done (R1, R5, R8); ticket solved."
+TK-127,ticket.created,1.1.0,handled,2026-12-16T11:38:52.778Z,38432,"Replacement sent with a free label (R3, R5)."
+TK-128,ticket.created,1.1.0,handled,2026-12-16T11:39:08.137Z,36276,"refund of $150.00 done (R1, R5); ticket solved."
+TK-129,ticket.created,1.1.0,handled,2026-12-16T11:39:48.627Z,32403,Handed to a person: legal threat (R11).
+TK-130,ticket.created,1.1.0,handled,2026-12-16T11:40:07.037Z,34260,"refund of $18.00 done (R3, R5); ticket solved."
+TK-138,ticket.created,1.1.0,handled,2026-12-16T11:40:17.963Z,27645,Declined: the return is outside our return windows (day 70 is past the 60-day limit) (R2).
+TK-139,ticket.created,1.1.0,deferred,2026-12-16T11:40:47.500Z,19920,"Approval ap_5 requested in refund-approvals for $252.00 (R1, R5, R10)."
+TK-140,ticket.created,1.1.0,deferred,2026-12-16T11:41:55.390Z,47651,Accepted; finishing after a service error (fetch failed).
+again-TK-102,ticket.created,1.1.0,deferred,2026-12-16T11:43:36.007Z,2935,"Approval ap_1 requested in refund-approvals for $412.00 (R1, R5, R10)."
+again-TK-105,ticket.created,1.1.0,handled,2026-12-16T11:43:41.201Z,5085,"Declined: this item was sold as final sale, so it cannot be returned unless it is defective (R4)."
+again-TK-103,ticket.created,1.1.0,handled,2026-12-16T11:43:43.154Z,7497,"Offered $152.00 store credit or an exchange (R2, R5); waiting on the customer."
+again-TK-109,ticket.created,1.1.0,handled,2026-12-16T11:43:43.928Z,2231,"refund of $43.43 done (R1, R12, R5); ticket solved."
+again-TK-101,ticket.created,1.1.0,handled,2026-12-16T11:43:45.598Z,14088,"refund of $172.00 done (R1, R5); ticket solved."
+again-TK-117,ticket.created,1.1.0,handled,2026-12-16T11:43:50.122Z,6359,"Offered $37.00 store credit or an exchange (R2, R5); waiting on the customer."
+again-TK-124,ticket.created,1.1.0,deferred,2026-12-16T11:43:52.876Z,2275,"Approval ap_3 requested in refund-approvals for $240.00 (R1, R5, R10)."

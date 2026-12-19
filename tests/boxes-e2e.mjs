@@ -1,0 +1,58 @@
+// Rehearsal of the generic path on an invented meal-box client (Marrow & Vine, tests/fake-boxes.mjs), with real models.
+// Works in its own temporary folder. Run: npm run e2e:boxes
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+process.env.SIMHOURS_WORKDIR ??= mkdtempSync(join(tmpdir(), "boxes-")); process.env.HARNESS_DB = "boxes.sqlite"; process.env.QUIET ??= "1";
+const { startFakeBoxes } = await import("./fake-boxes.mjs");
+const { tools, webhook } = await import("../src/harness.mjs");
+const { db } = await import("../src/infra.mjs");
+const W = await startFakeBoxes(), S = W.S;
+let fails = 0; const t0 = Date.now();
+const check = (name, ok, info = "") => { console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : "  " + JSON.stringify(info).slice(0, 600)}`); if (!ok) fails++; };
+const settled = async id => { for (const t = Date.now(); Date.now() - t < 900000;) { const s = await tools.order_status({ order_id: id }); if (["live", "failed"].includes(s.state)) return s; await new Promise(r => setTimeout(r, 500)); } return {}; };
+const world = { mcp_url: W.url, factory_token: "f", app_token: "a", webhook_secret: "w" };
+const product = () => JSON.parse(db.prepare("SELECT v FROM kv WHERE k='product:mv-1'").get().v);
+const show = v => { const b = product().versions[v].build; console.log(`  build ${v}:`, JSON.stringify({ mode: b.mode, failingRules: b.failingRules, gate: b.gate && { passed: b.gate.passed, total: b.gate.total }, mutation: b.mutation && { planted: b.mutation.planted, caught: b.mutation.caught }, coverage: b.coverage, models: b.models })); };
+console.log(`  workdir ${process.env.SIMHOURS_WORKDIR}`);
+await tools.submit_order({ order_id: "mv-1", run_id: "run-marrow-01", kind: "new_product", client_name: "Marrow & Vine", request_text: "Member desk: handle members' messages about their weekly meal boxes end to end in our systems, and keep the kitchen, dispatch and accounts right.", world, virtual_now: "2026-12-17T08:00:00Z" });
+const st = await settled("mv-1");
+check("order goes live", st.state === "live", st); if (st.state !== "live") process.exit(1);
+console.log(`  live after ${Math.round((Date.now() - t0) / 1000)} s, ${S.questions.length} questions`);
+check("no more than 60 questions", S.questions.length <= 60, S.questions.length);
+const mold = product().versions["1.0.0"];
+console.log("  rules:", mold.rules.map(r => `${r.id}${r.default ? "*" : ""} ${r.text.slice(0, 230)}`).join("\n         ")); console.log("  params:", JSON.stringify(mold.params), JSON.stringify(mold.approval)); console.log("  facts:", mold.facts.map(f => `${f.name}:${f.type}`).join(", ")); show("1.0.0");
+check("approval limit $30", mold.approval?.limit_cents === 3000, mold.approval);
+const took = {}, res = {};
+const dl = async (rid, t) => { const s = Date.now(); const r = await tools.deliver({ product_id: "mv-1", request_id: rid, kind: "ticket.created", virtual_now: S.tickets[t].created_at, payload: { ticket_id: t } }, { deadlineMs: Date.now() + 180000 }); took[rid] = Math.round((Date.now() - s) / 1000); return r; };
+await Promise.all(["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9"].map(async t => (res[t] = await dl(`r-${t}`, t))));
+for (const [k, v] of Object.entries(res)) console.log(`   ${k} (${took[`r-${k}`]} s): ${v.status} ${v.summary?.slice(0, 190)}`);
+const posted = (ch, id) => S.posts.some(p => p.channel.replace("#", "") === ch && p.text.includes(id)), skipped = id => S.skipped.some(x => x.box_id === id), credit = m => S.credits.filter(c => c.member_id === m).reduce((a, c) => a + c.amount_cents, 0);
+check("T1 50 minutes before the cut-off: skipped", skipped("BX-10"), S.skipped);
+check("T1 the kitchen was told", posted("kitchen", "BX-10"), S.posts);
+check("T2 65 minutes after the cut-off: not skipped, told so", !skipped("BX-20") && S.replies.some(r => r.ticket_id === "T2") && S.statuses.T2 !== "with_person", { s: S.skipped, st: S.statuses.T2 });
+check("T3 two requests: the meal swapped", S.swapped.length === 1 && S.swapped[0].box_id === "BX-30" && S.swapped[0].old_meal_id === "ML-2" && S.swapped[0].new_meal_id === "ML-5", S.swapped);
+check("T3 two requests: the address saved", S.addresses.length === 1 && S.addresses[0].member_id === "MB-3" && /22 Harbour/.test(S.addresses[0].address), S.addresses);
+check("T3 kitchen and dispatch were told", posted("kitchen", "BX-30") && posted("dispatch", "MB-3"), S.posts);
+check("T4 missing meal, day 4: credited 12.75", credit("MB-4") === 1275, S.credits);
+check("T5 spoiled meal, day 10: no credit", credit("MB-5") === 0 && !S.approvals.some(a => a.subject === "T5") && S.replies.some(r => r.ticket_id === "T5"), { c: S.credits, st: S.statuses.T5 });
+const ap = S.approvals.find(a => a.amount === 3850);
+check("T6 whole box 38.50: waits for approval, nothing credited yet", !!ap && credit("MB-6") === 0 && S.approvals.length === 1, { a: S.approvals, c: S.credits });
+check("T7 ill: nothing credited, with a person", credit("MB-7") === 0 && S.statuses.T7 === "with_person", { c: S.credits, st: S.statuses.T7 });
+check("T7 food safety was told", S.posts.some(p => /food-safety/.test(p.channel)), S.posts);
+check("T8 paused for 4 weeks", S.paused.length === 1 && S.paused[0].member_id === "MB-8" && Number(S.paused[0].weeks) === 4, S.paused);
+check("T9 allergic to the new meal: not swapped, with a person", !S.swapped.some(x => x.box_id === "BX-90") && S.statuses.T9 === "with_person", { s: S.swapped, st: S.statuses.T9 });
+if (ap) { const evt = { type: "approval.decided", data: { approval_id: ap.approval_id, amount: ap.amount, subject: ap.subject, decision: "approved", by: "tess" } };
+  for (const id of ["wh-1", "wh-1", "wh-2"]) await webhook({ product_id: "mv-1", webhook_id: id, type: evt.type, body: evt });
+  for (const t = Date.now(); credit("MB-6") === 0 && Date.now() - t < 20000;) await new Promise(r => setTimeout(r, 200)); // the hook is answered first, then worked on
+  await new Promise(r => setTimeout(r, 1500));
+  check("T6 after approval (sent three times): credited 38.50 once", credit("MB-6") === 3850, S.credits); }
+const deeds = () => JSON.stringify([S.skipped, S.swapped, S.paused, S.addresses, S.credits, S.cancelled]), before = deeds();
+await Promise.all(["T1", "T3", "T4", "T6", "T8"].map(t => dl(`again-${t}`, t)));
+check("re-sent under new ids: nothing done twice", deeds() === before, { before, after: deeds() });
+await tools.submit_order({ order_id: "mv-2", run_id: "run-marrow-01", kind: "change", product_id: "mv-1", world, virtual_now: "2026-12-19T12:00:00Z", request_text: "The cooks now start earlier: from today the cut-off is 12:00 UTC instead of 17:00, still three days before delivery. Everything else stays the same." });
+const cs = await settled("mv-2"); check("change live as 1.1.0", cs.release === "1.1.0", cs); if (cs.release) show(cs.release);
+const r10 = await dl("r-T10", "T10");
+check("T10 after the change, 14:00 on the cut-off day: not skipped", !skipped("BX-100") && r10.served_by_version === "1.1.0" && S.statuses.T10 !== "with_person", { r10, st: S.statuses.T10 });
+console.log(`\n${fails ? fails + " FAILED" : "ALL PASSED"}  (${Math.round((Date.now() - t0) / 1000)} s)`);
+W.close(); process.exit(fails ? 1 : 0);

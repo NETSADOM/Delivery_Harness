@@ -1,0 +1,294 @@
+{
+  "mold_product": "kestrel-membership-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11",
+    "R12",
+    "R13"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "member_id": "M123",
+        "joined_on": "2023-10-01",
+        "request_date": "2023-10-14",
+        "request_kind": "members_cancel",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "needs_approval": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "M123",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "Cancellation within 14 days (inclusive) qualifies for full refund/cancellation.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "member_id": "M123",
+        "joined_on": "2023-10-01",
+        "request_date": "2023-10-16",
+        "request_kind": "members_cancel",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "needs_approval": false,
+        "money_total_cents": 2500,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "M123",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "Cancellation on day 16 is outside 14-day window, triggering R9 late fee.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c3",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M456",
+        "has_doctors_note": true,
+        "freeze_months": 3,
+        "request_kind": "members_freeze",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "needs_approval": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M456",
+              "months": 3,
+              "fee_cents": 0
+            }
+          }
+        ]
+      },
+      "why": "Doctor's note allows up to 3 months free freeze.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c4",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M456",
+        "has_doctors_note": false,
+        "freeze_months": 1,
+        "request_kind": "members_freeze",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "needs_approval": false,
+        "money_total_cents": 1000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M456",
+              "months": 1,
+              "fee_cents": 1000
+            }
+          }
+        ]
+      },
+      "why": "No doctor's note incurs $10 (1000 cents) fee per month.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R4",
+      "facts": {
+        "member_id": "M789",
+        "refund_amount_cents": 10001,
+        "request_kind": "other",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": true,
+        "money_total_cents": 10001
+      },
+      "why": "Refund above 10000 cents requires approval.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c6",
+      "rule": "R4",
+      "facts": {
+        "member_id": "M789",
+        "refund_amount_cents": 10000,
+        "request_kind": "other",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "needs_approval": false,
+        "money_total_cents": 10000
+      },
+      "why": "Refund exactly 10000 cents does not require approval.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c7",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M999",
+        "mentions_injury": true,
+        "request_kind": "members_cancel",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0
+      },
+      "why": "Injury mention triggers mandatory handoff.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c8",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M999",
+        "mentions_injury": false,
+        "legal_threat": false,
+        "chargeback_opened": false,
+        "request_kind": "members_cancel",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "handoff": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "M999",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "No handoff triggers allows standard processing.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    },
+    {
+      "id": "c9",
+      "rule": "R6",
+      "facts": {
+        "request_kind": "members_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "ask_customer": true,
+        "money_total_cents": 0
+      },
+      "why": "Missing member_id and member_email requires asking customer."
+    },
+    {
+      "id": "c10",
+      "rule": "R6",
+      "facts": {
+        "member_id": "M111",
+        "request_kind": "members_cancel",
+        "ticket_id": "ID-1",
+        "member_email": "case@example.com",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "M111",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "Member ID present, no need to ask.",
+      "filled": [
+        "ticket_id",
+        "member_email"
+      ]
+    }
+  ],
+  "examiner_model": "gemini-3.1-flash-lite"
+}

@@ -1,0 +1,181 @@
+id,at,product_id,order_id,stage,harness,model,tokens_in,tokens_out,cost_usd,ms,outcome,ref
+1,2026-12-16T00:30:23.255Z,,,harness.mold,halden-factory,gemini-3.1-flash-lite,1628,327,0.0008975000000000001,1842,ok,halden-order-1
+2,2026-12-16T00:30:23.263Z,halden-order-1,halden-order-1,analyse,halden-factory,,0,0,0,5332,13 answers,discovery
+3,2026-12-16T00:30:26.120Z,,halden-order-1,evaluate,halden-factory,,0,0,0,968,pass,
+4,2026-12-16T00:30:39.387Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,4400,ok,TK-131
+5,2026-12-16T00:30:44.489Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3722,ok,TK-101
+6,2026-12-16T00:30:52.800Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1460,ok,TK-102
+7,2026-12-16T00:30:59.923Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2446,ok,TK-131
+8,2026-12-16T00:31:05.193Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1596,ok,TK-103
+9,2026-12-16T00:31:06.529Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,4430,ok,TK-101
+10,2026-12-16T00:31:11.335Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1080,ok,TK-102
+11,2026-12-16T00:31:22.626Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2605,ok,TK-104
+12,2026-12-16T00:31:23.584Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1753,ok,TK-103
+13,2026-12-16T00:31:34.547Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3094,ok,TK-132
+14,2026-12-16T00:31:34.608Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2301,ok,TK-131
+15,2026-12-16T00:31:39.370Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,976,ok,TK-101
+16,2026-12-16T00:31:39.475Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,4157,ok,TK-105
+17,2026-12-16T00:31:41.100Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1739,ok,TK-104
+18,2026-12-16T00:31:43.015Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,875,ok,TK-102
+19,2026-12-16T00:31:49.692Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3151,ok,TK-106
+20,2026-12-16T00:31:51.827Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,811,ok,TK-132
+21,2026-12-16T00:31:55.819Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1341,ok,TK-103
+22,2026-12-16T00:31:59.424Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1892,ok,TK-107
+23,2026-12-16T00:32:00.686Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3519,ok,TK-105
+24,2026-12-16T00:32:04.299Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,955,ok,TK-118
+25,2026-12-16T00:32:09.872Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3503,ok,TK-106
+26,2026-12-16T00:32:11.786Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2690,ok,TK-108
+27,2026-12-16T00:32:12.458Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,269,http 429,TK-104
+28,2026-12-16T00:32:14.579Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,2032,ok,TK-104
+29,2026-12-16T00:32:18.077Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,1051,http 429,TK-107
+30,2026-12-16T00:32:19.203Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1121,ok,TK-107
+31,2026-12-16T00:32:19.577Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2532,ok,TK-133
+32,2026-12-16T00:32:20.591Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,262,http 429,TK-118
+33,2026-12-16T00:32:20.700Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,364,http 429,TK-131
+34,2026-12-16T00:32:22.135Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1441,ok,TK-118
+35,2026-12-16T00:32:22.776Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,2070,ok,TK-131
+36,2026-12-16T00:32:23.584Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,996,ok,TK-132
+37,2026-12-16T00:32:26.853Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1564,ok,TK-101
+38,2026-12-16T00:32:27.598Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1951,ok,TK-109
+39,2026-12-16T00:32:29.582Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1151,ok,TK-108
+40,2026-12-16T00:32:33.131Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1207,ok,TK-105
+41,2026-12-16T00:32:34.510Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,5295,ok,TK-102
+42,2026-12-16T00:32:36.374Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1760,ok,TK-119
+43,2026-12-16T00:32:39.077Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2704,ok,TK-133
+44,2026-12-16T00:32:43.492Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1767,ok,TK-103
+45,2026-12-16T00:32:43.912Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2761,ok,TK-106
+46,2026-12-16T00:32:45.174Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3027,ok,TK-110
+47,2026-12-16T00:32:48.838Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,4928,ok,TK-109
+48,2026-12-16T00:32:52.533Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1934,ok,TK-134
+49,2026-12-16T00:32:53.226Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2951,ok,TK-107
+50,2026-12-16T00:32:55.825Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2958,ok,TK-118
+51,2026-12-16T00:32:56.944Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,4501,ok,TK-119
+52,2026-12-16T00:33:01.671Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,1209,http 429,TK-104
+53,2026-12-16T00:33:01.995Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,681,http 429,TK-108
+54,2026-12-16T00:33:03.368Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,99,0.00004404,1695,ok,TK-104
+55,2026-12-16T00:33:03.733Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,356,http 429,TK-110
+56,2026-12-16T00:33:04.000Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1953,ok,TK-108
+57,2026-12-16T00:33:04.711Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,975,ok,TK-110
+58,2026-12-16T00:33:04.816Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,6002,ok,TK-111
+59,2026-12-16T00:33:10.057Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,491,http 429,TK-134
+60,2026-12-16T00:33:10.806Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,1566,http 429,TK-132
+61,2026-12-16T00:33:11.693Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1158,ok,TK-133
+62,2026-12-16T00:33:11.976Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1916,ok,TK-134
+63,2026-12-16T00:33:12.462Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1652,ok,TK-132
+64,2026-12-16T00:33:15.989Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,519,http 429,TK-112
+65,2026-12-16T00:33:16.981Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,977,ok,TK-112
+66,2026-12-16T00:33:20.511Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,1570,http 429,TK-105
+67,2026-12-16T00:33:20.667Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,921,http 429,TK-109
+68,2026-12-16T00:33:21.161Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,470,http 429,TK-111
+69,2026-12-16T00:33:21.583Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1043,ok,TK-105
+70,2026-12-16T00:33:22.703Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1536,ok,TK-111
+71,2026-12-16T00:33:22.729Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,2046,ok,TK-109
+72,2026-12-16T00:33:25.913Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2516,ok,TK-131
+73,2026-12-16T00:33:28.962Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2260,ok,TK-113
+74,2026-12-16T00:33:29.984Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2063,ok,TK-101
+75,2026-12-16T00:33:30.770Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3118,ok,TK-119
+76,2026-12-16T00:33:31.625Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1891,ok,TK-106
+77,2026-12-16T00:33:36.344Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,2921,ok,TK-112
+78,2026-12-16T00:33:36.787Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1248,ok,TK-110
+79,2026-12-16T00:33:37.763Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1355,ok,TK-102
+80,2026-12-16T00:33:40.607Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3112,ok,TK-114
+81,2026-12-16T00:33:40.864Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1984,ok,TK-107
+82,2026-12-16T00:33:42.653Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,937,ok,TK-118
+83,2026-12-16T00:33:44.250Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1521,ok,TK-134
+84,2026-12-16T00:33:45.761Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1086,ok,TK-103
+85,2026-12-16T00:33:47.151Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1420,ok,TK-113
+86,2026-12-16T00:33:50.286Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1075,ok,TK-115
+87,2026-12-16T00:33:50.406Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,242,http 429,TK-108
+88,2026-12-16T00:33:52.392Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1952,ok,TK-108
+89,2026-12-16T00:33:53.680Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,339,http 429,TK-111
+90,2026-12-16T00:33:55.080Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1398,ok,TK-111
+91,2026-12-16T00:33:58.226Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1247,ok,TK-114
+92,2026-12-16T00:33:58.320Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,1002,http 429,TK-133
+93,2026-12-16T00:33:59.839Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1516,ok,TK-133
+94,2026-12-16T00:34:00.683Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,391,http 429,TK-116
+95,2026-12-16T00:34:01.981Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,99,0.00004404,1260,ok,TK-116
+96,2026-12-16T00:34:06.096Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,704,http 429,TK-117
+97,2026-12-16T00:34:07.506Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,393,http 429,TK-112
+98,2026-12-16T00:34:08.229Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,99,0.00004404,2081,ok,TK-117
+99,2026-12-16T00:34:09.132Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1581,ok,TK-112
+100,2026-12-16T00:34:09.351Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1056,ok,TK-115
+101,2026-12-16T00:34:13.732Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,388,http 429,TK-132
+102,2026-12-16T00:34:14.728Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,10611,ok,TK-104
+103,2026-12-16T00:34:15.106Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,354,http 429,TK-135
+104,2026-12-16T00:34:16.500Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,7191,ok,TK-109
+105,2026-12-16T00:34:16.886Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1778,ok,TK-135
+106,2026-12-16T00:34:16.904Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,367,http 429,TK-119
+107,2026-12-16T00:34:18.070Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1152,ok,TK-119
+108,2026-12-16T00:34:18.150Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,344,http 429,TK-113
+109,2026-12-16T00:34:18.824Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,694,http 429,TK-116
+110,2026-12-16T00:34:20.346Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,2166,ok,TK-113
+111,2026-12-16T00:34:20.494Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,1647,ok,TK-116
+112,2026-12-16T00:34:21.756Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,564,114,0.000046439999999999996,7943,ok,TK-132
+113,2026-12-16T00:34:22.091Z,,,harness.change.parse,halden-factory,gemini-3.1-flash-lite,0,0,0,336,http 429,halden-change-1
+114,2026-12-16T00:34:23.418Z,,,harness.change.parse,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,365,148,0.00004193,1326,ok,halden-change-1
+115,2026-12-16T00:34:23.937Z,,halden-change-1,evaluate,halden-factory,,0,0,0,469,pass,
+116,2026-12-16T00:34:26.156Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,3762,ok,TK-110
+117,2026-12-16T00:34:29.966Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,4619,ok,TK-117
+118,2026-12-16T00:34:30.306Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1346,ok,TK-114
+119,2026-12-16T00:34:31.612Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1561,ok,TK-134
+120,2026-12-16T00:34:33.456Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1183,ok,TK-106
+121,2026-12-16T00:34:33.709Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,11458,ok,TK-105
+122,2026-12-16T00:34:42.449Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1746,ok,TK-115
+123,2026-12-16T00:34:42.481Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,9080,ok,TK-135
+124,2026-12-16T00:34:42.711Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1415,ok,TK-111
+125,2026-12-16T00:34:50.546Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,576,146,0.00036300000000000004,1507,ok,TK-109
+126,2026-12-16T00:34:51.108Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,571,138,0.00034975,1680,ok,TK-111
+127,2026-12-16T00:34:51.897Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,570,137,0.000348,1258,ok,TK-105
+128,2026-12-16T00:34:52.383Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,568,137,0.0003475,3300,ok,TK-132
+129,2026-12-16T00:34:52.442Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,572,137,0.0003485,1301,ok,TK-115
+130,2026-12-16T00:34:52.653Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,235,http 429,TK-110
+131,2026-12-16T00:34:52.782Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,338,http 429,TK-108
+132,2026-12-16T00:34:53.349Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,575,136,0.00034774999999999997,1449,ok,TK-118
+133,2026-12-16T00:34:53.825Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,407,http 429,TK-103
+134,2026-12-16T00:34:54.448Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,583,108,0.00004643,1633,ok,TK-108
+135,2026-12-16T00:34:54.754Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,577,110,0.000046450000000000004,2062,ok,TK-110
+136,2026-12-16T00:34:54.787Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,337,http 429,TK-131
+137,2026-12-16T00:34:55.004Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,242,http 429,TK-116
+138,2026-12-16T00:34:55.557Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,585,110,0.00004685,1729,ok,TK-103
+139,2026-12-16T00:34:55.921Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,342,http 429,TK-112
+140,2026-12-16T00:34:55.942Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,580,109,0.000046439999999999996,1115,ok,TK-131
+141,2026-12-16T00:34:56.094Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,578,111,0.00004666,1068,ok,TK-116
+142,2026-12-16T00:34:56.309Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,363,http 429,TK-114
+143,2026-12-16T00:34:57.254Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,572,140,0.000353,1158,ok,TK-133
+144,2026-12-16T00:34:57.423Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,577,110,0.000046450000000000004,1497,ok,TK-112
+145,2026-12-16T00:34:57.453Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,582,109,0.00004654,1107,ok,TK-114
+146,2026-12-16T00:34:58.227Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,771,http 429,TK-135
+147,2026-12-16T00:34:58.431Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,581,137,0.00035075000000000004,992,ok,TK-107
+148,2026-12-16T00:34:58.504Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,576,139,0.0003525,1228,ok,TK-102
+149,2026-12-16T00:34:58.704Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,244,http 429,TK-119
+150,2026-12-16T00:34:58.841Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,335,http 429,TK-101
+151,2026-12-16T00:34:59.664Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,582,109,0.00004654,1409,ok,TK-135
+152,2026-12-16T00:34:59.964Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,590,110,0.0000471,1240,ok,TK-119
+153,2026-12-16T00:35:00.033Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,593,109,0.00004709,1189,ok,TK-101
+154,2026-12-16T00:35:00.139Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,391,http 429,TK-117
+155,2026-12-16T00:35:00.222Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,237,http 429,TK-106
+156,2026-12-16T00:35:00.437Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,362,http 429,TK-134
+157,2026-12-16T00:35:01.714Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,583,110,0.00004675,1544,ok,TK-117
+158,2026-12-16T00:35:01.786Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,581,105,0.00004585,1541,ok,TK-106
+159,2026-12-16T00:35:01.827Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,582,109,0.00004654,1387,ok,TK-134
+160,2026-12-16T00:35:02.068Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,254,http 429,TK-104
+161,2026-12-16T00:35:02.159Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,443,http 429,TK-113
+162,2026-12-16T00:35:03.356Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,581,109,0.00004649,1199,ok,TK-104
+163,2026-12-16T00:35:04.950Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,583,110,0.00004675,2788,ok,TK-113
+164,2026-12-16T00:35:08.714Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,0,0,0,502,http 429,TK-120
+165,2026-12-16T00:35:10.748Z,,,app.extract,halden-factory,nvidia/nemotron-3.5-lightning-30b-a3b,586,109,0.000046739999999999996,2019,ok,TK-120
+166,2026-12-16T00:35:25.986Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,573,137,0.00034875,1100,ok,TK-121
+167,2026-12-16T00:35:43.409Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,566,139,0.00035,1404,ok,TK-136
+168,2026-12-16T00:44:15.903Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,564,137,0.0003465,1866,ok,TK-137
+169,2026-12-16T00:44:36.889Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,550,128,0.0003295,1432,ok,TK-122
+170,2026-12-16T00:44:53.308Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,564,137,0.0003465,1234,ok,TK-123
+171,2026-12-16T00:45:10.411Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,568,137,0.0003475,1430,ok,TK-124
+172,2026-12-16T00:45:29.590Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,565,137,0.00034675,4314,ok,TK-125
+173,2026-12-16T00:46:02.982Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,569,135,0.00034475,2669,ok,TK-127
+174,2026-12-16T00:46:15.499Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,576,137,0.0003495,3166,ok,TK-126
+175,2026-12-16T00:46:18.418Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,565,138,0.00034825000000000004,3382,ok,TK-128
+176,2026-12-16T00:46:50.410Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,576,135,0.0003465,1194,ok,TK-129
+177,2026-12-16T00:47:07.771Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,570,138,0.0003495,2313,ok,TK-130
+178,2026-12-16T00:47:26.130Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,568,137,0.0003475,3583,ok,TK-138
+179,2026-12-16T00:47:58.988Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,568,135,0.00034449999999999997,2732,ok,TK-139
+180,2026-12-16T00:48:31.366Z,,,app.extract,halden-factory,gemini-3.1-flash-lite,565,150,0.00036625,2055,ok,TK-140

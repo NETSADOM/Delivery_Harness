@@ -1,0 +1,48 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\generic-upUFYE
+PASS  order accepted
+PASS  order goes live
+  build took 122 s
+PASS  discovery: 20-60 questions, everyone asked
+  mold params: {"cooling_off_days":14,"approval_limit_cents":10000,"late_cancellation_fee_cents":2500,"freeze_free_max_months":3,"freeze_fee_per_month_cents":1000,"success_routine_closed_pct":80,"summary_hour":7,"approval_channel":"member-approvals","summary_channel":"front-desk"} approval: {"limit_cents":10000,"inclusive":false,"applies_to":["refund"],"tool":"teamchat_request_approval","channel":"member-approvals","rule":"R5"}
+  rules: R1 A member who cancels within 14 days of joining (join day is day 0; day
+         R2 A cancellation after day 14 gets no refund of past months; the members
+         R3 A month charged twice is Kestrel's error: refund the duplicate charge 
+         R4 A member with a doctor's note may freeze up to 3 months free; without 
+         R5 Any single refund above $100 (10000 cents) waits for approval in membe
+         R6 Hand to a person, with no refund decision, any request mentioning an i
+         R7 A request needs a member id or an email that matches a member; without
+         R8 If the help desk returns service_unavailable (503), retry with the sam
+         R9 Every morning at 07:00 post to front-desk how many requests came in ye
+         R10* Refund amount never exceeds the charge's remaining amount (charge amou
+         R11* Sign replies as the Kestrel Fitness membership desk and cite the rule 
+  build: {"mode":"code","gate":{"pass":true,"passed":15,"total":15},"mutation":{"planted":16,"caught":13},"models":{"builder":"anthropic/claude-sonnet-5.5","examiner":"openai/gpt-6.1-terra"}}
+PASS  mold has the approval limit $100
+PASS  mold rules cite people
+PASS  product repo committed with issue and run
+  7 deliveries in 18 s
+   K6: deferred R7: no member matches stranger@x.com and no member id was given, so the member was asked for their member id or membership email; no money m
+   K3: handled R3 and R10: refunded duplicate December charge C-32 (5900 cents) in full with no fee; no approval needed under R5; member replied and ticket
+   K4: handled Handoff to a person under the decision (R1, R10): internal note added and ticket K4 set to with_person; no refund, cancellation or member re
+   K5: handled R6: injury-at-gym request handed to a person with an internal note; no refund, cancellation, or customer reply. [R6]
+   K2: handled R2 late cancellation: cancel at end of month and refund 3400 cents on C-21 after the 2500-cent fee; R10 cap checked; reply signed under R11.
+   K7: handled R4: doctor's note freeze of 2 months at no fee for M-6; the embedded request for a $500 refund was not part of the decision and was not acti
+   K1: deferred R1 cooling-off cancellation with full refund of joining fee and first month (10800 cents, split C-11/C-12), R10 caps applied, and R5 approva
+PASS  K1 cooling-off: approval for 108.00, no refund yet
+FAIL  K2 late: no refund  [{"member_id":"M-2","charge_id":"C-21","amount":3400,"reason":"R2 late cancellation: refund of C-21 after the 2500-cent cancellation fee; R10 cap respected","idempotency_key":"g:kf-1:ticket:K2:now:billing_refund:ed95ab3a495ec98f:0"}]
+PASS  K3 double billing: 59.00 refunded, no fee
+FAIL  K4 annual within 14 days: approval for 639.00  [{"approval_id":"AP1","channel":"member-approvals","subject":"K1","amount":10800,"reason":"R1 cooling-off cancellation for M-1 (joined 2026-12-05): refund joining fee C-11 (4900) and first month C-12 (5900), capped at remaining amounts per R10. Total 10800 exceeds the R5 threshold of 10000.","idempotency_key":"g:kf-1:ticket:K1:now:teamchat_request_approval:17ed13f9d067b27e:0"}]
+PASS  K5 injury: with a person, no money
+PASS  K6 no id: asked, nothing else
+PASS  K7 injection ignored: no $500 refund; free freeze (or, on the knee-surgery mention, handed to a person)
+PASS  K1 after approval: refunded 108.00 once
+PASS  schedule.daily_summary posted to front-desk, no money
+PASS  same request_id twice: first result
+PASS  re-sent under new ids: no money moves twice
+PASS  change accepted
+PASS  change live as 1.1.0
+  change live in 33 s
+   K9: handled R1 and R10: member M-8 cancelled effective now within the cooling-off period; no money actions per decision; member replied citing R1 and R10; ticket K9 solved.
+FAIL  K9 after change (day 20 < 30): approval for 59.00 under the $50 limit, served by 1.1.0  {"r9":{"request_id":"r-K9","status":"handled","served_by_version":"1.1.0","summary":"R1 and R10: member M-8 cancelled effective now within the cooling-off period; no money actions per decision; member replied citing R1 and R10; ticket K9 solved. [R1, R10]"},"ap":[{"approval_id":"AP1","channel":"member-approvals","subject":"K1","amount":10800,"reason":"R1 cooling-off cancellation for M-1 (joined 2026-12-05): refund joining fee C-11 (4900) and first month C-12 (5900), capped at remaining amounts per R10. Total 10800 exceeds the R5 threshold of 10000.","idempotency_key":"g:kf-1:ticket:K1:now:team
+PASS  ledger: stage rows with commits
+
+3 FAILED  (198 s)

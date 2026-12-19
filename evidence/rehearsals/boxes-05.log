@@ -1,0 +1,48 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\boxes-Y6PA5O
+PASS  order goes live
+  live after 32 s, 51 questions
+PASS  no more than 60 questions
+  rules: R1 A member can skip a box until its cut-off, which is 17:00 UTC three days before the delivery date (exactly 17:00 is in time).
+         R2 Every skip is posted in the channel kitchen with the box id.
+         R3 A meal swap can be done until the cut-off, only for a meal in stock, and not if the new meal contains something the member is allergic to.
+         R4 Every swap is posted in the channel kitchen with the box id.
+         R5 Pausing is handled automatically by the software up to 8 weeks; longer than 8 weeks goes to a person.
+         R6 Cancelling a membership is free and done at once, and boxes past their cut-off are still delivered.
+         R7 A change of address is saved at once and posted in the channel dispatch with the member id.
+         R8 A missing or spoiled meal is credited for exactly that meal's price when reported within 5 days after delivery (day 5 counts). If the whole box was spoiled, credit the price of the whole box.
+         R9 Credits reported later than 5 days after the delivery date receive no credit, and we say so kindly.
+         R10 A credit above $30 needs finance's approval in the channel credit-approvals before it is given; exactly $30 does not.
+         R11 If anyone says they got ill from our food, give no credit, pass it to a person at once, and post it in the channel food-safety.
+  params: {"cutoff_hour":17,"cutoff_days_before":3,"max_pause_weeks":8,"credit_approval_threshold_cents":3000,"report_deadline_days":5} {"limit_cents":3000,"inclusive":false,"applies_to":["credit"],"tool":"billing_credit","channel":"credit-approvals","rule":"R10"}
+  facts: ticket_id:string, member_id:string, box_id:string, request_type:string, delivery_date:date, old_meal_id:string, new_meal_id:string, pause_weeks:integer, new_address:string, meal_price_cents:integer, box_price_cents:integer, mentions_illness:boolean, allergy_conflict:boolean, meal_in_stock:boolean, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code","failingRules":[],"gate":{"passed":13,"total":13},"mutation":{"planted":27,"caught":27},"coverage":{"checked":["members_update_address","boxes_skip","boxes_swap_meal","memberships_pause","memberships_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"gemini-3.1-flash-lite"}}
+PASS  approval limit $30
+   T1 (9 s): handled R1, R2 [R1, R2]
+   T2 (11 s): handled R1: Skip request declined due to being past cut-off. [R1]
+   T6 (14 s): deferred R8, R10 [R8, R10] (awaiting approval)
+   T4 (14 s): deferred R8, R10 [R8, R10] (awaiting approval)
+   T9 (16 s): handled Declined meal swap due to allergy conflict under R3 [R3]
+   T8 (20 s): handled R5: pause membership for 4 weeks [R5]
+   T3 (22 s): handled R3, R4, R7 executed [R3, R4, R7]
+   T7 (25 s): handled R11: illness report → no credit, handoff to person, post in food-safety [R11]
+   T5 (30 s): handled Needs a person: it is not clear what is due (1425 or 0 cents) [R9]
+PASS  T1 50 minutes before the cut-off: skipped
+PASS  T1 the kitchen was told
+PASS  T2 65 minutes after the cut-off: not skipped, told so
+PASS  T3 two requests: the meal swapped
+PASS  T3 two requests: the address saved
+PASS  T3 kitchen and dispatch were told
+FAIL  T4 missing meal, day 4: credited 12.75  []
+FAIL  T5 spoiled meal, day 10: no credit  {"c":[],"st":"with_person"}
+FAIL  T6 whole box 38.50: waits for approval, nothing credited yet  {"a":[{"approval_id":"AP1","channel":"credit-approvals","subject":"T6","amount":3850,"reason":"R8, R10","idempotency_key":"g:mv-1:ticket:T6:now:teamchat_request_approval:8ea81b2dfc84f1bf:0"},{"approval_id":"AP2","channel":"credit-approvals","subject":"T4","amount":3850,"reason":"Credit of $38.50 for missing Squash curry in box BX-40","idempotency_key":"g:mv-1:ticket:T4:now:teamchat_request_approval:fd0e035c422a6ebc:0"}],"c":[]}
+PASS  T7 ill: nothing credited, with a person
+FAIL  T7 food safety was told  [{"channel":"kitchen","text":"Box BX-10 has been skipped.","idempotency_key":"g:mv-1:ticket:T1:now:teamchat_post:5acd69d1777d48ef:b80888d05ae93e4b:1"},{"channel":"kitchen","text":"boxes swap meal: box_id BX-30, old_meal_id ML-2, new_meal_id ML-5 (case T3, R4)","idempotency_key":"g:mv-1:ticket:T3:now:teamchat_post:5acd69d1777d48ef:a9299f907343ac98:3"},{"channel":"dispatch","text":"members update address: member_id MB-3, address 22 Harbour Street (case T3, R7)","idempotency_key":"g:mv-1:ticket:T3:now:teamchat_post:03e5e4476f22c6cd:a9299f907343ac98:4"}]
+PASS  T8 paused for 4 weeks
+FAIL  T9 allergic to the new meal: not swapped, with a person  {"s":[{"box_id":"BX-30","old_meal_id":"ML-2","new_meal_id":"ML-5","idempotency_key":"g:mv-1:ticket:T3:now:boxes_swap_meal:8108bd9d68533aab:0"}],"st":"solved"}
+PASS  T6 after approval (sent three times): credited 38.50 once
+PASS  re-sent under new ids: nothing done twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"code","failingRules":[],"gate":{"passed":16,"total":16},"mutation":{"planted":27,"caught":27},"coverage":{"checked":["members_update_address","boxes_skip","boxes_swap_meal","memberships_pause","memberships_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"gemini-3.1-flash-lite"}}
+PASS  T10 after the change, 14:00 on the cut-off day: not skipped
+
+5 FAILED  (84 s)

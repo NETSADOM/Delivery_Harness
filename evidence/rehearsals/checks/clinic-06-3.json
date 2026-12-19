@@ -1,0 +1,312 @@
+{
+  "mold_product": "bramble-vet-appointments",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-15",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet456",
+            "start": "2026-01-16"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "apt789",
+              "new_slot_id": "s1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "48h notice met (start 15th, today 10th); reschedule allowed to earliest same-vet slot on or after new date"
+    },
+    {
+      "id": "c2",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-14",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet456",
+            "start": "2026-01-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "30h notice < 48h limit; rule R6 forces handoff, no auto-move"
+    },
+    {
+      "id": "c3",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-15",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "apt789"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "48h notice met (start 15th, today 10th); cancellation allowed, no charge per R5"
+    },
+    {
+      "id": "c4",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-14",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "30h notice < 48h limit; rule R6 blocks auto-cancel, forces handoff"
+    },
+    {
+      "id": "c5",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-13",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet456",
+            "start": "2026-01-14"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "24h notice < 48h; R6 explicitly forbids auto-move, passes to person"
+    },
+    {
+      "id": "c6",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-13",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet456",
+            "start": "2026-01-14"
+          }
+        ],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "24h notice < 48h; R6 explicitly forbids auto-cancel, passes to person"
+    },
+    {
+      "id": "c7",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-15",
+        "free_slots": [
+          {
+            "slot_id": "s2",
+            "vet_id": "vet456",
+            "start": "2026-01-17"
+          },
+          {
+            "slot_id": "s1",
+            "vet_id": "vet456",
+            "start": "2026-01-16"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "apt789",
+              "new_slot_id": "s1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "48h notice met; earliest free slot on or after new date is s1 (16th), not s2 (17th)"
+    },
+    {
+      "id": "c8",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-15",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet456",
+            "start": "2026-01-16"
+          }
+        ],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "apt789"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "48h notice met; cancellation allowed even though a free slot exists; R5 has no slot-dependency"
+    },
+    {
+      "id": "c9",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-15",
+        "free_slots": [],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "48h notice met but no free slots available; cannot reschedule, passes to person"
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2026-01-10",
+        "patient_id": "dog123",
+        "vet_id": "vet456",
+        "appointment_id": "apt789",
+        "appointment_start": "2026-01-15",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "apt789"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "48h notice met; cancellation allowed even with no free slots; R5 does not require slots"
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

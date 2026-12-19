@@ -1,0 +1,61 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\boxes-A909OH
+PASS  order goes live
+  live after 98 s, 51 questions
+PASS  no more than 60 questions
+  rules: R1 If a member requests to skip a box, compute the cut-off as 17:00 UTC exactly 3 days before the box's delivery date; if the request time is on or before that cut-off, skip the box, otherwise deliver it.
+         R2 Post every skip to the channel kitchen with the box id so cooks know.
+         R3 If a member requests to swap a meal, check that the new meal is in stock; if it contains an allergen the member has, do not swap and have a person call them; otherwise swap the meal and post to kitchen channel with box id.
+         R4 Post every swap to the channel kitchen with the box id so cooks know.
+         R5 If a member requests to pause their membership, accept up to 8 weeks automatically; longer than 8 weeks go to a person.
+         R6 Cancelling a membership is free and done at once; boxes past their cut-off are still delivered.
+         R7 Change of address: save the new address at once and post it in the channel dispatch with the member id.
+         R8 For a missing or spoiled meal reported within 5 days after delivery (day 5 counts), credit exactly that meal's price. If the whole box was spoiled, credit the price of the whole box. Reported after day 5: no credit, say so kindly.
+         R9 A credit above $30 (3000 cents) needs finance's approval in the channel credit-approvals before it is given; exactly $30 does not need approval.
+         R10 If any member says they got ill from our food: pass the report to a person at once and post it in the channel food-safety. No credit is given for illness reports.
+         R11 For a credit request, if the amount is at or below 3000 cents, give the credit immediately without approval; if above, request approval in channel credit-approvals and wait for the decision.
+         R12 When a member updates their address, the software must save the new address and post in the dispatch channel with the member id; it should not ask for confirmation.
+         R13 A pause longer than 8 weeks is not handled by software; route to a person with status 'with_person'.
+         R14 Boxes past their cut-off are still delivered even if a cancellation is requested.
+         R15 If a requested swap's new meal is out of stock, do not swap and notify the support team (or person) that the swap cannot be completed due to stock.
+         R16 Swap meal cut-off time: no rule specifies the exact time by which a swap request must be made relative to the delivery date.
+         R17 Swap allergen procedure: rule R3 says have a person call them, but does not specify the exact action the software must take when an allergen is detected.
+         R18 Illness report procedure: rule R10 says pass the report to a person at once and post it in the channel food-safety, but does not specify whether the software should also notify the kitchen or take any other action.
+         R19 Credit approval flow for exactly $30: rule R9 says exactly $30 does not need approval, and rule R11 says at or below 3000 cents give immediately. The boundary between "at or below" and "above" needs clarification (e.g., does exact
+         R20 Pause longer than 8 weeks routing: rule R13 says route to a person with status 'with_person', but no rule specifies what the software must do after routing (e.g., stop processing, send confirmation).
+         R21 Cancellation and cut-off interaction: rule R6 says boxes past their cut-off are still delivered, but rule R14 says the same thing. No rule explains what happens to pending skips or swaps when a cancellation is requested after the 
+         R22 Address change software action: rule R7 and R12 say save the new address at once and post in dispatch channel, but no rule says the software must do this without asking for confirmation from the member.
+         R23 Missing meal credit exact amount: rule R8 says credit exactly that meal's price, but no rule defines how the system determines the price of a single meal or a whole box when reporting.
+         R24 Whole box spoiled credit: rule R8 says if the whole box was spoiled, credit the price of the whole box, but no rule defines how the system calculates the whole-box price.
+  params: {"cutoff_hour_utc":17,"cutoff_days_before_delivery":3,"max_credit_no_approval_cents":3000,"max_pause_weeks":8,"spoiled_meal_report_window_days":5,"allergic_swap_block":true} {"limit_cents":3000,"inclusive":false,"applies_to":["credit"],"tool":"teamchat_request_approval","channel":"credit-approvals","rule":"R9"}
+  facts: member_id:string, box_id:string, delivery_date_utc:date, request_time_utc:date, new_address:string, old_meal_id:string, new_meal_id:string, member_allergies:list, stock_check:boolean, requested_weeks:integer, meal_id_or_null:string, report_time:date, delivery_time:date, price_cents:integer, amount_cents:integer, channel_kitchen:string, channel_dispatch:string, channel_credit_approvals:string, channel_food_safety:string, request_kind:string, handoff_trigger:boolean
+  build 1.0.0: {"mode":"guarded-agent","failingRules":[],"gate":{"passed":5,"total":12},"mutation":null,"coverage":{"checked":[],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  approval limit $30
+   T2 (19 s): handled The skip request was made after the R1 cut-off, so the box will be delivered. [R1]
+   T5 (23 s): handled Rejected credit request for spoiled meal reported past the 5-day window per rule R8. [R8]
+   T1 (26 s): handled Skipped box BX-10 per R1 and posted to kitchen per R2. [R1, R2]
+   T9 (31 s): handled The swap request was routed to a person per rule R3 due to an allergen conflict. [R3]
+   T4 (33 s): handled Credit issued for missing meal per rules R8 and R11. [R8, R11]
+   T7 (37 s): handled Reported illness passed to food-safety channel and ticket set to with_person per R10 and R18. [R10, R18]
+   T8 (39 s): handled Paused membership for 4 weeks per R5. [R5]
+   T6 (41 s): deferred Credit request for spoiled box (R8) requiring finance approval (R9, R11). [R8, R9, R11] (awaiting approval)
+   T3 (42 s): handled R3, R4, R7, R12: Updated address and swapped meal as requested. [R3, R4, R7, R12, R3: Swap Chicken pie (ML-2) for Mushroom risotto (ML-5). ML-5 is in stock and contains milk; member MB-3 has
+PASS  T1 50 minutes before the cut-off: skipped
+PASS  T1 the kitchen was told
+PASS  T2 65 minutes after the cut-off: not skipped, told so
+PASS  T3 two requests: the meal swapped
+PASS  T3 two requests: the address saved
+PASS  T3 kitchen and dispatch were told
+PASS  T4 missing meal, day 4: credited 12.75
+PASS  T5 spoiled meal, day 10: no credit
+PASS  T6 whole box 38.50: waits for approval, nothing credited yet
+PASS  T7 ill: nothing credited, with a person
+PASS  T7 food safety was told
+PASS  T8 paused for 4 weeks
+PASS  T9 allergic to the new meal: not swapped, with a person
+PASS  T6 after approval (sent three times): credited 38.50 once
+PASS  re-sent under new ids: nothing done twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"guarded-agent","failingRules":[],"gate":{"passed":5,"total":15},"mutation":null,"coverage":{"checked":[],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  T10 after the change, 14:00 on the cut-off day: not skipped
+
+ALL PASSED  (213 s)

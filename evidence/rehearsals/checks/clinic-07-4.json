@@ -1,0 +1,479 @@
+{
+  "mold_product": "bramble-vet-appointments",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t1",
+        "mentions_emergency": true,
+        "request_kind": "appointments_book",
+        "requested_date": "2026-01-15",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-15T10:00:00Z"
+          }
+        ],
+        "appointment_id": "ID-1",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R1 routes emergencies to person immediately",
+      "filled": [
+        "appointment_id"
+      ]
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t2",
+        "mentions_emergency": true,
+        "request_kind": "appointments_reschedule",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-15T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-15T10:00:00Z"
+          }
+        ],
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R1 routes emergency reschedule to person immediately"
+    },
+    {
+      "id": "c3",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t3",
+        "mentions_emergency": false,
+        "request_kind": "appointments_book",
+        "requested_date": "2026-01-15",
+        "patient_name": "",
+        "patient_id": "",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-15T10:00:00Z"
+          }
+        ],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "ask_customer": true,
+        "handoff": false,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R2 asks for pet name when unidentified"
+    },
+    {
+      "id": "c4",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t4",
+        "mentions_emergency": false,
+        "request_kind": "appointments_book",
+        "requested_date": "2026-01-15",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-15T10:00:00Z"
+          }
+        ],
+        "appointment_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "p1",
+              "slot_id": "s1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R3 books earliest free slot with own vet on requested date",
+      "filled": [
+        "appointment_id"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t5",
+        "mentions_emergency": false,
+        "request_kind": "appointments_book",
+        "requested_date": "2026-01-15",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s2",
+            "vet_id": "v2",
+            "start": "2026-01-15T14:00:00Z"
+          },
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-15T10:00:00Z"
+          }
+        ],
+        "appointment_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "p1",
+              "slot_id": "s1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R3 picks own vet s1 over other vet s2 despite s2 earlier in list",
+      "filled": [
+        "appointment_id"
+      ]
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t6",
+        "mentions_emergency": false,
+        "request_kind": "appointments_book",
+        "requested_date": "2026-01-15",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s2",
+            "vet_id": "v2",
+            "start": "2026-01-16T10:00:00Z"
+          },
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-20T10:00:00Z"
+          }
+        ],
+        "appointment_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R3 no own-vet slot within 14 days triggers handoff",
+      "filled": [
+        "appointment_id"
+      ]
+    },
+    {
+      "id": "c7",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t7",
+        "mentions_emergency": false,
+        "request_kind": "appointments_book",
+        "requested_date": "2026-01-15",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s2",
+            "vet_id": "v2",
+            "start": "2026-01-20T12:00:00Z"
+          }
+        ],
+        "appointment_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R4 diary_full_14_days passes to person when own vet slot beyond 14 days",
+      "filled": [
+        "appointment_id"
+      ]
+    },
+    {
+      "id": "c8",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t8",
+        "mentions_emergency": false,
+        "request_kind": "appointments_reschedule",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-20T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-22T10:00:00Z"
+          }
+        ],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "a1",
+              "new_slot_id": "s1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R5 moves when current appointment >=48h away to earliest free slot with same vet on or after new date"
+    },
+    {
+      "id": "c9",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t9",
+        "mentions_emergency": false,
+        "request_kind": "appointments_reschedule",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-17T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-18T10:00:00Z"
+          }
+        ],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "a1",
+              "new_slot_id": "s1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R5 moves when appointment at day 2 (408h) is >=48h away"
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t10",
+        "mentions_emergency": false,
+        "request_kind": "appointments_reschedule",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-15T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-15T14:00:00Z"
+          }
+        ],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R5 short-notice change goes to reception, no auto-reschedule"
+    },
+    {
+      "id": "c11",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t11",
+        "mentions_emergency": false,
+        "request_kind": "appointments_cancel",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-20T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "a1"
+            }
+          }
+        ],
+        "money_total_cents": 0
+      },
+      "why": "R6 cancels when appointment >=48h away with no charge"
+    },
+    {
+      "id": "c12",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t12",
+        "mentions_emergency": false,
+        "request_kind": "appointments_cancel",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-17T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R6 short-notice cancellation goes to reception"
+    },
+    {
+      "id": "c13",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t13",
+        "mentions_emergency": false,
+        "request_kind": "appointments_reschedule",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-16T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "v1",
+            "start": "2026-01-16T14:00:00Z"
+          }
+        ],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R7 short-notice reschedule goes to reception"
+    },
+    {
+      "id": "c14",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t14",
+        "mentions_emergency": false,
+        "request_kind": "appointments_cancel",
+        "requested_date": "2026-01-15",
+        "appointment_id": "a1",
+        "appointment_at": "2026-01-14T10:00:00Z",
+        "patient_name": "Fluffy",
+        "patient_id": "p1",
+        "vet_id": "v1",
+        "free_slots": [],
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "needs_approval": false,
+        "actions": [],
+        "money_total_cents": 0
+      },
+      "why": "R7 short-notice cancellation goes to reception"
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

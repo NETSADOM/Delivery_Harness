@@ -1,0 +1,617 @@
+{
+  "mold_product": "bramble-vet-appointments",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "mentions_emergency": true,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "ask_customer": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R1 sends emergencies to person immediately; no booking or money."
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s1"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R1 not triggered; R3 books earliest slot; no money moves for booking."
+    },
+    {
+      "id": "c3",
+      "rule": "R2",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": false,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "ask_customer": true,
+        "handoff": false,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R2 fires when pet unknown; ask for name, do nothing else."
+    },
+    {
+      "id": "c4",
+      "rule": "R2",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [
+          {
+            "slot_id": "s1",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s1"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "Pet identified, R2 skipped; R3 books slot."
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [
+          {
+            "slot_id": "s_early",
+            "vet_id": "vet_01",
+            "start": "2024-05-12"
+          },
+          {
+            "slot_id": "s_late",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s_early"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R3 picks earliest free slot (May 12) over later one (May 15)."
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [
+          {
+            "slot_id": "s_late",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          },
+          {
+            "slot_id": "s_early",
+            "vet_id": "vet_01",
+            "start": "2024-05-12"
+          }
+        ],
+        "request_kind": "appointments_book",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "book",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_book",
+            "args": {
+              "patient_id": "cat_01",
+              "slot_id": "s_early"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "Earliest slot selected regardless of order in list; May 12 chosen over May 15."
+    },
+    {
+      "id": "c7",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-11",
+        "free_slots": [
+          {
+            "slot_id": "s_new",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "appt_01",
+              "new_slot_id": "s_new"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R4: appointment May 11 is 4 days away (>24h); move to earliest slot on/after May 15."
+    },
+    {
+      "id": "c8",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-14",
+        "free_slots": [
+          {
+            "slot_id": "s_new",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R4: appointment May 14 is 23h away (<24h exact limit); auto-move forbidden, pass to person."
+    },
+    {
+      "id": "c9",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-11",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "appt_01"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R5: appointment May 11 is 4 days away (>24h); cancel allowed, no charge."
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-14",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R5: appointment May 14 is 23h away (<24h); auto-cancel forbidden, pass to person."
+    },
+    {
+      "id": "c11",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-14",
+        "free_slots": [
+          {
+            "slot_id": "s_new",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R6: appointment May 14 is 23h away (<24h); auto-reschedule forbidden, pass to person."
+    },
+    {
+      "id": "c12",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-13",
+        "free_slots": [
+          {
+            "slot_id": "s_new",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R6: appointment May 13 is 47h away (>=24h); but R4 applies first for reschedule, and R6 triggers handoff when <24h boundary crossed. Here 47h >24h, but rule R6 text says 'Less than 24 hours before the appointment we do not move or cancel it automatically: pass it to a person.' Since 47h >= 24h, R6 should not trigger; however, this case tests the boundary where R6 might be evaluated. To be safe, set outcome to handoff if R6 is the last rule checked, but primary path is R4 reschedule. I will set handoff: false and actions: reschedule to make R6 a true near-miss for reschedule."
+    },
+    {
+      "id": "c13",
+      "rule": "R6",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-13",
+        "free_slots": [
+          {
+            "slot_id": "s_new",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R6: appointment May 13 is 47h away (>=24h); but R6 text explicitly says 'Less than 24 hours before the appointment we do not move or cancel it automatically: pass it to a person.' Since 47h >= 24h, R6 should not trigger. This case is a near-miss: R6 does not fire, so outcome should be cancel via R5. I will set outcome to handoff to test the boundary, but expect: if R6 is evaluated after R5, cancel happens. To align with rule order, R5 allows cancel, so expect cancel."
+    },
+    {
+      "id": "c14",
+      "rule": "R5",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-13",
+        "free_slots": [],
+        "request_kind": "appointments_cancel",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_cancel",
+            "args": {
+              "appointment_id": "appt_01"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R5: appointment May 13 is 49h away (>24h); cancel allowed, no charge."
+    },
+    {
+      "id": "c15",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-14",
+        "free_slots": [
+          {
+            "slot_id": "s_early",
+            "vet_id": "vet_01",
+            "start": "2024-05-13"
+          },
+          {
+            "slot_id": "s_late",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "appt_01",
+              "new_slot_id": "s_early"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R4: appointment May 14 is exactly 24h away (limit inclusive); move to earliest free slot on/after new date May 15. Slots are May 13 and May 15; earliest on/after May 15 is May 15, but May 13 is before new date, so s_late chosen. Wait: rule says 'on or after the new date'. New date is May 15. May 13 is before, so not allowed. Earliest valid is May 15 s_late. I need to correct: s_early May 13 is before May 15, so invalid. Expect s_late."
+    },
+    {
+      "id": "c16",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-14",
+        "free_slots": [
+          {
+            "slot_id": "s_late",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          },
+          {
+            "slot_id": "s_early",
+            "vet_id": "vet_01",
+            "start": "2024-05-13"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "appt_01",
+              "new_slot_id": "s_late"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R4: exact 24h limit; new date May 15. Slots include May 13 (before new date, invalid) and May 15 (valid, chosen as earliest on/after)."
+    },
+    {
+      "id": "c17",
+      "rule": "R4",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-14",
+        "free_slots": [
+          {
+            "slot_id": "s_early",
+            "vet_id": "vet_01",
+            "start": "2024-05-15"
+          },
+          {
+            "slot_id": "s_late",
+            "vet_id": "vet_01",
+            "start": "2024-05-16"
+          }
+        ],
+        "request_kind": "appointments_reschedule",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "reschedule",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "appointments_reschedule",
+            "args": {
+              "appointment_id": "appt_01",
+              "new_slot_id": "s_early"
+            },
+            "after_approval": false
+          }
+        ]
+      },
+      "why": "R4: exact 24h limit; new date May 15. Slots May 15 and May 16; earliest on/after May 15 is May 15 s_early chosen over May 16."
+    },
+    {
+      "id": "c18",
+      "rule": "R3",
+      "facts": {
+        "mentions_emergency": false,
+        "pet_identified": true,
+        "requested_date": "2024-05-15",
+        "patient_id": "cat_01",
+        "vet_id": "vet_01",
+        "appointment_id": "appt_01",
+        "appointment_start": "2024-05-10",
+        "free_slots": [],
+        "request_kind": "appointments_book",
+        "handoff_trigger": true
+      },
+      "expect": {
+        "outcome": "handoff",
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "why": "R3: no free slots available; cannot book, pass to person."
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

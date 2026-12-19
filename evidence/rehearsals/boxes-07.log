@@ -1,0 +1,52 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\boxes-GpXgPZ
+PASS  order goes live
+  live after 138 s, 54 questions
+PASS  no more than 60 questions
+  rules: R1 A member may skip a box only if the request time is at or before the cut-off, which is 17:00 UTC three days before the delivery date; exactly 17:00 is still in time. Later: do not skip, tell the member it is too late, credit nothi
+         R2 A meal swap is allowed only until the same cut-off and only if the new meal is in stock and contains nothing the member is allergic to; after the cut-off tell the member it is too late.
+         R3 If the new meal contains an allergen the member has listed, do not swap; hand to a person who calls the member.
+         R4 Every skip and every swap done is posted in the channel kitchen with the box id.
+         R5 A pause of up to 8 weeks is done by the software; longer than 8 weeks goes to a person.
+         R6 Cancelling a membership is free and done at once; boxes already past their cut-off are still delivered.
+         R7 Change of address: save it at once and post it in the channel dispatch with the member id.
+         R8 A missing or spoiled meal reported within 5 days after the delivery date (day 5 counts) is credited at exactly that meal's price; if the whole box was spoiled, credit the whole box price.
+         R9 Reported later than 5 days after the delivery date: no credit, and tell the member kindly.
+         R10 A credit above $30 (3000 cents) needs finance's approval in the channel credit-approvals before it is given; exactly $30 does not need approval.
+         R11 If anyone says they got ill from our food: no credit, set the ticket with a person at once and post it in the channel food-safety.
+         R12 After the cut-off the box is already being cooked: do not skip it or swap its meals, tell the member it is too late, credit nothing.
+         R13* If a request lacks what is needed (e.g. which box, which meal), ask the member and set the ticket waiting_on_member; the request is judged by the time of the member's latest message that completes it.
+         R14* Credit amounts for one report are summed (several meals in one box) and the approval limit is judged on the combined amount for that report.
+         R15* Pauses over 8 weeks, ill-from-food and allergy swaps go to a person; the member is told a person will follow up.
+  params: {"cutoff_hour_utc":17,"cutoff_days_before_delivery":3,"credit_report_window_days":5,"approval_limit_cents":3000,"max_pause_weeks":8} {"limit_cents":3000,"inclusive":false,"applies_to":["credit"],"tool":"teamchat_request_approval","channel":"credit-approvals","rule":"R10"}
+  facts: request_kind:string, ticket_id:string, member_id:string, box_id:string, delivery_date:date, request_received_at:date, old_meal_id:string, new_meal_id:string, new_meal_in_stock:boolean, new_meal_contains_allergen:boolean, pause_weeks:integer, new_address:string, problem_meal_price_cents:integer, box_price_cents:integer, whole_box_spoiled:boolean, mentions_illness:boolean, box_identified:boolean, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code","failingRules":[],"gate":{"passed":20,"total":20},"mutation":{"planted":28,"caught":27},"coverage":{"checked":["members_update_address","boxes_skip","boxes_swap_meal","memberships_pause","memberships_cancel"],"unchecked":[]},"models":{"builder":"anthropic/claude-sonnet-5.5","examiner":"openai/gpt-6.1-terra"}}
+PASS  approval limit $30
+   T2 (9 s): handled T2: skip request for BX-20 declined as too late (R1, R12); member told, no credit, no kitchen post, ticket solved. [R1, R12]
+   T8 (9 s): handled R5: 4-week membership pause for MB-8 done by the software (within 8 weeks); ticket T8 solved. No money, no approval, no channel post required. [R5]
+   T5 (10 s): handled R9: spoiled-meal report for BX-50 (delivered 2026-12-08) came after the 5-day window, so no credit; member told kindly and ticket solved. [R9]
+   T1 (11 s): handled R1 and R4: request at 2026-12-17T16:10:00Z is before the 17:00 UTC cut-off for the 2026-12-20 delivery, so box BX-10 was skipped, posted to kitchen, member told, ticket solved. [R1, R4]
+   T4 (11 s): handled R8, R14: credited 1275 cents on BX-40 for the missing Squash curry (within 5 days, under the $30 approval limit); member told; ticket solved. [R8, R14]
+   T7 (12 s): handled R11 and R15: ill-from-food report handed to a person, posted to food-safety, member told a person will follow up; no credit. [R11, R15]
+   T9 (15 s): handled R11, R15: allergy-related swap (peanut in Satay noodles) handed to a person to call the member; no money, no box change, member told a person will follow up. [R11, R15]
+   T3 (18 s): handled R2 swap of ML-2 to ML-5 in BX-30 (before cut-off, new meal in stock, no member allergies) and R7 address change to 22 Harbour Street; posted to kitchen (R4) and dispatch (R7); no money. [R2,
+   T6 (19 s): deferred R8 whole-box spoiled credit 3850 cents within 5 days (R14 summed), above 3000 limit so R10 approval requested in credit-approvals; credit applied only after approval. [R8, R14, R10] (awaitin
+PASS  T1 50 minutes before the cut-off: skipped
+PASS  T1 the kitchen was told
+PASS  T2 65 minutes after the cut-off: not skipped, told so
+PASS  T3 two requests: the meal swapped
+PASS  T3 two requests: the address saved
+PASS  T3 kitchen and dispatch were told
+PASS  T4 missing meal, day 4: credited 12.75
+PASS  T5 spoiled meal, day 10: no credit
+PASS  T6 whole box 38.50: waits for approval, nothing credited yet
+PASS  T7 ill: nothing credited, with a person
+PASS  T7 food safety was told
+PASS  T8 paused for 4 weeks
+PASS  T9 allergic to the new meal: not swapped, with a person
+PASS  T6 after approval (sent three times): credited 38.50 once
+PASS  re-sent under new ids: nothing done twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"code","failingRules":[],"gate":{"passed":6,"total":6},"mutation":{"planted":28,"caught":27},"coverage":{"checked":["boxes_skip","boxes_swap_meal"],"unchecked":["members_update_address","memberships_pause","memberships_cancel"]},"models":{"builder":"anthropic/claude-sonnet-5.5","examiner":"openai/gpt-6.1-terra"}}
+PASS  T10 after the change, 14:00 on the cut-off day: not skipped
+
+ALL PASSED  (212 s)

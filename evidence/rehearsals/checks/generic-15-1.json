@@ -1,0 +1,252 @@
+{
+  "mold_product": "kestrel-membership-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "member_id": "M001",
+        "join_date": "2024-01-01",
+        "cancel_date": "2024-01-14",
+        "request_kind": "members_cancel",
+        "cooling_off_period_expired": false,
+        "is_duplicate_billing": false,
+        "charge_amount_cents": 0,
+        "has_doctor_note": false,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "charge_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 5000,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "M001",
+              "effective": "now"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: cancel on day 14 inside cooling-off; refund joining fee 2500 + first month 2500 = 5000",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "member_id": "M002",
+        "join_date": "2024-01-01",
+        "cancel_date": "2024-01-15",
+        "request_kind": "members_cancel",
+        "cooling_off_period_expired": true,
+        "is_duplicate_billing": false,
+        "charge_amount_cents": 0,
+        "has_doctor_note": false,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "charge_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "decline",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R1: cancel on day 15 outside cooling-off; no refund per R2 decline",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M005",
+        "charge_id": "CHG-001",
+        "refund_amount_cents": 15000,
+        "charge_amount_cents": 15000,
+        "request_kind": "other",
+        "cooling_off_period_expired": false,
+        "is_duplicate_billing": false,
+        "has_doctor_note": false,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "money_total_cents": 15000,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": true
+      },
+      "why": "R3: refund 15000 > 10000 threshold; approval required before execution"
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "member_id": "M006",
+        "charge_id": "CHG-002",
+        "refund_amount_cents": 5000,
+        "charge_amount_cents": 5000,
+        "request_kind": "other",
+        "cooling_off_period_expired": false,
+        "is_duplicate_billing": false,
+        "has_doctor_note": false,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 5000,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R3: refund 5000 <= 10000 threshold; no approval needed, execute refund"
+    },
+    {
+      "id": "c9",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M009",
+        "months_requested": 2,
+        "has_doctor_note": true,
+        "request_kind": "members_freeze",
+        "cooling_off_period_expired": false,
+        "is_duplicate_billing": false,
+        "charge_amount_cents": 0,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "charge_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M009",
+              "months": 2,
+              "fee_cents": 0
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R5: doctor note present; freeze 2 months free, fee_cents=0",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c10",
+      "rule": "R5",
+      "facts": {
+        "member_id": "M010",
+        "months_requested": 2,
+        "has_doctor_note": false,
+        "request_kind": "members_freeze",
+        "cooling_off_period_expired": false,
+        "is_duplicate_billing": false,
+        "charge_amount_cents": 0,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "charge_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 2000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "M010",
+              "months": 2,
+              "fee_cents": 2000
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R5: no doctor note; charge $10/month * 2 = 2000 cents",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c14",
+      "rule": "R10",
+      "facts": {
+        "yesterday_request_count": 12,
+        "still_open_count": 5,
+        "request_kind": "other",
+        "cooling_off_period_expired": false,
+        "is_duplicate_billing": false,
+        "has_doctor_note": false,
+        "matching_email_found": true,
+        "api_status_code": 200,
+        "chargeback_opened": false,
+        "handoff_trigger": false,
+        "member_id": "ID-1",
+        "charge_id": "ID-1"
+      },
+      "expect": {
+        "outcome": "summary_posted",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "why": "R10: morning summary posted with 12 requests yesterday, 5 still open",
+      "filled": [
+        "member_id",
+        "charge_id"
+      ]
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

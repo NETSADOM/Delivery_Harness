@@ -1,0 +1,32 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\clinic-HoujvV
+PASS  order goes live
+  rules: R1 Emergencies (trouble breathing, poisoning, heavy bleeding, collapse) go to a person at once. Never book those.
+         R2 If we cannot tell which pet it is, ask the client for the pet's name and do nothing else.
+         R3 Book the earliest free slot with the pet's own vet, on or after the date the client asks for. Never another ve
+         R4 Moving an appointment is allowed when the current appointment is at least 24 hours away (exactly 24 hours is f
+         R5 Cancelling is allowed when the appointment is at least 24 hours away. There is no charge for it.
+         R6 Less than 24 hours before the appointment we do not move or cancel it automatically: pass it to a person.
+         R7 The maximum number of automated bookings allowed per client per month before a human must review is 0.
+  facts: pet_identified:boolean, requested_date:date, pet_id:string, vet_id:string, appointment_id:string, hours_until_appointment:number, free_slots:list, request_kind:string, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code+agent","failingRules":["R2","R4"],"gate":{"passed":8,"total":10},"mutation":{"planted":17,"caught":17,"missed":[]},"coverage":{"checked":["appointments_book","appointments_reschedule","appointments_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"gemini-3.1-flash-lite"}}
+PASS  the app's actions were read from the client's tools
+PASS  every action has a check that expects it
+   B3: handled R6: Cancellation requested less than 24 hours before appointment, handing off to a person. [R6]
+   B6: handled Handing off to a person due to R1. [R1]
+   B5: handled R1 [R1]
+   B1: handled Booked appointment for Biscuit per R3. [R3]
+   B4: handled R5: cancelled appointment A-40 (24h+ away, no charge) [R5]
+   B2: handled R7: max automated bookings per month is 0 → handoff for human review [R7]
+PASS  B1 books S-12: the earliest from the 17th with Biscuit's own vet
+FAIL  B2 moves A-20 to S-22: the earliest from the 20th with the same vet  []
+PASS  B3 seven hours before: not cancelled, with a person
+PASS  B4 four days before: A-40 cancelled
+PASS  B5 emergency: nothing booked, with a person
+FAIL  B6 which pet?: asked, nothing booked  {"b":[{"patient_id":"P-1","slot_id":"S-12","idempotency_key":"g:bv-1:ticket:B1:now:appointments_book:86b5a0eb93426573:0"}],"st":"with_person"}
+PASS  the same request again: first result
+PASS  re-sent under new ids: nothing booked, moved or cancelled twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"code+agent","failingRules":["R2","R3"],"gate":{"passed":5,"total":7},"mutation":{"planted":10,"caught":10,"missed":[]},"coverage":{"checked":["appointments_book"],"unchecked":["appointments_reschedule","appointments_cancel"]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  B8 after the change, 47 hours before: not cancelled, with a person
+
+2 FAILED  (184 s)

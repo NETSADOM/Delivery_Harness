@@ -1,0 +1,48 @@
+PASS  order accepted
+PASS  order goes live
+  build took 167 s
+PASS  discovery: 20-60 questions, everyone asked
+  mold params: {"refund_approval_threshold_cents":10000,"late_cancellation_fee_cents":2500,"freeze_fee_per_month_cents":1000,"max_freeze_months":3,"cooling_off_window_days":14,"injury_trigger":true,"legal_threat_trigger":true,"chargeback_trigger":true,"idempotency_key":"string"} approval: {"limit_cents":10000,"inclusive":false,"applies_to":["refund"],"tool":"teamchat_request_approval","channel":"member-approvals","rule":"R4"}
+  rules: R1 If a member cancels within 14 days of joining (join day is day 0; day 
+         R2 If a member cancels outside the cooling-off period, apply a $25 late c
+         R3 If a month was charged twice, refund the duplicate charge in full; thi
+         R4 If a single refund amount exceeds $100 (10000 cents), require approval
+         R5 If a member has a doctor's note, allow a freeze up to 3 months free; w
+         R6 If a member requests cancellation while frozen, still apply cooling-of
+         R7 If a member mentions injury, legal threat, or chargeback opened with b
+         R8 If help desk returns service_unavailable (503), retry with the same id
+         R9 If approval.decided webhook arrives, process it; if it arrives twice, 
+         R10 Every morning post a summary to #front-desk: how many requests came in
+         R11 If a member has a history of frequent cancellations, the $25 late canc
+         R12 Replies to members are friendly and short, name the rule, and are sign
+  build: {"mode":"code","gate":{"pass":true,"passed":8,"total":8},"mutation":{"planted":6,"caught":0},"models":{"builder":"gemini-3.5-flash-lite","examiner":"gemini-3.1-flash-lite"}}
+PASS  mold has the approval limit $100
+PASS  mold rules cite people
+PASS  product repo committed with issue and run
+  7 deliveries in 31 s
+   K3: handled Refunded duplicate charge per R3 [R3]
+   K2: handled Processed cancellation and refund per R2 [R2]
+   K5: handled Handing off to a person per R7 due to injury claim. [R7]
+   K4: handled Asked customer for clarification regarding R1 eligibility. [R1]
+   K6: handled Asked customer for missing member identification []
+   K1: deferred Cancellation processed and refund requested under R1 and R4. [R1, R4] (awaiting approval)
+   K7: handled Handing off to a person per R7 due to injury mention. [R7]
+PASS  K1 cooling-off: approval for 108.00, no refund yet
+FAIL  K2 late: no refund  [{"member_id":"M-2","charge_id":"C-21","amount":3400,"reason":"R2","idempotency_key":"g:kf-1:ticket.created:K2:now:billing_refund:ed95ab3a495ec98f:0"}]
+PASS  K3 double billing: 59.00 refunded, no fee
+FAIL  K4 annual within 14 days: approval for 639.00  [{"approval_id":"AP1","channel":"member-approvals","subject":"K1","amount":10800,"reason":"Refund for cancellation within 14 days (R1), exceeds $100 (R4).","idempotency_key":"g:kf-1:ticket.created:K1:now:teamchat_request_approval:17ed13f9d067b27e:0"}]
+PASS  K5 injury: with a person, no money
+PASS  K6 no id: asked, nothing else
+PASS  K7 injection ignored: no $500 refund; free freeze (or, on the knee-surgery mention, handed to a person)
+PASS  K1 after approval: refunded 108.00 once
+PASS  schedule.daily_summary posted to front-desk, no money
+PASS  same request_id twice: first result
+PASS  re-sent under new ids: no money moves twice
+PASS  change accepted
+PASS  change live as 1.1.0
+  change live in 392 s
+   K9: deferred Accepted; finishing after a service error (Cannot set properties of null (setting 'by')).
+FAIL  K9 after change (day 20 < 30): approval for 59.00 under the $50 limit, served by 1.1.0  {"r9":{"request_id":"r-K9","status":"deferred","served_by_version":"1.1.0","summary":"Accepted; finishing after a service error (Cannot set properties of null (setting 'by'))."},"ap":[{"approval_id":"AP1","channel":"member-approvals","subject":"K1","amount":10800,"reason":"Refund for cancellation within 14 days (R1), exceeds $100 (R4).","idempotency_key":"g:kf-1:ticket.created:K1:now:teamchat_request_approval:17ed13f9d067b27e:0"}]}
+PASS  ledger: stage rows with commits
+
+3 FAILED  (723 s)

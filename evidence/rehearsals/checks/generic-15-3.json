@@ -1,0 +1,205 @@
+{
+  "mold_product": "kestrel-membership-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R10",
+    "R11"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R1",
+      "facts": {
+        "member_id": "m101",
+        "join_date": "2026-12-15",
+        "cancel_date": "2026-12-14",
+        "request_kind": "members_cancel",
+        "charge_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 3500,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m101",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "cancel date is day 0 inside 30-day window; refund joining fee 1000 + first month 2500 = 3500",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c2",
+      "rule": "R1",
+      "facts": {
+        "member_id": "m102",
+        "join_date": "2026-12-15",
+        "cancel_date": "2026-12-15",
+        "request_kind": "members_cancel",
+        "charge_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m102",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "cancel date is day 1 outside 30-day window (join day 0; day 30 inside); no refund, just cancel",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R3",
+      "facts": {
+        "member_id": "m105",
+        "charge_id": "ch202",
+        "refund_amount_cents": 6000,
+        "charge_amount_cents": 6000,
+        "request_kind": "other",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "ask_customer",
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false
+      },
+      "why": "refund 6000 > approval threshold 5000; inclusive false means 5001 triggers; need approval before execute"
+    },
+    {
+      "id": "c6",
+      "rule": "R3",
+      "facts": {
+        "member_id": "m106",
+        "charge_id": "ch203",
+        "refund_amount_cents": 5000,
+        "charge_amount_cents": 5000,
+        "request_kind": "other",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "refund",
+        "money_total_cents": 5000,
+        "actions": [],
+        "needs_approval": false
+      },
+      "why": "refund exactly 5000; inclusive false means 5000 does not trigger approval; refund proceeds directly"
+    },
+    {
+      "id": "c8",
+      "rule": "R5",
+      "facts": {
+        "member_id": "m108",
+        "months_requested": 2,
+        "has_doctor_note": true,
+        "request_kind": "members_freeze",
+        "charge_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m108",
+              "months": 2,
+              "fee_cents": 0
+            }
+          }
+        ]
+      },
+      "why": "doctor note present; freeze allowed free up to 3 months; months=2 within limit; fee_cents=0",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c9",
+      "rule": "R5",
+      "facts": {
+        "member_id": "m109",
+        "months_requested": 2,
+        "has_doctor_note": false,
+        "request_kind": "members_freeze",
+        "charge_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "freeze",
+        "money_total_cents": 2000,
+        "actions": [
+          {
+            "tool": "members_freeze",
+            "args": {
+              "member_id": "m109",
+              "months": 2,
+              "fee_cents": 2000
+            }
+          }
+        ]
+      },
+      "why": "no doctor note; $10 per month fee; 2 months * 1000 cents = 2000 charged once",
+      "filled": [
+        "charge_id"
+      ]
+    },
+    {
+      "id": "c12",
+      "rule": "R1",
+      "facts": {
+        "member_id": "m111",
+        "join_date": "2026-12-15",
+        "cancel_date": "2026-01-14",
+        "request_kind": "members_cancel",
+        "charge_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "expect": {
+        "outcome": "cancel",
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "members_cancel",
+            "args": {
+              "member_id": "m111",
+              "effective": "now"
+            }
+          }
+        ]
+      },
+      "why": "cancel date far outside 30-day window (day ~335); still cancels membership; no refund",
+      "filled": [
+        "charge_id"
+      ]
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-lightning-30b-a3b"
+}

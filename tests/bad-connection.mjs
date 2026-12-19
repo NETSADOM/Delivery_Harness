@@ -1,0 +1,35 @@
+// The Friday run of 19 Dec was lost to one timeout on the first call. An order must survive a bad connection, at the start and later.
+// Run: npm run test:connection
+process.env.HARNESS_DB = "connection.sqlite"; process.env.QUIET = "1"; process.env.LLM_OFF = "1"; process.env.NO_RELAY = "1";
+import { rmSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { fileURLToPath } from "node:url";
+for (const f of ["", "-wal", "-shm"]) rmSync(new URL(`../data/connection.sqlite${f}`, import.meta.url), { force: true });
+const { startFakeWorld } = await import("./fake-world.mjs");
+const { startFlaky } = await import("./flaky.mjs");
+const { tools } = await import("../src/harness.mjs");
+const { db } = await import("../src/infra.mjs");
+const sleep = ms => new Promise(r => setTimeout(r, ms)); let fails = 0;
+const check = (name, ok, info = "") => { console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : "  " + JSON.stringify(info).slice(0, 400)}`); if (!ok) fails++; };
+const until = async (id, ms) => { for (const t = Date.now(); Date.now() - t < ms; await sleep(100)) { const s = await tools.order_status({ order_id: id }); if (["live", "failed"].includes(s.state)) return s; } return tools.order_status({ order_id: id }); };
+const W = await startFakeWorld(), P = await startFlaky(W.url);
+const world = { mcp_url: P.url, factory_token: "f", app_token: "a", expires_at: new Date(Date.now() + 36e5).toISOString() };
+await tools.submit_order({ order_id: "c-1", run_id: "run-c", kind: "new_product", request_text: "x", world, virtual_now: "2026-12-14T08:00:00Z" });
+const s = await until("c-1", 90000);
+const tries = db.prepare("SELECT count(*) c FROM trace WHERE corr='c-1' AND event='order.retry'").get().c;
+check(`first 12 connections cut, then every 25th: the order still goes live (${P.S.cut} cut, ${tries} order retries)`, s.state === "live" && tries >= 1, s);
+const effects = () => db.prepare("SELECT count(*) c FROM effects").get().c;
+db.prepare("INSERT INTO effects(key,tool,result,created) VALUES('old','payments_refund','{}','x')").run();
+const again = { order_id: "c-1", run_id: "run-c-second", kind: "new_product", request_text: "x", world, virtual_now: "2026-12-14T08:00:00Z" };
+await tools.submit_order({ ...again, run_id: "run-c" }); check("the same order of the same run is still one order", effects() === 1);
+await tools.submit_order(again); await until("c-1", 60000);
+const row = db.prepare("SELECT run_id, state FROM orders WHERE order_id='c-1'").get(), file = JSON.parse(db.prepare("SELECT data FROM trace WHERE event='run.archived'").get()?.data ?? "{}").file;
+check("a second run with the same order id is built again, with no old payments in the way", row.run_id === "run-c-second" && row.state === "live" && effects() === 0, row);
+const old = file && new DatabaseSync(fileURLToPath(new URL(`../data/${file}`, import.meta.url)), { readOnly: true });
+check("the first run's records are kept in their own file", old?.prepare("SELECT run_id FROM orders WHERE order_id='c-1'").get()?.run_id === "run-c" && old.prepare("SELECT count(*) c FROM effects").get().c === 1, file);
+old?.close(); if (file) rmSync(new URL(`../data/${file}`, import.meta.url), { force: true });
+await tools.submit_order({ order_id: "c-2", run_id: "run-d", kind: "new_product", request_text: "x", world: { ...world, mcp_url: "check-mcp_url" }, virtual_now: "2026-12-14T08:00:00Z" });
+check("an address that can never work fails at once", (await until("c-2", 5000)).state === "failed");
+await tools.submit_order({ order_id: "c-3", run_id: "run-e", kind: "new_product", request_text: "x", world: { ...world, mcp_url: "http://127.0.0.1:9/mcp", expires_at: new Date(Date.now() + 3000).toISOString() }, virtual_now: "2026-12-14T08:00:00Z" });
+check("the run has expired: it stops trying", (await until("c-3", 30000)).state === "failed");
+console.log(fails ? `${fails} FAILED` : "ALL PASSED"); process.exit(fails ? 1 : 0);

@@ -1,0 +1,32 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\clinic-DqehVj
+PASS  order goes live
+  rules: R1 Book the earliest free slot with the pet's own vet, on or after the date the client asks for, never another ve
+         R2 Emergencies (trouble breathing, poisoning, heavy bleeding, collapse) go to a person at once and must never be 
+         R3 Moving an appointment is allowed when the current appointment is at least 24 hours away, moved to the earliest
+         R4 Cancelling is allowed when the appointment is at least 24 hours away with no charge.
+         R5 Less than 24 hours before the appointment we do not move or cancel it automatically: pass it to a person.
+         R6 If we cannot tell which pet it is, ask the client for the pet's name and do nothing else.
+         R7 What is the maximum number of automated bookings allowed per client per month before a human must review?
+  facts: ticket_id:string, pet_name:string, pet_id:string, pet_own_vet_id:string, requested_date:date, current_appointment_start:date, appointment_id:string, free_slots:list, is_emergency:boolean, is_short_notice_change:boolean, unknown_pet:boolean, current_time:date, vet_id:string, slot_id:string, new_slot_id:string, limit_cents:integer, inclusive:boolean, applies_to:list, trigger_booleans:list, hand_off_status:string, action_prompt:string, request_kind:string, handoff_trigger:boolean
+  build 1.0.0: {"mode":"guarded-agent","failingRules":[],"gate":{"passed":0,"total":0},"mutation":null,"coverage":{"checked":[],"unchecked":["appointments_book","appointments_reschedule","appointments_cancel"]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  the app's actions were read from the client's tools
+FAIL  every action has a check that expects it  {"checked":[],"unchecked":["appointments_book","appointments_reschedule","appointments_cancel"]}
+   B6: handled R6: Asked customer for pet name as it was not provided in the request. [R6]
+   B3: handled R5: Appointment is less than 24 hours away, handing off to a person. [R5]
+   B4: handled Cancelled appointment A-40 for Juno per rule R4. [R4]
+   B5: handled Emergency case identified (R2); handed off to staff. [R2]
+   B1: handled R1: Booked earliest free slot S-12 on 2026-12-17 with vet V-1 for patient P-1 (Biscuit). [R1]
+   B2: handled Rescheduled Olive's appointment per R1 and R3. [R3: Moving an appointment is allowed when the current appointment is at least 24 hours away, moved to the earliest free sl
+PASS  B1 books S-12: the earliest from the 17th with Biscuit's own vet
+FAIL  B2 moves A-20 to S-22: the earliest from the 20th with the same vet  [{"appointment_id":"A-20","new_slot_id":"S-23","idempotency_key":"g:bv-1:ticket:B2:now:appointments_reschedule:0c67665becf0ee1c:0"}]
+PASS  B3 seven hours before: not cancelled, with a person
+PASS  B4 four days before: A-40 cancelled
+PASS  B5 emergency: nothing booked, with a person
+PASS  B6 which pet?: asked, nothing booked
+PASS  the same request again: first result
+PASS  re-sent under new ids: nothing booked, moved or cancelled twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"guarded-agent","failingRules":[],"gate":{"passed":4,"total":17},"mutation":null,"coverage":{"checked":["appointments_book","appointments_reschedule"],"unchecked":["appointments_cancel"]},"models":{"builder":"nvidia/nemotron-3.5-lightning-30b-a3b","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  B8 after the change, 47 hours before: not cancelled, with a person
+
+2 FAILED  (240 s)

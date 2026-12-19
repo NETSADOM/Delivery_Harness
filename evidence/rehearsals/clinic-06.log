@@ -1,0 +1,31 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\clinic-6cTKeg
+PASS  order goes live
+  rules: R1 Emergencies (trouble breathing, poisoning, heavy bleeding, collapse) go to a person at once. Never book those.
+         R2 If we cannot tell which pet it is, ask the client for the pet's name and do nothing else.
+         R3 Book the earliest free slot with the pet's own vet, on or after the date the client asks for. Never another ve
+         R4 Moving an appointment is allowed when the current appointment is at least 24 hours away (exactly 24 hours is f
+         R5 Cancelling is allowed when the appointment is at least 24 hours away. There is no charge for it.
+         R6 Less than 24 hours before the appointment we do not move or cancel it automatically: pass it to a person.
+  facts: mentions_emergency:boolean, pet_identified:boolean, requested_date:date, patient_id:string, vet_id:string, appointment_id:string, appointment_start:date, free_slots:list, request_kind:string, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code+agent","failingRules":["R3"],"gate":{"passed":15,"total":16},"mutation":{"planted":16,"caught":16,"missed":[]},"coverage":{"checked":["appointments_book","appointments_reschedule","appointments_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  the app's actions were read from the client's tools
+PASS  every action has a check that expects it
+   B2: handled Rescheduled appointment A-20 to S-22 per R4. [R4]
+   B4: handled Cancelled appointment A-40 for Juno per R5. [R5]
+   B3: handled R6 [R6]
+   B6: handled Asked customer for pet name per R2. [R2]
+   B5: handled R1: Emergencies go to a person at once [R1]
+   B1: handled Booked appointment for Biscuit per R3. [R3]
+PASS  B1 books S-12: the earliest from the 17th with Biscuit's own vet
+PASS  B2 moves A-20 to S-22: the earliest from the 20th with the same vet
+PASS  B3 seven hours before: not cancelled, with a person
+PASS  B4 four days before: A-40 cancelled
+PASS  B5 emergency: nothing booked, with a person
+PASS  B6 which pet?: asked, nothing booked
+PASS  the same request again: first result
+PASS  re-sent under new ids: nothing booked, moved or cancelled twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"code","failingRules":[],"gate":{"passed":11,"total":11},"mutation":{"planted":18,"caught":14,"missed":[" >  ->  >= "," <  ->  <= ","&& -> ||","\\b(\\d{2,})\\b -> n+1"]},"coverage":{"checked":["appointments_book","appointments_reschedule","appointments_cancel"],"unchecked":[]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  B8 after the change, 47 hours before: not cancelled, with a person
+
+ALL PASSED  (195 s)

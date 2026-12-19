@@ -1,0 +1,28 @@
+  workdir C:\Users\netsa\AppData\Local\Temp\clinic-IllDVT
+PASS  order goes live
+  rules: R1 Book the earliest free slot with the pet's own vet, on or after the date the client asks for, never another ve
+         R2 Emergencies (trouble breathing, poisoning, heavy bleeding, collapse) go to a person at once and must never be 
+         R3 Less than 24 hours before the appointment we do not move or cancel it automatically: pass it to a person.
+  facts: ticket_id:string, patient_id:string, requested_date:date, mentions_emergency:boolean, is_short_notice:boolean, appointment_id:string, appointment_start:date, handoff_trigger:boolean
+  build 1.0.0: {"mode":"code","failingRules":[],"gate":{"passed":11,"total":11},"mutation":{"planted":2,"caught":1,"missed":["\\b(\\d{2,})\\b -> n+1"]},"coverage":{"checked":[],"unchecked":["appointments_book","appointments_reschedule","appointments_cancel"]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  the app's actions were read from the client's tools
+FAIL  every action has a check that expects it  {"checked":[],"unchecked":["appointments_book","appointments_reschedule","appointments_cancel"]}
+   B2: handled R1 [R1]
+   B4: handled R1: Asked customer for confirmation to cancel the appointment. [R1]
+   B3: handled R3 [R2]
+   B1: handled R1 [R1]
+   B5: handled R2: Emergency case escalated to reception and client notified. [R2]
+   B6: handled Asked customer for pet name to comply with R1. [R1]
+FAIL  B1 books S-12: the earliest from the 17th with Biscuit's own vet  []
+FAIL  B2 moves A-20 to S-22: the earliest from the 20th with the same vet  []
+PASS  B3 seven hours before: not cancelled, with a person
+FAIL  B4 four days before: A-40 cancelled  {"c":[],"st":"waiting_on_client"}
+PASS  B5 emergency: nothing booked, with a person
+PASS  B6 which pet?: asked, nothing booked
+PASS  the same request again: first result
+PASS  re-sent under new ids: nothing booked, moved or cancelled twice
+PASS  change live as 1.1.0
+  build 1.1.0: {"mode":"guarded-agent","failingRules":[],"gate":{"passed":5,"total":13},"mutation":null,"coverage":{"checked":["appointments_book"],"unchecked":["appointments_reschedule","appointments_cancel"]},"models":{"builder":"gemini-3.5-flash-lite","examiner":"nvidia/nemotron-3.5-lightning-30b-a3b"}}
+PASS  B8 after the change, 47 hours before: not cancelled, with a person
+
+4 FAILED  (185 s)

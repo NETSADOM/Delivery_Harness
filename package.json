@@ -1,0 +1,28 @@
+{
+  "name": "halden-factory",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "TRP2 Week 2 delivery harness: Sim Hours front door (Factory contract v1 over the relay) and the Halden Trail refund desk.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --no-warnings bin/harness.mjs",
+    "test": "node --no-warnings --test tests/policy.test.mjs",
+    "e2e": "node --no-warnings tests/e2e.mjs",
+    "e2e:nollm": "node --no-warnings tests/e2e.mjs --nollm",
+    "trace": "node --no-warnings bin/trace.mjs",
+    "probe": "node scripts/probe-relay.mjs",
+    "test:resume": "node --no-warnings tests/resume.mjs",
+    "e2e:relay": "node --no-warnings tests/relay-e2e.mjs",
+    "stop": "node -e \"require('fs').writeFileSync('data/STOP','')\"",
+    "start:http": "node --no-warnings bin/harness.mjs",
+    "test:connection": "node --no-warnings tests/bad-connection.mjs",
+    "test:gen": "node --no-warnings --test tests/gen.test.mjs",
+    "e2e:generic": "node --no-warnings tests/generic-e2e.mjs",
+    "e2e:clinic": "node --no-warnings tests/clinic-e2e.mjs",
+    "e2e:boxes": "node --no-warnings tests/boxes-e2e.mjs",
+    "check:models": "node --no-warnings scripts/check-models.mjs"
+  }
+}
