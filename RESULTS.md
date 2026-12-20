@@ -48,7 +48,7 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 | An office customer was paid without the required approval | LK-6, 19.00 (`evidence/friday-run3/refund-calls.csv`) | The built code applied only the rule for missing items, and plain code enforced only the amount limit (`CLAIMS.md`, gap 48) | Plain code adds the approval of such a group; tested |
 | The whole order was paid back for one missing meal | LK-10, 59.00 (`evidence/friday-run3/refund-calls.csv`) | The built code had no confirmed price for the meal and paid the amount the customer asked for (`CLAIMS.md`, gap 52) | The whole-order guard covers the built code since run 01a2915e; the same ticket was paid 12.50 in run 01a29180 |
 | Customers were paid and not told | 10 of 11 (`CLAIMS.md`, gap 56) | Not established | Not seen in the last two runs |
-| A customer was told of a refund of 0.00 | LR-8 (`CLAIMS.md`, gap 57) | The amount was not known, and the reply was sent anyway | Such a case goes to a person; tested |
+| A customer was told of a refund of 0.00 | LR-8 (`CLAIMS.md`, gap 57) | The built code decided a refund of 0 because the amount was not known. No refund call was sent, but the reply was | Such a case goes to a person; tested |
 | The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
 
 ## Larkspur Pantry, run 01a2915e: score 75
