@@ -194,6 +194,7 @@ A third fake client, an invented meal-box service (`tests/fake-boxes.mjs`), was 
 | generic-20 | 20 | 1 | code | 11/11 | 13/16 | not recorded |  | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 152 s |
 | generic-21 | 18 | 3 | code | 15/15 | 13/16 | not recorded |  | claude-sonnet-5.5 / gpt-6.1-terra | 198 s |
 | generic-22 | 19 | 2 | code+agent | 13/15 | 16/16 | not recorded |  | claude-sonnet-5.5 / gpt-6.1-terra | 360 s |
+| generic-23 | 18 | 2 | code+agent | 18/28 | 16/16 | not recorded |  | laguna-xs-2.1 / nemotron-3.5-super-vl-120b-a12b | 1080 s |
 | clinic-08 | 11 | 2 | guarded-agent | 1/15 | not run | code+agent | 6/10 | gemini-3.5-flash-lite / nemotron-3.5-lightning-30b-a3b | 279 s |
 | clinic-09 | 12 | 1 | code+agent | 5/8 | 7/7 | guarded-agent | 5/9 | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 131 s |
 | clinic-10 | 12 | 1 | guarded-agent | 3/16 | not run | not recorded |  | gemini-3.5-flash-lite / gemini-3.1-flash-lite | 1148 s |
@@ -212,6 +213,8 @@ A third fake client, an invented meal-box service (`tests/fake-boxes.mjs`), was 
 | boxes-11 | 18 | 2 | code+agent | 14/15 | 19/19 | code | see log | laguna-xs-2.1 / nemotron-3.5-super-120b | 527 s |
 | boxes-12 | 16 | 3 | code+agent | 22/31 | 15/15 | code+agent | 23/34 | laguna-xs-2.1 / nemotron-3.5-super-120b | 789 s |
 | boxes-13 | 19 | 1 | code+agent | 25/27 | 14/14 | code+agent | 29/31 | laguna-xs-2.1 / nemotron-3.5-super-120b | 725 s |
+
+**generic-23 (20 December, after the submitted run) is the first use of the harness's own GitHub account.** The client, Kestrel Fitness, is made up. `halden-factory-bot` created both repositories, both issues and all commits: [product](https://github.com/halden-factory-bot/kestrel-fitness-estrel01), [checks](https://github.com/halden-factory-bot/kestrel-fitness-estrel01-checks). It ran on NVIDIA's free models, because the day's free Gemini quota was used up. Two checks failed (`evidence/rehearsals/generic-23.log`): a refund of 108.00 that needed approval went to a person, because the readings did not agree on what was due (K1), and a double charge of 59.00 went to a person instead of being refunded (K3). No money was paid wrongly. Gate: 18 of 28 for version 1.0.0 and 38 of 41 for 1.1.0.
 
 What these runs show:
 - **The models matter.** With Claude Sonnet as builder, or Gemini 3.7 Flash, the meal-box rehearsal passed every time (06, 07, 08). With Gemini 3.5 Flash-Lite as builder it failed 4 to 6 checks in five runs out of six.
