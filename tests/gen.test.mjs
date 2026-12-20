@@ -690,3 +690,7 @@ test("a staff message belongs to its own rule: no invented channel, no approval 
   const out = M.tieNotices([{ rule: "R5", channel: "credit-approvals", after: [] }, { rule: "R6", channel: "food-safety", after: [], only_handoff: true }, { rule: "R11", channel: "dispatch", after: [] }, { rule: "R12", channel: "dispatch", after: [] }], mold);
   assert.deepEqual(out.map(n => [n.rule, n.after]), [["R6", []], ["R11", ["members_update_address"]]]);
 });
+test("checks cut off at the length limit: the complete ones are kept", async () => { const I = await import("../src/infra.mjs");
+  const whole = { cases: [{ id: "c1", facts: { text: "a } \" ] b", l: [{ a: 1 }] }, expect: {} }, { id: "c2", facts: {}, expect: { actions: [] } }] }, cut = JSON.stringify(whole).slice(0, -2) + ',{"id":"c3","facts":{"x":[{"y":1},';
+  assert.deepEqual(I.completeItems("Here:\n" + cut), whole); assert.equal(I.completeItems('{"cases":[{"id":"c1"'), null); assert.equal(I.completeItems("no"), null);
+});

@@ -229,7 +229,7 @@ function release() { active--; waiters.shift()?.(); }
  * which must be a different model from the builder). Every call, ok or not, is a ledger row.
  * Returns { content, model } or null.
  */
-export async function llmCall(system, user, { ref = "", stage = "llm", product = "", timeoutMs = 40000, budgetMs = 60000, maxTokens = 1500, json = true, prefer = "main", avoid = null } = {}) {
+export async function llmCall(system, user, { ref = "", stage = "llm", product = "", timeoutMs = 40000, budgetMs = 60000, maxTokens = 1500, json = true, prefer = "main", avoid = null, partial = false } = {}) {
   if (env.LLM_OFF === "1" || !modelsAllowed()) return null;
   if (env.SIMHOURS_MODEL_OPENAI_BASE_URL) await sandboxPick();
   const until = Date.now() + (!env.SIMHOURS_MODEL_OPENAI_BASE_URL && !/^app\./.test(stage) ? Math.max(budgetMs, 600000) : budgetMs); // building is not in a hurry, a customer is
@@ -273,7 +273,7 @@ export async function llmCall(system, user, { ref = "", stage = "llm", product =
           const content = j.choices?.[0]?.message?.content ?? "";
           const u = j.usage ?? {};
           let ok = !!content.trim(), parsed;
-          if (json) { const m = content.match(/\{[\s\S]*\}/); try { parsed = m ? JSON.parse(m[0]) : null; } catch { parsed = null; } ok = !!parsed; }
+          if (json) { const m = content.match(/\{[\s\S]*\}/); try { parsed = m ? JSON.parse(m[0]) : null; } catch { parsed = null; } if (!parsed && partial) { parsed = completeItems(content); if (parsed) trace("llm", "llm.cut_off", { model: p.model, stage }); } ok = !!parsed; }
           ledger({ stage, order_id: ref, product_id: product, harness: p.name, model: p.model, tokens_in: u.prompt_tokens, tokens_out: u.completion_tokens, cost_usd: p.name === "openrouter" && Number.isFinite(u.cost) ? u.cost : (u.prompt_tokens ?? 0) * p.price[0] + (u.completion_tokens ?? 0) * p.price[1], ms: Date.now() - t0, outcome: ok ? "ok" : "unparseable", ref });
           if (ok) return { content, parsed, model: p.model, provider: p.name };
         } catch (e) { if (free && e.name === "TimeoutError") { markSlow(p.model); trace("llm", "llm.slow", { model: p.model, ms: Date.now() - t0 }); }
@@ -283,6 +283,18 @@ export async function llmCall(system, user, { ref = "", stage = "llm", product =
     }
     return null;
   } finally { if (live || !free) release(); }
+}
+
+/** An answer cut off at the length limit: {"cases": [...]} with the items that are complete, or null when there is none. Only for lists where a shorter one is still right. */
+export function completeItems(text) {
+  const from = text.indexOf("{"); if (from < 0) return null;
+  let inside = false, skip = false, end = -1; const open = [];
+  for (let i = from; i < text.length; i++) { const c = text[i];
+    if (skip) { skip = false; continue; } if (inside) { if (c === "\\") skip = true; else if (c === '"') inside = false; continue; }
+    if (c === '"') inside = true; else if (c === "{" || c === "[") open.push(c);
+    else if (c === "}" || c === "]") { open.pop(); if (c === "}" && open.join("") === "{[") end = i + 1; if (!open.length) break; } }
+  if (end < 0) return null;
+  try { return JSON.parse(`${text.slice(from, end)}]}`); } catch { return null; }
 }
 
 export async function llmJSON(system, user, opts = {}) {

@@ -135,7 +135,7 @@ least one near-miss where it must NOT happen ("actions": []). Give "actions" in 
 chooses one record among several, give at least three candidates, with the right one NOT first, including a tempting wrong one.
 Return {"cases": [{"id": "c1", "rule": "R..", "facts": {...}, "why": "the rule arithmetic with the actual dates and amounts, under 40 words", "expect": {"outcome"?: "...", "needs_approval"?: bool, "handoff"?: bool,
 "ask_customer"?: bool, "money_total_cents": integer, "actions"?: [{"tool": "...", "args": {...}}]}}]}. At most 20 cases, compact JSON. ${focus ? `Focus on rules: ${focus}.` : ""}${only ? `Write ONLY cases where these actions happen, and near-misses for them: ${only.join(", ")}. Skip an action no rule leads to; return {"cases": []} if none apply.` : ""}${rules ? `Write ONLY cases for these rules, at least two for each: ${rules.join(", ")}. Leave out a rule decide() cannot show.` : ""}${problem ? `\n${problem}` : ""}`;
-  const r = await llmCall(sys, `MOLD:\n${moldForBuild(mold)}`, { ref: orderId, product, stage: "evaluate.examine", prefer: "examiner", maxTokens: 8000, budgetMs: 150000, timeoutMs: 120000 });
+  const r = await llmCall(sys, `MOLD:\n${moldForBuild(mold)}`, { ref: orderId, product, stage: "evaluate.examine", prefer: "examiner", maxTokens: 8000, budgetMs: 150000, timeoutMs: 120000, partial: true });
   const names = new Set([...mold.facts.map(f => f.name), "virtual_now", "opened_at"]);
   // A check that states nothing the gate reads would pass whatever the code does: it is not a check.
   const all = (r?.parsed?.cases ?? []).filter(c => c && c.facts && c.expect).map(c => ({ ...c, expect: readExpect(c.expect) })).filter(c => Object.keys(c.expect).some(k => JUDGED.includes(k)));

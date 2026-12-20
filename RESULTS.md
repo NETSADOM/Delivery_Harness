@@ -161,10 +161,15 @@ A third fake client, an invented meal-box service (`tests/fake-boxes.mjs`), was 
 | boxes-07 | 20 | 0 | code | 20/20 | 27/28 | code | 6/6 | claude-sonnet-5.5 / gpt-6.1-terra | 212 s |
 | boxes-08 | 20 | 0 | code | 17/17 | 26/28 | code | 16/16 | gemini-3.7-flash / gemini-3-flash-preview | 483 s |
 | boxes-09 | 15 | 4 | code+agent | 12/13 | 22/22 | code | 8/8 | gemini-3.5-flash-lite / qwen4-35b-a3b | 548 s |
+| boxes-10 | 19 | 1 | code+agent | 33/42 | 26/26 | code+agent | 28/34 | laguna-xs-2.1 / nemotron-3.5-super-120b | 790 s |
+| boxes-11 | 18 | 2 | code+agent | 14/15 | 19/19 | code | see log | laguna-xs-2.1 / nemotron-3.5-super-120b | 527 s |
+| boxes-12 | 16 | 3 | code+agent | 22/31 | 15/15 | code+agent | 23/34 | laguna-xs-2.1 / nemotron-3.5-super-120b | 789 s |
+| boxes-13 | 19 | 1 | code+agent | 25/27 | 14/14 | code+agent | 29/31 | laguna-xs-2.1 / nemotron-3.5-super-120b | 725 s |
 
 What these runs show:
 - **The models matter.** With Claude Sonnet as builder, or Gemini 3.7 Flash, the meal-box rehearsal passed every time (06, 07, 08). With Gemini 3.5 Flash-Lite as builder it failed 4 to 6 checks in five runs out of six.
 - **boxes-09 is the worst case**, with the best free models switched off on purpose. Two requests in one message went to a person, and one credit that needed an approval got none. Nothing was paid wrongly. The approval fault was fixed afterwards; the rehearsal was not run again.
+- **boxes-10 to 13 (20 December) used only NVIDIA's free models**, because the Gemini day was used up, with the code changing between them. 10 failed on a late claim that was credited; 11 on a message to dispatch and on the old cut-off being used after the change; 12 on a message to dispatch, a wholly spoiled box and a pause. Causes were fixed after each. 13 failed once, again on the message to dispatch; that is fixed and covered by a test, but not rehearsed again.
 - **The gym client still has misses** (K4, an annual plan's approval, and K9, after the change) even with the better models. It has not been rehearsed since the fixes of 19 December afternoon. Neither has the clinic.
 
 ## Choosing the free models
@@ -177,8 +182,9 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 | Gemini 3.5 Flash | 18 of 20 |
 | Gemini 3 Flash preview | 17 of 20 |
 | Qwen4 35B | 17 of 20 |
+| Laguna XS 2.1 (20 December, up to five minutes allowed) | 17 of 20 |
 | Nemotron 3.5 Super 120B | 10 of 20 |
 
 ## Tests without models
 
-Last run on 19 December, 22:15 UTC, all passing: 18 policy tests, 68 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 20 December, 00:15 UTC, all passing: 18 policy tests, 93 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
