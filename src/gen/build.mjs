@@ -7,7 +7,7 @@
 // - MUTATION planting: small bugs in the generated code; the record shows which the checks caught.
 import { llmCall, trace, ledger, sha } from "../infra.mjs";
 import { shapeProblems, compareActions, listOf, isPayout, paidOut, isMergeTool } from "./actions.mjs";
-import { EARLIER, approvalRoutes } from "./mold.mjs";
+import { EARLIER, approvalRoutes, groupApprovals, withGroupApprovals } from "./mold.mjs";
 
 const FIELDS = `decide(f, P) returns an object:
 { "outcome": the domain action as one word or snake_case (e.g. "cancel", "refund", "freeze", "decline", "handoff", "ask_customer"),
@@ -179,6 +179,7 @@ export const load = async (source, mold = null) => { const mod = await loadBare(
  * What every decision of the code goes through, whoever wrote it:
  * - "this needs an approval" without saying for what: the same code says what is due without that circumstance, and the approval holds it;
  * - a payment above the client's limit waits for the approval, also when the code forgot the limit;
+ * - what is due to a group of customers whose rule wants an approval waits for it, also when the code forgot that rule;
  * - store credit that no rule speaks of, where the rules refund to the card (or the other way round), is paid the way the rules say.
  * d.due names the rules that settled what is due, without the approval rules added here.
  */
@@ -186,6 +187,7 @@ export function settle(mod, mold) {
   if (typeof mod?.decide !== "function") return mod;
   const asks = new Set(approvalRoutes(mold).map(r => r.rule)), says = k => (mold.rules ?? []).some(r => (k === "credit" ? /credit|voucher/i : /refund|card|reimburs/i).test(r.text)), limit = mold.approval?.limit_cents ?? null;
   const flags = (mold.facts ?? []).filter(f => f.type === "boolean" && f.name !== "handoff_trigger").map(f => f.name), norm = x => String(x).toLowerCase().replace(/[^a-z0-9]/g, ""), kinds = (mold.approval?.applies_to ?? []).map(norm).filter(Boolean);
+  const groups = groupApprovals(mold);
   const decide = (f, P) => {
     const run = x => P ? mod.decide(x, P) : mod.decide(x);
     let d = run(f); if (!d || typeof d !== "object") return d;
@@ -200,7 +202,7 @@ export function settle(mod, mold) {
       const sum = (d.money ?? []).filter(m => isPayout(m) && (!kinds.length || kinds.some(k => norm(m.kind).includes(k) || k.includes(norm(m.kind))))).reduce((a, m) => a + Math.abs(Number(m.amount_cents) || 0), 0);
       if (mold.approval.inclusive ? sum >= limit && sum > 0 : sum > limit) d = { ...d, needs_approval: true, rules: [...new Set([...(d.rules ?? []), ...(mold.approval.rule ? [mold.approval.rule] : [])])] };
     }
-    return { ...d, due };
+    return { ...withGroupApprovals(d, groups, f), due };
   };
   return { ...mod, decide, PARAMS: mod.PARAMS };
 }

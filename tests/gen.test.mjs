@@ -715,3 +715,29 @@ test("a change order that says 'two changes' does not excuse a 2, and a rule han
   const patch = await M.parseChangeGeneric({ text, mold, corr: "c2", orderId: "c2" });
   assert.deepEqual(patch.rules, right.rules); assert.equal(k, 2);
 });
+test("a customer of a group that needs an approval is never paid without it, though the code or the agent forgot that rule", async () => {
+  // As in run 01a29022, ticket LK-6: the code names only the rule for missing items, and its checks had passed.
+  const FORGETS = 'export function decide(f) { return { outcome: "refund", rules: ["Q1"], money: [{ kind: "refund", amount_cents: f.affected_items_cents }], actions: [], needs_approval: false, handoff: false, ask_customer: false }; }';
+  const inText = { id: "Q3", text: "School orders (customer ids starting school-) need Per's approval in #school-desk for any refund or change." };
+  const inQuote = { id: "Q3", text: "School customer refunds or changes need approval in #school-desk", source: { persona: "per", quote: "School customers (customer ids starting school-) are mine: any refund or change needs my approval in #school-desk first." } };
+  const flagged = { id: "Q3", text: "Any refund for a school customer needs Per's approval in #school-desk" };
+  for (const [name, rule, who, failing, extra, waits] of [["rule text", inText, "school-9", [], {}, true], ["quoted source only", inQuote, "school-9", [], {}, true], ["agent decides", inText, "school-9", ["Q1"], {}, true],
+    ["by a fact", flagged, "c-4", [], { is_school_customer: true }, true], ["another customer", inText, "c-4", [], { is_school_customer: false }, false], ["a name that only looks like it", inText, "old-school-9", [], {}, false]]) {
+    const w = shop({ customer: who }); w.say(725); Object.assign(script.read.facts, extra);
+    script.agent = () => ({ outcome: "refund", rules: ["Q1"], money: [{ kind: "refund", amount_cents: 725 }], actions: [], needs_approval: false, handoff: false, ask_customer: false });
+    w.app = createGenericApp({ version: "1.0.0", productId: `group-${w.order}`, build: { mode: failing.length ? "code+agent" : "code", source: FORGETS, failingRules: failing }, worldMcp: { tools: SHOP, listTools: async () => SHOP, call: async (tool, args) => {
+      if (tool === "helpdesk_get_ticket") return { ticket: { customer: who, order_id: w.order, text: "our ink was missing" } }; if (tool === "orders_get") return { order: { id: w.order, customer: who, total: 4750, lines: [{ item: "ink", price: "7.25", qty: 6 }] } };
+      w.calls.push({ name: tool, args }); return /approval/.test(tool) ? { approval_id: `${w.order}-${args.channel}` } : { ok: true }; } },
+      mold: { format: "mold/v1", params: {}, reply: {}, notices: null, kinds: [], approval: {}, rules: [{ id: "Q1", text: "Missing items are refunded" }, rule], facts: [{ name: "customer_id", type: "string", description: "" }, { name: "is_school_customer", type: "boolean", description: "" }, { name: "affected_items_cents", type: "integer", description: "" }] } });
+    await w.send("K-90");
+    assert.deepEqual(w.of("teamchat_request_approval").map(a => [a.channel, a.amount]), waits ? [["school-desk", 725]] : [], name); assert.equal(w.of("payments_refund").length, waits ? 0 : 1, name);
+    if (waits) { await w.app.webhook("approval.decided", { approval_id: `${w.order}-school-desk`, decision: "approved" }, { corr: "g" }); assert.equal(w.of("payments_refund").length, 1, `${name}: paid once after the yes`); }
+  }
+});
+test("group approvals are read only from rules that hold for a whole group", () => {
+  const of = (text, extra = {}) => M.groupApprovals({ approval: {}, facts: [{ name: "is_office_customer", type: "boolean" }], rules: [{ id: "R3", text, ...extra }] });
+  assert.equal(of("Any refund or change on an office order (customer id starting office-) needs approval in #office-orders first.")[0].prefix, "office-");
+  assert.deepEqual(of("Refunds of €300.00 or more on office customer orders need approval in #accounts"), []); assert.deepEqual(of("Office customers never need approval in #office-orders"), []);
+  const g = of("Office customer refunds need approval in #office-orders"), skip = { rules: ["R1"], money: [], actions: [{ tool: "plan_skip", args: {} }], needs_approval: false };
+  assert.equal(M.withGroupApprovals(skip, g, { is_office_customer: true }), skip); // the rule speaks of refunds only
+});

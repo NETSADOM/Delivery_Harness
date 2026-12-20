@@ -3,7 +3,7 @@
 // who said it and why), the services it uses, the decisions taken (defaults marked), and how success is
 // measured. Code is regenerated from it.
 import { llmJSON, trace } from "../infra.mjs";
-import { actionCatalog, isWriteTool, isActionTool, isMoneyTool } from "./actions.mjs";
+import { actionCatalog, isWriteTool, isActionTool, isMoneyTool, listOf, paidOut } from "./actions.mjs";
 export { isWriteTool, isMoneyTool } from "./actions.mjs";
 
 const toolLine = t => `${t.name}(${Object.entries(t.inputSchema?.properties ?? {}).map(([k, v]) => `${k}${(t.inputSchema?.required ?? []).includes(k) ? "" : "?"}:${v.enum ? v.enum.map(e => JSON.stringify(e)).join("|") : (v.type ?? "any")}`).join(", ")})${t.description ? " - " + String(t.description).slice(0, 320) : ""}`;
@@ -137,6 +137,36 @@ export function approvalRoutes(mold) {
   const main = mold.approval?.channel ? [{ rule: mold.approval.rule ?? "", channel: mold.approval.channel }] : [];
   const read = mold.rules.filter(r => /approv/i.test(r.text)).map(r => ({ rule: r.id, channel: (/#([a-z0-9][\w-]*)/i.exec(r.text) ?? /\b(?:in|on) (?:the )?channel ["'“]?([a-z0-9][\w-]*)/i.exec(r.text) ?? /\b(?:in|on) (?:the )?([a-z0-9]+-[\w-]+)(?: channel)?\b/i.exec(r.text))?.[1] })).filter(r => r.channel);
   return [...read, ...main.filter(m => !read.some(r => r.rule === m.rule))];
+}
+
+/**
+ * Approval rules that hold for a whole group of customers or cases ("customer ids starting vip-", a fact "is_vip_customer"), read from the rule's
+ * words and its quoted source. Rules with an amount are left out (the limit has its own guard), and so are rules with an exception or a "no".
+ */
+export function groupApprovals(mold) {
+  const main = mold.approval?.rule, out = [];
+  for (const { rule: id } of approvalRoutes(mold)) {
+    const r = (mold.rules ?? []).find(x => x.id === id), text = r?.text ?? "", words = `${text} ${r?.source?.quote ?? ""}`;
+    if (!r || id === main && mold.approval?.limit_cents != null || /[€$£]\s?\d|\d\s?(€|euro|dollar|cents)/i.test(text) || /\b(no|not|never|without|except|unless|lacks?|lacking)\b/i.test(text)) continue;
+    const ids = /(?:\b(\w+)\s+)?\bids?\b[^.;)]{0,20}?\b(?:start|begin)(?:s|ning|ing)?\b(?:\s+with)?\s+['"“‘]?([a-z0-9]+[-_:])/i.exec(words);
+    const flags = (mold.facts ?? []).filter(f => f.type === "boolean" && /^(is|has)_/.test(f.name) && !/approv|refund|over|above/.test(f.name) && f.name.split("_").slice(1).every(w => text.toLowerCase().includes(w))).map(f => f.name);
+    if (!ids && !flags.length) continue;
+    const all = /\b(anything|everything|any request|all requests)\b/i.test(text), pays = all || /refund|credit|pay|money/i.test(text), acts = all || /change|cancel|skip|pause|swap|address|move|book/i.test(text);
+    out.push({ rule: id, noun: ids?.[1]?.toLowerCase() ?? null, prefix: ids?.[2]?.toLowerCase() ?? null, flags, pays: pays || !acts, acts: acts || !pays });
+  }
+  return out;
+}
+/** Does a value kept under that noun ("customer", "customer_id") anywhere in the facts or records begin with the prefix? */
+const hasId = (x, noun, prefix, key = "") => Array.isArray(x) ? x.some(y => hasId(y, noun, prefix, key)) : x && typeof x === "object" ? Object.entries(x).some(([k, v]) => hasId(v, noun, prefix, k))
+  : typeof x === "string" && (noun ? key.toLowerCase().includes(noun) : /customer|client|member|account|user|owner/i.test(key)) && x.toLowerCase().startsWith(prefix);
+/** A decision that pays or changes something for such a group waits for that group's approval, whoever decided it and whether or not they thought of it. */
+export function withGroupApprovals(d, groups, facts, records = []) {
+  if (!d || d.handoff || d.ask_customer) return d;
+  const deeds = listOf(d).filter(x => !/(^|_)merge(_|$)/.test(String(x.tool))), pays = paidOut(d) > 0;
+  const due = groups.filter(g => (g.pays && pays || g.acts && deeds.length) && (g.flags.some(n => facts?.[n] === true) || g.prefix && (hasId(facts, g.noun, g.prefix) || hasId(records, g.noun, g.prefix)))).map(g => g.rule);
+  const named = r => (d.rules ?? []).some(x => new RegExp(`^${r}\\b`).test(String(x)));
+  if (!due.length || d.needs_approval && due.every(named)) return d;
+  return { ...d, needs_approval: true, rules: [...(d.rules ?? []), ...due.filter(r => !named(r))], actions: listOf(d).map(x => ({ ...x, after_approval: true })) };
 }
 
 /** Tools that tell a team something: a write with a channel and words, which is not an approval request. */

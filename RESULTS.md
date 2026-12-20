@@ -44,6 +44,7 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 | Most tickets were never finished | 9 handled, 298 deferred | This run had free models only. NVIDIA refused 6,850 calls as too many (`RESULTS.figures.md`, friday-run3), and the Gemini models had used up their day | Partly: retries take turns, three at a time. The free limits themselves are too low for about 300 tickets in 40 minutes |
 | The client's services refused us too | 12,680 refusals before the run ended (`evidence/friday-run3/service-errors.csv`) | Our own retries looked everything up again each time; held tickets were released together at the switch | Same fix |
 | Refunds of 0 were sent | 87 refused calls on 7 tickets (`evidence/friday-run3/refund-calls.csv`). No money moved | A refund was due but its amount was not known | Such a case goes to a person; tested |
+| An office customer was paid without the required approval | LK-6, 19.00 (`evidence/friday-run3/refund-calls.csv`) | The built code applied only the rule for missing items, and plain code enforced only the amount limit (`CLAIMS.md`, gap 48) | Plain code adds the approval of such a group; tested |
 | The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
 
 ## Larkspur Pantry, run 01a2915e: score 75
@@ -224,4 +225,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 20 December, after the last graded run and the fixes of gaps 44 and 45, all passing with models switched off: 18 policy tests, 96 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 20 December, after the last graded run and the fixes of gaps 44, 45 and 48, all passing with models switched off: 18 policy tests, 98 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).

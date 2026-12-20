@@ -7,7 +7,7 @@
 // the business case (not the request id), so retries, duplicates and re-sends never repeat it.
 import { db, now, trace, sha, kvGet, kvSet, llmJSON } from "../infra.mjs";
 import { World, normTicket } from "../app/world.mjs";
-import { toolsDigest, isPost, approvalRoutes, EARLIER } from "./mold.mjs";
+import { toolsDigest, isPost, approvalRoutes, groupApprovals, withGroupApprovals, EARLIER } from "./mold.mjs";
 import { isWriteTool, isMoneyTool, amountOf, actionCatalog, isActionTool, isMergeTool, shapeProblems, ungroundedIds, groundedAmount, recordNumbers, lineAmounts, listOf, isPayout, paidOut, charged, isChargeTool, disagreement, same, goodsPrice, isGoodsPrice, proven, orderTotals, emptyWords } from "./actions.mjs";
 import { load, PAST_LIMIT, withoutMerge } from "./build.mjs";
 import { formOf, learn, recall, talkOf, talkFor } from "./reuse.mjs";
@@ -51,7 +51,7 @@ export function createGenericApp({ version, productId, mold, build, worldMcp }) 
   const overLimit = c => limit != null && (mold.approval?.inclusive ? c >= limit : c > limit);
 
   // Who approves depends on the rule: each approval rule names its own channel. A case under two of them needs both.
-  const routes = approvalRoutes(mold);
+  const routes = approvalRoutes(mold), groups = groupApprovals(mold);
   function routesFor(d, money) {
     const cited = routes.filter(r => (d.rules ?? []).some(x => new RegExp(`^${r.rule}\\b`).test(String(x)))), main = routes.find(r => r.rule === mold.approval?.rule) ?? { rule: mold.approval?.rule ?? "", channel: mold.approval?.channel ?? "approvals" };
     const out = cited.filter(r => r.rule !== main.rule || overLimit(money)); if (overLimit(money) && !out.some(r => r.channel === main.channel)) out.push(main);
@@ -605,6 +605,8 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         if (unsure && !d.handoff && !d.ask_customer && paidOut(d)) bad.push("three readings of this message led to three different results");
         if (!d.handoff && prev?.acted && (listOf(d).length || (d.money ?? []).length || d.needs_approval)) bad.push("this case already acted once");
         if (bad.length) { trace(corr, "app.decision_refused", { bad, decision: d }); d = { ...d, outcome: "handoff", actions: [], money: [], needs_approval: false, handoff: true, refused: true, ask_customer: false, explanation: `Needs a person: ${bad.join("; ")}`.slice(0, 500) }; }
+        // An approval that a whole group of customers needs is added here, from the records, whoever decided: the code, or the agent.
+        const held = withGroupApprovals(d, groups, facts, ctx.records); if (held !== d) { trace(corr, "app.group_approval", { rules: held.rules, by }); d = held; }
         // A refusal has nothing to approve.
         if (d.needs_approval && !listOf(d).length && !paidOut(d) && !charged(d) && /declin|reject|deny|denied|refus|no_action|none/i.test(String(d.outcome))) d = { ...d, needs_approval: false };
         if (d.handoff || d.ask_customer) d = { ...d, actions: [], money: [], needs_approval: false };
