@@ -43,6 +43,16 @@ said("run 01a28e70, credit ran out", two.find(x => x.outcome === "http 402")?.at
 const paid = csv("evidence/friday-run5/payments.csv").filter(x => x.result === "ok");
 said("run 01a29180, payments", `${paid.length} payments, ${(paid.reduce((s, x) => s + Number(x.amount_cents), 0) / 100).toFixed(2)} in all`);
 
+// Answer times: received before answered, in every run, and the medians named in the text.
+const median = {};
+for (const f of readdirSync("deliveries")) {
+  const d = csv(`deliveries/${f}`).filter(x => x.ms !== ""), ms = d.map(x => Number(x.ms)).sort((a, b) => a - b), wrong = d.filter(x => Number(x.ms) < 0 || x.finished_at && x.finished_at < x.received_at).length;
+  median[f.match(/^(friday-)?run\d/)[0]] = `${(ms[Math.floor(ms.length / 2)] / 1000).toFixed(1)} s`;
+  report(!wrong, `${f}: ${wrong} deliveries answered or finished before they were received`);
+}
+said("median answer, run 01a2915e", `The median answer took ${median["friday-run4"]} instead of ${median["friday-run3"]}`);
+said("median answer, run 01a29180", `The median answer took ${median["friday-run5"]} instead of ${median["friday-run4"]}`);
+
 // 3. Rehearsal tables, from the logs
 for (const log of readdirSync("evidence/rehearsals").filter(f => /^(boxes|generic|clinic)-\d+\.log$/.test(f))) {
   const t = read(`evidence/rehearsals/${log}`), name = log.slice(0, -4), p = (t.match(/^PASS/gm) ?? []).length, f = (t.match(/^FAIL/gm) ?? []).length, row = rowOf(`| ${name} `), c = cells(row);

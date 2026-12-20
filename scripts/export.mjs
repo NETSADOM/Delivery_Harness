@@ -23,7 +23,8 @@ for (const { label, path } of sources) {
   const kv = k => { const r = db.prepare("SELECT v FROM kv WHERE k=?").get(k); return r ? JSON.parse(r.v) : undefined; };
   const orders = db.prepare("SELECT order_id, run_id, kind, product_id, state, release, updated FROM orders WHERE order_id NOT LIKE 'check-%' ORDER BY updated").all();
   // Model calls are written before their order's run is looked up; the run is filled in here from the orders table.
-  const runFor = r => orders.find(o => [r.order_id, r.ref, r.product_id].includes(o.order_id))?.run_id ?? "";
+  const allOrders = db.prepare("SELECT order_id, run_id FROM orders").all(); // the contract check's order too
+  const runFor = r => allOrders.find(o => [r.order_id, r.ref, r.product_id].includes(o.order_id))?.run_id ?? "";
   for (const r of ledger) if (!r.run_id) r.run_id = runFor(r);
   writeFileSync(`ledger/${label}.csv`, csv(ledger));
 
@@ -54,14 +55,26 @@ for (const { label, path } of sources) {
   }
 
   // Deliveries: request id, the version that served it, status, when it was answered, how long it took.
-  const starts = Object.fromEntries(db.prepare("SELECT corr, MIN(at) at FROM trace WHERE event='deliver.start' GROUP BY corr").all().map(r => [r.corr, r.at]));
+  // A delivery is received when it first appears. One that waits for a change is worked on later ("deliver.start"), sometimes after it was answered.
+  const starts = Object.fromEntries(db.prepare("SELECT corr, MIN(at) at FROM trace WHERE event IN ('deliver.received','deliver.wait_for_change','deliver.start') GROUP BY corr").all().map(r => [r.corr, r.at]));
+  // Who finished the deliveries that were answered before their work was done: the version of the last start, or the live one after a restart.
+  const switches = db.prepare("SELECT at, data FROM trace WHERE event='switch' ORDER BY id").all().map(r => ({ at: r.at, ...JSON.parse(r.data) }));
+  const begun = {}, finished = {};
+  for (const e of db.prepare("SELECT at, corr, event, data FROM trace WHERE event IN ('deliver.start','deliver.resume','deliver.retry_done','deliver.resume_done','deliver.late_done') ORDER BY id").all()) {
+    const d = JSON.parse(e.data);
+    if (e.event === "deliver.start") begun[e.corr] = d.version;
+    else if (e.event === "deliver.resume") begun[e.corr] = switches.filter(s => s.at <= e.at).at(-1)?.to ?? begun[e.corr];
+    else finished[e.corr] ??= { at: e.at, version: d.version ?? begun[e.corr] ?? "" };
+  }
+  const EARLY = /^Accepted; (finishing|still working)/; // answered before the work was done
+  const ending = (d, r) => EARLY.test(r.summary ?? "") ? { finished_by_version: finished[d.request_id]?.version ?? "", finished_at: finished[d.request_id]?.at ?? "" } : { finished_by_version: r.served_by_version ?? d.version ?? "", finished_at: d.created };
   const runOf = Object.fromEntries(orders.filter(o => o.kind !== "change").map(o => [o.product_id ?? o.order_id, o.run_id]));
   const dels = db.prepare("SELECT product_id, request_id, kind, response, version, created FROM deliveries ORDER BY created").all().filter(d => !/^check-/.test(d.request_id) && !/^check-/.test(d.product_id)); // the contract check is not a client
   const byRun = {};
   for (const d of dels) {
     const r = JSON.parse(d.response);
     const run = runOf[d.product_id] ?? "unknown";
-    (byRun[run] ??= []).push({ request_id: d.request_id, kind: d.kind, served_by_version: d.version || r.served_by_version || "", status: r.status, answered_at: d.created, ms: starts[d.request_id] ? Date.parse(d.created) - Date.parse(starts[d.request_id]) : "", summary: (r.summary ?? "").slice(0, 200) });
+    (byRun[run] ??= []).push({ request_id: d.request_id, kind: d.kind, served_by_version: d.version || r.served_by_version || "", ...ending(d, r), status: r.status, received_at: starts[d.request_id] ?? "", answered_at: d.created, ms: starts[d.request_id] ? Date.parse(d.created) - Date.parse(starts[d.request_id]) : "", summary: (r.summary ?? "").slice(0, 200) });
   }
   for (const [run, rows] of Object.entries(byRun)) writeFileSync(`deliveries/${label}-${run}.csv`, csv(rows));
 
@@ -69,19 +82,19 @@ for (const { label, path } of sources) {
   const sw = db.prepare("SELECT at FROM trace WHERE event='switch' ORDER BY id").all().at(-1)?.at;
   if (sw) {
     const waited = new Set(db.prepare("SELECT corr FROM trace WHERE event='deliver.wait_for_change'").all().map(r => r.corr));
-    const near = dels.map(d => ({ request_id: d.request_id, started: starts[d.request_id] ?? "", answered: d.created, served_by_version: d.version, started_vs_switch: (starts[d.request_id] ?? "") < sw ? "before" : "after", waited_for_change: waited.has(d.request_id) ? "yes" : "no" })).filter(d => d.waited_for_change === "yes" || Math.abs(Date.parse(d.started) - Date.parse(sw)) < 60000).sort((a, b) => a.started < b.started ? -1 : 1);
+    const near = dels.map(d => ({ request_id: d.request_id, received: starts[d.request_id] ?? "", answered: d.created, served_by_version: d.version, ...ending(d, JSON.parse(d.response)), received_vs_switch: (starts[d.request_id] ?? "") < sw ? "before" : "after", waited_for_change: waited.has(d.request_id) ? "yes" : "no" })).filter(d => d.waited_for_change === "yes" || Math.abs(Date.parse(d.received) - Date.parse(sw)) < 60000).sort((a, b) => a.received < b.received ? -1 : 1);
     writeFileSync(`evidence/change-over/${label}.csv`, `# switch at ${sw}\n` + csv(near));
   }
 
   // Releases: from what was sent to Sim Hours (mark_build_complete / report_change_live) and the build records.
   for (const e of db.prepare("SELECT at, corr, event, data FROM trace WHERE event IN ('mark_build_complete','report_change_live') ORDER BY id").all()) {
-    const d = JSON.parse(e.data), o = orders.find(x => x.order_id === e.corr) ?? {};
+    const d = JSON.parse(e.data), o = orders.find(x => x.order_id === e.corr) ?? {}, isCheck = /^check-/.test(e.corr);
     const r = d.r?.data ?? d.r ?? {};
     const prod = o.product_id ?? e.corr;
     const p = kv(`product:${prod}`);
     const v = r.version ?? o.release;
     const build = p?.versions?.[v]?.build;
-    releases.push({ source: label, product: p?.versions?.[v]?.product ?? prod, version: v, commit: d.release?.commit_sha ?? p?.versions?.[v]?.repo?.sha ?? "(none sent)", time: e.at, run: o.run_id ?? p?.runId ?? "", order: e.corr, kind: e.event === "mark_build_complete" ? "first release" : "change",
+    releases.push({ source: label, product: p?.versions?.[v]?.product ?? prod, version: v, commit: d.release?.commit_sha ?? p?.versions?.[v]?.repo?.sha ?? "(none sent)", time: e.at, run: o.run_id ?? p?.runId ?? "", order: e.corr, kind: `${e.event === "mark_build_complete" ? "first release" : "change"}${isCheck ? " (contract check, not a client)" : ""}`,
       gate: build?.gate ? `${build.gate.passed}/${build.gate.total}` : (e.event === "mark_build_complete" ? "policy tests" : "policy tests"), mode: build?.mode ?? "hand-written desk (Wednesday)" });
   }
 

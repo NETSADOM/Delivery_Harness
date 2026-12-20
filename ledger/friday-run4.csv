@@ -541,18 +541,18 @@ id,at,product_id,order_id,stage,harness,model,tokens_in,tokens_out,cost_usd,ms,o
 540,2026-12-20T03:21:55.414Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,qwen/qwen4-35b-a3b,0,0,0,1055,http 429,larkspur-change-1,,01a2915e-6492-7199-9010-cc76834b4695
 541,2026-12-20T03:22:40.013Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,4434,4879,0.00100234,44589,unparseable,larkspur-change-1,,01a2915e-6492-7199-9010-cc76834b4695
 542,2026-12-20T03:23:19.802Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4434,2068,0.0025412,38280,ok,larkspur-change-1,,01a2915e-6492-7199-9010-cc76834b4695
-543,2026-12-20T03:24:20.912Z,,check-order-1,analyse.plan_questions,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1126,859,0.0009124000000000001,9493,ok,check-order-1,,
+543,2026-12-20T03:24:20.912Z,,check-order-1,analyse.plan_questions,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1126,859,0.0009124000000000001,9493,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
 544,2026-12-20T03:24:24.778Z,larkspur-order-1,larkspur-change-1,implement,nvidia,poolside/laguna-xs-2.1,7951,2980,0.0019871,64723,ok,larkspur-change-1,,01a2915e-6492-7199-9010-cc76834b4695
 545,2026-12-20T03:24:29.308Z,larkspur-order-1,larkspur-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4620,451,0.0012848,4510,ok,larkspur-change-1,,01a2915e-6492-7199-9010-cc76834b4695
 546,2026-12-20T03:24:29.318Z,larkspur-order-1,larkspur-change-1,evaluate.gate,gate,,0,0,0,0,fail,35/51 (12 checks set aside by referee),,01a2915e-6492-7199-9010-cc76834b4695
-547,2026-12-20T03:24:32.045Z,,check-order-1,analyse.plan_questions,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1434,275,0.0005068,3009,ok,check-order-1,,
-548,2026-12-20T03:24:39.048Z,,check-order-1,analyse.plan_questions,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1534,258,0.0005132,3217,unparseable,check-order-1,,
-549,2026-12-20T03:24:40.162Z,,check-order-1,analyse.plan_questions,nvidia,poolside/laguna-xs-2.1,1534,6,0.0001558,1106,ok,check-order-1,,
-550,2026-12-20T03:24:57.500Z,,check-order-1,analyse.mold,nvidia,poolside/laguna-xs-2.1,2010,1233,0.0006942,17321,ok,check-order-1,,
-551,2026-12-20T03:24:59.058Z,,check-order-1,analyse.rules_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,721,61,0.00019299999999999997,1510,ok,check-order-1,,
-552,2026-12-20T03:25:01.521Z,,check-order-1,analyse.facts_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1031,256,0.000411,2453,ok,check-order-1,,
-553,2026-12-20T03:25:04.550Z,,check-order-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,279,210,0.0002238,3017,ok,check-order-1,,
-554,2026-12-20T03:25:06.736Z,,check-order-1,analyse.clarify,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,889,205,0.00034179999999999996,2176,ok,check-order-1,,
+547,2026-12-20T03:24:32.045Z,,check-order-1,analyse.plan_questions,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1434,275,0.0005068,3009,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+548,2026-12-20T03:24:39.048Z,,check-order-1,analyse.plan_questions,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1534,258,0.0005132,3217,unparseable,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+549,2026-12-20T03:24:40.162Z,,check-order-1,analyse.plan_questions,nvidia,poolside/laguna-xs-2.1,1534,6,0.0001558,1106,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+550,2026-12-20T03:24:57.500Z,,check-order-1,analyse.mold,nvidia,poolside/laguna-xs-2.1,2010,1233,0.0006942,17321,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+551,2026-12-20T03:24:59.058Z,,check-order-1,analyse.rules_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,721,61,0.00019299999999999997,1510,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+552,2026-12-20T03:25:01.521Z,,check-order-1,analyse.facts_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1031,256,0.000411,2453,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+553,2026-12-20T03:25:04.550Z,,check-order-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,279,210,0.0002238,3017,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+554,2026-12-20T03:25:06.736Z,,check-order-1,analyse.clarify,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,889,205,0.00034179999999999996,2176,ok,check-order-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
 555,2026-12-20T03:25:12.663Z,,larkspur-change-1,plan.change,openrouter,anthropic/claude-sonnet-5.5,0,0,0,686,http 403,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 556,2026-12-20T03:25:13.221Z,,larkspur-change-1,plan.change,gemini,gemini-3.7-flash,0,0,0,543,http 429,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 557,2026-12-20T03:25:13.676Z,,larkspur-change-1,plan.change,gemini,gemini-3.5-flash,0,0,0,453,http 429,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
@@ -560,13 +560,13 @@ id,at,product_id,order_id,stage,harness,model,tokens_in,tokens_out,cost_usd,ms,o
 559,2026-12-20T03:25:33.349Z,,larkspur-change-1,plan.change,gemini,gemini-3-flash-preview,0,0,0,19202,error TypeError,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 560,2026-12-20T03:25:43.704Z,,larkspur-change-1,plan.change,nvidia,poolside/laguna-xs-2.1,0,0,0,10343,error TypeError,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 561,2026-12-20T03:25:48.674Z,,larkspur-change-1,plan.change,nvidia,qwen/qwen4-35b-a3b,0,0,0,4957,http 429,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-562,2026-12-20T03:25:49.533Z,,check-order-1,analyse.mold,gemini,gemini-3-flash-preview,0,0,0,6105,http 429,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
+562,2026-12-20T03:25:49.533Z,,check-order-1,analyse.mold,gemini,gemini-3-flash-preview,0,0,0,6105,http 429,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
 563,2026-12-20T03:25:52.963Z,,larkspur-change-1,plan.change,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,965,262,0.00040260000000000003,4276,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-564,2026-12-20T03:26:11.342Z,,check-order-1,analyse.mold,nvidia,poolside/laguna-xs-2.1,2010,1116,0.0006473999999999999,21807,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-565,2026-12-20T03:26:13.164Z,,check-order-1,analyse.rules_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,709,121,0.0002386,1816,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-566,2026-12-20T03:26:16.574Z,,check-order-1,analyse.facts_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1068,330,0.00047759999999999995,3401,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-567,2026-12-20T03:26:17.642Z,,check-order-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,267,7,0.000059,1044,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-568,2026-12-20T03:26:22.625Z,,check-order-1,analyse.clarify,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,872,232,0.00035999999999999997,4969,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
+564,2026-12-20T03:26:11.342Z,,check-order-1,analyse.mold,nvidia,poolside/laguna-xs-2.1,2010,1116,0.0006473999999999999,21807,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+565,2026-12-20T03:26:13.164Z,,check-order-1,analyse.rules_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,709,121,0.0002386,1816,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+566,2026-12-20T03:26:16.574Z,,check-order-1,analyse.facts_audit,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1068,330,0.00047759999999999995,3401,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+567,2026-12-20T03:26:17.642Z,,check-order-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,267,7,0.000059,1044,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+568,2026-12-20T03:26:22.625Z,,check-order-1,analyse.clarify,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,872,232,0.00035999999999999997,4969,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
 569,2026-12-20T03:26:23.080Z,,larkspur-change-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,819,734,0.0007509999999999999,6792,unparseable,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 570,2026-12-20T03:26:23.370Z,,larkspur-change-1,analyse.notices,nvidia,qwen/qwen4-35b-a3b,0,0,0,288,http 429,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 571,2026-12-20T03:26:24.967Z,,larkspur-change-1,analyse.notices,gemini,gemini-3.5-flash-lite,0,0,0,1593,http 429,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
@@ -575,44 +575,44 @@ id,at,product_id,order_id,stage,harness,model,tokens_in,tokens_out,cost_usd,ms,o
 574,2026-12-20T03:26:37.136Z,check-order-1,check-order-1,analyse,discovery,,0,0,0,54543,"18 answers, 2 rules",discovery,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
 575,2026-12-20T03:26:59.349Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4393,3796,0.0039153999999999994,28388,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 576,2026-12-20T03:27:05.547Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4432,667,0.0014199999999999998,6193,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-577,2026-12-20T03:27:13.462Z,check-order-1,check-order-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,2195,2756,0.0026438,24483,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-578,2026-12-20T03:27:28.915Z,check-order-1,check-order-1,implement,nvidia,poolside/laguna-xs-2.1,2220,710,0.0005059999999999999,14944,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
+577,2026-12-20T03:27:13.462Z,check-order-1,check-order-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,2195,2756,0.0026438,24483,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+578,2026-12-20T03:27:28.915Z,check-order-1,check-order-1,implement,nvidia,poolside/laguna-xs-2.1,2220,710,0.0005059999999999999,14944,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
 579,2026-12-20T03:27:30.869Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4448,3342,0.0035632,25318,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-580,2026-12-20T03:27:32.120Z,check-order-1,check-order-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1494,236,0.0004876,3194,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-581,2026-12-20T03:27:32.141Z,check-order-1,check-order-1,evaluate.gate,gate,,0,0,0,0,fail,6/9,acdd32986d3196f7005262164f5f320e68a462d4,
-582,2026-12-20T03:27:44.228Z,check-order-1,check-order-1,implement,nvidia,poolside/laguna-xs-2.1,2244,680,0.0004963999999999999,12084,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
+580,2026-12-20T03:27:32.120Z,check-order-1,check-order-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1494,236,0.0004876,3194,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+581,2026-12-20T03:27:32.141Z,check-order-1,check-order-1,evaluate.gate,gate,,0,0,0,0,fail,6/9,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+582,2026-12-20T03:27:44.228Z,check-order-1,check-order-1,implement,nvidia,poolside/laguna-xs-2.1,2244,680,0.0004963999999999999,12084,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
 583,2026-12-20T03:27:47.278Z,larkspur-order-1,larkspur-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4438,2214,0.0026588,16378,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-584,2026-12-20T03:27:48.242Z,check-order-1,check-order-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1897,340,0.0006514,3990,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-585,2026-12-20T03:27:48.262Z,check-order-1,check-order-1,evaluate.gate,gate,,0,0,0,0,fail,5/9,acdd32986d3196f7005262164f5f320e68a462d4,
-586,2026-12-20T03:28:06.261Z,check-order-1,check-order-1,implement,nvidia,poolside/laguna-xs-2.1,2247,734,0.0005183,17997,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-587,2026-12-20T03:28:15.584Z,check-order-1,check-order-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1508,230,0.0004856,9295,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,
-588,2026-12-20T03:28:15.607Z,check-order-1,check-order-1,evaluate.gate,gate,,0,0,0,0,fail,6/9,acdd32986d3196f7005262164f5f320e68a462d4,
-589,2026-12-20T03:28:15.616Z,check-order-1,check-order-1,evaluate.mutation,gate,,0,0,0,0,6/6 caught,,acdd32986d3196f7005262164f5f320e68a462d4,
+584,2026-12-20T03:27:48.242Z,check-order-1,check-order-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1897,340,0.0006514,3990,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+585,2026-12-20T03:27:48.262Z,check-order-1,check-order-1,evaluate.gate,gate,,0,0,0,0,fail,5/9,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+586,2026-12-20T03:28:06.261Z,check-order-1,check-order-1,implement,nvidia,poolside/laguna-xs-2.1,2247,734,0.0005183,17997,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+587,2026-12-20T03:28:15.584Z,check-order-1,check-order-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1508,230,0.0004856,9295,ok,check-order-1,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+588,2026-12-20T03:28:15.607Z,check-order-1,check-order-1,evaluate.gate,gate,,0,0,0,0,fail,6/9,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
+589,2026-12-20T03:28:15.616Z,check-order-1,check-order-1,evaluate.mutation,gate,,0,0,0,0,6/6 caught,,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
 590,2026-12-20T03:28:23.376Z,check-order-1,check-order-1,release,harness,,0,0,0,160782,live,1.0.0,acdd32986d3196f7005262164f5f320e68a462d4,01a2917a-3f56-70ca-9a76-e15062714fa9
-591,2026-12-20T03:28:30.936Z,check-order-1,CK-1,app.gather,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,647,52,0.00004067,1500,ok,CK-1,,
-592,2026-12-20T03:28:34.403Z,check-order-1,CK-1,app.read,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,1298,214,0.00009913999999999999,2723,unparseable,CK-1,,
-593,2026-12-20T03:28:35.718Z,,check-change-1,plan.change,nvidia,poolside/laguna-xs-2.1,312,94,0.00006879999999999999,2174,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-594,2026-12-20T03:28:38.882Z,,check-change-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,287,188,0.0002078,1703,unparseable,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-595,2026-12-20T03:28:39.183Z,,check-change-1,analyse.notices,nvidia,qwen/qwen4-35b-a3b,0,0,0,283,http 429,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-596,2026-12-20T03:28:39.306Z,check-order-1,CK-1,app.read,nvidia,poolside/laguna-xs-2.1,1271,237,0.0002219,4884,ok,CK-1,,
-597,2026-12-20T03:28:40.545Z,,check-change-1,analyse.notices,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,287,89,0.000028590000000000002,1346,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
+591,2026-12-20T03:28:30.936Z,check-order-1,CK-1,app.gather,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,647,52,0.00004067,1500,ok,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+592,2026-12-20T03:28:34.403Z,check-order-1,CK-1,app.read,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,1298,214,0.00009913999999999999,2723,unparseable,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+593,2026-12-20T03:28:35.718Z,,check-change-1,plan.change,nvidia,poolside/laguna-xs-2.1,312,94,0.00006879999999999999,2174,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+594,2026-12-20T03:28:38.882Z,,check-change-1,analyse.notices,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,287,188,0.0002078,1703,unparseable,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+595,2026-12-20T03:28:39.183Z,,check-change-1,analyse.notices,nvidia,qwen/qwen4-35b-a3b,0,0,0,283,http 429,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+596,2026-12-20T03:28:39.306Z,check-order-1,CK-1,app.read,nvidia,poolside/laguna-xs-2.1,1271,237,0.0002219,4884,ok,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+597,2026-12-20T03:28:40.545Z,,check-change-1,analyse.notices,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,287,89,0.000028590000000000002,1346,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
 598,2026-12-20T03:28:45.579Z,larkspur-order-1,larkspur-change-1,implement,nvidia,poolside/laguna-xs-2.1,7955,3208,0.0020787,57995,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 599,2026-12-20T03:28:51.763Z,larkspur-order-1,larkspur-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4786,616,0.00145,6157,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 600,2026-12-20T03:28:51.776Z,larkspur-order-1,larkspur-change-1,evaluate.gate,gate,,0,0,0,0,fail,34/54,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-601,2026-12-20T03:28:52.421Z,check-order-1,CK-1,app.read,nvidia,poolside/laguna-xs-2.1,1271,237,0.0002219,13084,ok,CK-1,,
-602,2026-12-20T03:28:54.698Z,check-order-1,CK-1,app.decide_agent,nvidia,poolside/laguna-xs-2.1,1000,155,0.00016199999999999998,2264,ok,CK-1,,
-603,2026-12-20T03:28:57.867Z,check-order-1,CK-1,app.second_opinion,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1021,179,0.0003474,3147,ok,CK-1,,
-604,2026-12-20T03:29:05.815Z,check-order-1,CK-1,app.act,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,1336,39,0.00007303999999999999,7924,ok,CK-1,,
-605,2026-12-20T03:29:34.874Z,check-order-1,check-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,2251,6229,0.0054334,52516,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
+601,2026-12-20T03:28:52.421Z,check-order-1,CK-1,app.read,nvidia,poolside/laguna-xs-2.1,1271,237,0.0002219,13084,ok,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+602,2026-12-20T03:28:54.698Z,check-order-1,CK-1,app.decide_agent,nvidia,poolside/laguna-xs-2.1,1000,155,0.00016199999999999998,2264,ok,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+603,2026-12-20T03:28:57.867Z,check-order-1,CK-1,app.second_opinion,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,1021,179,0.0003474,3147,ok,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+604,2026-12-20T03:29:05.815Z,check-order-1,CK-1,app.act,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,1336,39,0.00007303999999999999,7924,ok,CK-1,,01a2917a-3f56-70ca-9a76-e15062714fa9
+605,2026-12-20T03:29:34.874Z,check-order-1,check-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,2251,6229,0.0054334,52516,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
 606,2026-12-20T03:29:37.668Z,larkspur-order-1,larkspur-change-1,implement,nvidia,poolside/laguna-xs-2.1,8015,3200,0.0020815,45885,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 607,2026-12-20T03:29:43.225Z,larkspur-order-1,larkspur-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,4786,640,0.0014692,5538,ok,larkspur-change-1,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 608,2026-12-20T03:29:43.233Z,larkspur-order-1,larkspur-change-1,evaluate.gate,gate,,0,0,0,0,fail,34/52 (2 checks set aside by referee),bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
 609,2026-12-20T03:29:43.542Z,larkspur-order-1,larkspur-change-1,evaluate.mutation,gate,,0,0,0,0,16/16 caught,,bdcdf542ea0357f5256c2a9c64c76263ac8a2e8d,01a2915e-6492-7199-9010-cc76834b4695
-610,2026-12-20T03:30:21.699Z,check-order-1,check-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,2277,4746,0.0042522,46814,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-611,2026-12-20T03:30:32.555Z,check-order-1,check-change-1,implement,nvidia,poolside/laguna-xs-2.1,3038,881,0.0006562,10530,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-612,2026-12-20T03:30:39.593Z,check-order-1,check-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,5240,599,0.0015271999999999998,7031,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-613,2026-12-20T03:30:39.597Z,check-order-1,check-change-1,evaluate.gate,gate,,0,0,0,0,fail,7/21,f79c0b919908d4d80ce7941634378ca555cca5ce,
-614,2026-12-20T03:31:01.772Z,check-order-1,check-change-1,implement,nvidia,poolside/laguna-xs-2.1,3235,935,0.0006975,22168,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-615,2026-12-20T03:31:07.563Z,check-order-1,check-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,5240,566,0.0015007999999999998,5782,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,
-616,2026-12-20T03:31:07.573Z,check-order-1,check-change-1,evaluate.gate,gate,,0,0,0,0,fail,7/21,f79c0b919908d4d80ce7941634378ca555cca5ce,
-617,2026-12-20T03:31:29.197Z,check-order-1,schedule-1,app.gather,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,444,46,0.000029559999999999998,1410,ok,schedule-1,,
+610,2026-12-20T03:30:21.699Z,check-order-1,check-change-1,evaluate.examine,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,2277,4746,0.0042522,46814,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+611,2026-12-20T03:30:32.555Z,check-order-1,check-change-1,implement,nvidia,poolside/laguna-xs-2.1,3038,881,0.0006562,10530,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+612,2026-12-20T03:30:39.593Z,check-order-1,check-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,5240,599,0.0015271999999999998,7031,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+613,2026-12-20T03:30:39.597Z,check-order-1,check-change-1,evaluate.gate,gate,,0,0,0,0,fail,7/21,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+614,2026-12-20T03:31:01.772Z,check-order-1,check-change-1,implement,nvidia,poolside/laguna-xs-2.1,3235,935,0.0006975,22168,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+615,2026-12-20T03:31:07.563Z,check-order-1,check-change-1,evaluate.adjudicate,nvidia,nvidia/nemotron-3.5-super-vl-120b-a12b,5240,566,0.0015007999999999998,5782,ok,check-change-1,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+616,2026-12-20T03:31:07.573Z,check-order-1,check-change-1,evaluate.gate,gate,,0,0,0,0,fail,7/21,f79c0b919908d4d80ce7941634378ca555cca5ce,01a2917a-3f56-70ca-9a76-e15062714fa9
+617,2026-12-20T03:31:29.197Z,check-order-1,schedule-1,app.gather,nvidia,nvidia/nemotron-3.5-lightning-30b-a3b,444,46,0.000029559999999999998,1410,ok,schedule-1,,01a2917a-3f56-70ca-9a76-e15062714fa9

@@ -37,7 +37,7 @@ In the sandbox:
 npm test                      # policy tests for the Halden desk (E1–E10, boundaries, change order)
 npm run e2e                   # Halden rehearsal against tests/fake-world.mjs: order → shift → approvals → change → re-sends
 npm run e2e:nollm             # the same with models switched off (keyword reader)
-npm run e2e:relay             # through a fake relay
+npm run e2e:relay             # through a fake relay, models switched off (LLM_OFF=0 uses them)
 npm run test:resume           # a delivery cut off by a restart finishes once
 npm run test:connection       # an order survives dropped connections; a second run of the same scenario starts clean
 npm run test:changeover       # tickets that arrive while a change is being shipped follow the new rules

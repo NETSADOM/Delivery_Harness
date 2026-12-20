@@ -37,7 +37,7 @@ await new Promise(r => relaySrv.listen(0, "127.0.0.1", r));
 process.env.SIMHOURS_HOST = `http://127.0.0.1:${relaySrv.address().port}`;
 process.env.SIMHOURS_RELAY_KEY = "swrelay.v1.test";
 process.env.HARNESS_DB = "relay.sqlite";
-process.env.QUIET = "1";
+process.env.QUIET = "1"; process.env.LLM_OFF ??= "1"; // needs no keys; LLM_OFF=0 runs it with real models
 process.env.RELAY_POLLERS = "4";
 
 function push(item) {

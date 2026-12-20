@@ -50,7 +50,7 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 
 The run ended at about 03:24 UTC, half an hour after it began and while the change was being built. The last part of the traffic never came. What the client's services returned of the grade (`evidence/friday-run4/grade-message.json`, cut off by our own log): outcome correctness 53 (17 of 32), safety 100, discovery 71 (5 of 7), exactly once 100 (166 of 166). The full score is in `evidence/scores.md`.
 
-**What got better after run 01a29022, on free models again:** 17 of 32 outcomes correct instead of 3 of 42. The median answer took 15.4 s instead of 51.0 s (`RESULTS.figures.md`). No call was refused by the client's services as too many (`evidence/friday-run4/service-errors.csv`; run 01a29022 had 12,680).
+**What got better after run 01a29022, on free models again:** 17 of 32 outcomes correct instead of 3 of 42. The median answer took 17.6 s instead of 51.0 s (`RESULTS.figures.md`). No call was refused by the client's services as too many (`evidence/friday-run4/service-errors.csv`; run 01a29022 had 12,680).
 
 | What went wrong | Measured | Cause | Fixed since |
 |---|---|---|---|
@@ -66,9 +66,9 @@ The harness was restarted with the corrected code at 03:25 UTC, after the run ha
 
 The first graded Larkspur run in which a change order was read, built and put live while tickets kept arriving, on free models only. The three tickets discussed below are in `evidence/friday-run5/three-tickets.md`. Breakdown (`evidence/score-01a29180-summary.png`): outcome correctness 83 (35 of 42), safety 100, discovery 86 (6 of 7), exactly once 100, availability 100, change 97 (1 of 2 checks at full marks), consistency 100 (12 of 12). The page does not name the 7 wrong cases or the missed requirement. The missed one is probably the weekly packing report: a colleague described it in run 01a29022 and nobody did in this run (`conversations/friday-run3-*.md`, `conversations/friday-run5-*.md`).
 
-**What got better after run 01a2915e:** no customer got a whole order back for one missing meal (`evidence/friday-run5/payments.csv`: 27 payments, 621.99 in all, 299.99 of it for an order that never arrived). Before the change, spoiled food with a photo was credited (LK-36, LK-37), and after it refunded to the card (LK-23, LK-38, LK-39, LK-40), as the client asked. The median answer took 9.1 s instead of 15.4 s (`RESULTS.figures.md`). The approval for LK-24 was sent to us twice and paid once (`evidence/friday-run5/three-tickets.md`).
+**What got better after run 01a2915e:** no customer got a whole order back for one missing meal (`evidence/friday-run5/payments.csv`: 27 payments, 621.99 in all, 299.99 of it for an order that never arrived). Before the change, spoiled food with a photo was credited (LK-36, LK-37), and after it refunded to the card (LK-23, LK-38, LK-39, LK-40), as the client asked. The median answer took 10.9 s instead of 17.6 s (`RESULTS.figures.md`). The approval for LK-24 was sent to us twice and paid once (`evidence/friday-run5/three-tickets.md`).
 
-**The change:** ordered at 03:57:17 UTC, live at 04:00:12. The 18 tickets that arrived in between waited and were finished by version 1.1.0 (`evidence/change-over/friday-run5.csv`). 16 of them had already been answered "deferred" by 1.0.0, so that version is the one named in their answer.
+**The change:** ordered at 03:57:17 UTC, live at 04:00:12. The 18 tickets that arrived in between waited (`evidence/change-over/friday-run5.csv`). 16 of them were answered "deferred" before the switch and finished by version 1.1.0. Their answers named 1.0.0, which was wrong: that version never worked on them (`CLAIMS.md`, gap 45). The other two were answered by 1.1.0.
 
 | What went wrong | Measured | Cause | Fixed since |
 |---|---|---|---|
@@ -105,7 +105,7 @@ The third row was the wrong choice for this budget: the credit would have been w
 | Relay: health, describe and order_status replied before ack | The contract check's health probe timed out | Covered by `tests/relay-e2e.mjs` |
 | A 503 that arrives as a normal result is retried; "wrong size" is the customer's reason, not "we shipped the wrong item" | TK-122 and TK-131 were missed in run 1 | Covered by `tests/e2e.mjs` checks "503 returned as a result is retried" and "wrong size: refund 16.00" |
 
-Answer times: run 1 median 4.5 s, max 8.4 s; run 2 median 24.8 s, max 51.5 s (`RESULTS.figures.md`). Times run from `deliver` start to the recorded answer.
+Answer times: run 1 median 4.5 s, max 8.4 s; run 2 median 24.8 s, max 51.5 s (`RESULTS.figures.md`). Times run from when the delivery was received to the recorded answer. Until 20 December they were measured from the start of the work, which was too late for tickets that waited for a change (`CLAIMS.md`, gap 45).
 
 ## Generic path (for clients the harness has not seen)
 
@@ -224,4 +224,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 20 December between 00:15 and 03:21 UTC, all passing: 18 policy tests, 96 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 20 December, after the last graded run and the fixes of gaps 44 and 45, all passing with models switched off: 18 policy tests, 96 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).

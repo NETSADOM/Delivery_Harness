@@ -50,6 +50,8 @@ export function trace(corr, event, data = {}) {
 }
 const short = d => { const s = JSON.stringify(d); return s.length > 300 ? s.slice(0, 300) + "…" : s; };
 
+// What became of a delivery that was answered before its work was done: which version finished it, when, and how it ended.
+for (const c of ["finished_version TEXT", "finished_at TEXT", "finished_status TEXT"]) { try { db.exec(`ALTER TABLE deliveries ADD COLUMN ${c}`); } catch {} }
 for (const c of ["commit_sha TEXT", "run_id TEXT"]) { try { db.exec(`ALTER TABLE ledger ADD COLUMN ${c}`); } catch {} }
 /** One ledger row per stage run (and per model call). Returns its id, so a later commit can be attached. */
 export function ledger(row) {

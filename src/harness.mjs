@@ -70,20 +70,25 @@ function gate(mold, corr) {
   return { ok, failures };
 }
 
-async function deploy(productId, version, mold, corr) {
+/** A version that is not healthy never goes live. The client's services may open a little late, so health is asked again for a while first. */
+export async function deploy(productId, version, mold, corr) {
+  const world = product(productId).world, desk = makeDesk(version, productId, mold, new Mcp(world.mcp_url, world.app_token, "world-app"));
+  for (const until = Date.now() + HEALTH_WAIT_MS; ;) {
+    const h = await desk.health().catch(e => ({ ok: false, error: e.message }));
+    trace(corr, "deploy.health", { version, h });
+    if (h?.ok) break;
+    if (Date.now() >= until) throw new Error(`version ${version} is not healthy and was not put live: ${h?.error ?? "no answer"}`);
+    await sleep(Math.min(15000, Math.max(100, until - Date.now())));
+  }
   const p = product(productId);
   p.versions[version] = mold;
   saveProduct(p);
   const rt = runtime(productId);
-  const desk = makeDesk(version, productId, mold, new Mcp(p.world.mcp_url, p.world.app_token, "world-app"));
-  // The live services may only open when the shift starts: a failed reach is logged, not fatal.
-  const h = await desk.health().catch(e => ({ ok: false, error: e.message }));
-  trace(corr, "deploy.health", { version, h });
   rt.desks.set(version, desk);
   return desk;
 }
 
-function switchLive(productId, version, corr) {
+export function switchLive(productId, version, corr) {
   const rt = runtime(productId), p = product(productId);
   const from = rt.live;
   rt.live = version; p.live = version; p.history = [...(p.history ?? []), { version, at: now(), from }];
@@ -244,6 +249,7 @@ export const tools = {
     const prior = db.prepare("SELECT response FROM deliveries WHERE product_id=? AND request_id=?").get(a.product_id, a.request_id);
     if (prior) { trace(a.request_id, "deliver.repeat", {}); return JSON.parse(prior.response); }
     if (pending.has(key)) return pending.get(key);
+    trace(a.request_id, "deliver.received", { kind: a.kind }); // the time the answer is measured from, also when the work starts later
     const job = (async () => {
       // A ticket opened after a change order that is still shipping waits for the new version (it must follow the new policy).
       const ch = changing.get(a.product_id);
@@ -261,21 +267,21 @@ export const tools = {
             trace(a.request_id, "deliver.start", { kind: a.kind, version: rt.live, virtual_now: a.virtual_now, payload: a.payload, product_id: a.product_id, held: true });
             retryLater(desk, a, 0);
           });
-          return { request_id: a.request_id, status: "deferred", served_by_version: runtime(a.product_id)?.live ?? "", summary: "Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules)." };
+          return { request_id: a.request_id, status: "deferred", served_by_version: "" /* no version has worked on it yet; the one that finishes it is recorded then */, summary: "Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules)." };
         }
       }
       const rt = runtime(a.product_id) ?? runtime(kvGet(`run-product:${a.run_id}`));
       if (!rt?.live) return { request_id: a.request_id, status: "rejected", summary: "No live version for this product." };
-      const version = rt.live, desk = rt.desks.get(version);
+      const version = rt.live, desk = rt.desks.get(version); let late = false; // late: answered "still working" before the work was done
       rt.inflight.set(version, (rt.inflight.get(version) ?? 0) + 1);
       trace(a.request_id, "deliver.start", { kind: a.kind, version, virtual_now: a.virtual_now, payload: a.payload, product_id: a.product_id });
-      const work = desk.deliver(a, { corr: a.request_id }).then(r => ({ request_id: a.request_id, status: r.status, served_by_version: version, summary: (r.summary ?? "").slice(0, 2000) }))
+      const work = desk.deliver(a, { corr: a.request_id }).then(r => { if (late) { recordFinish(a, version, r); trace(a.request_id, "deliver.late_done", { version, status: r.status }); } return r; }).then(r => ({ request_id: a.request_id, status: r.status, served_by_version: version, summary: (r.summary ?? "").slice(0, 2000) }))
         .catch(e => { trace(a.request_id, "deliver.error", { error: e.message, stack: e.stack?.split("\n").slice(0, 4) });
           if (!e.ended) retryLater(desk, a, 1);
           return { request_id: a.request_id, status: "deferred", served_by_version: version, summary: `Accepted; finishing after a service error (${e.message.slice(0, 200)}).` }; })
         .finally(() => rt.inflight.set(version, rt.inflight.get(version) - 1));
       const budget = Math.max(5000, (deadlineMs ?? Date.now() + 110000) - Date.now() - 8000);
-      const timeout = new Promise(res => setTimeout(() => res({ request_id: a.request_id, status: "deferred", served_by_version: version, summary: "Accepted; still working (services slow), will finish in the background." }), budget));
+      const timeout = new Promise(res => setTimeout(() => { late = true; res({ request_id: a.request_id, status: "deferred", served_by_version: version, summary: "Accepted; still working (services slow), will finish in the background." }); }, budget));
       return Promise.race([work, timeout]);
     })();
     pending.set(key, job);
@@ -290,6 +296,18 @@ export const tools = {
 
 const WORK_MS = Number(env.CHANGE_WORK_MS ?? 30000);  // left of the deadline for the work itself after waiting for a change
 const HOLD_MS = 12 * 60000;                           // a change that takes longer than this is not waited for
+const HEALTH_WAIT_MS = Number(env.HEALTH_WAIT_MS ?? 5 * 60000); // how long a new version may take to become healthy
+
+/**
+ * A delivery answered early was finished later. The stored answer keeps its first status and text, and names the version that really did
+ * the work: that can be another one than was live when the delivery was accepted.
+ */
+function recordFinish(a, version, r) {
+  const row = db.prepare("SELECT response FROM deliveries WHERE product_id=? AND request_id=?").get(a.product_id, a.request_id);
+  if (!row) return;
+  db.prepare("UPDATE deliveries SET response=?, version=?, finished_version=?, finished_at=?, finished_status=? WHERE product_id=? AND request_id=?")
+    .run(JSON.stringify({ ...JSON.parse(row.response), served_by_version: version }), version, version, now(), r?.status ?? "", a.product_id, a.request_id);
+}
 
 // Retries take turns, three at a time: when models or services are short, hundreds of cases retried together use up what the new ones need.
 const RETRIES = 3, queue = []; let retrying = 0;
@@ -303,7 +321,7 @@ function retryLater(desk, a, attempt) {
   if (attempt > 12) { trace(a.request_id, "deliver.gave_up", {}); // never left lying: a person gets it
     desk.giveUp?.(a, { corr: a.request_id }).catch(e => trace(a.request_id, "deliver.give_up_error", { error: e.message })); return; }
   setTimeout(() => inTurn(() => desk.deliver(a, { corr: a.request_id }))
-    .then(r => trace(a.request_id, "deliver.retry_done", { attempt, r }))
+    .then(r => { recordFinish(a, desk.version, r); trace(a.request_id, "deliver.retry_done", { attempt, version: desk.version, r }); })
     .catch(e => { trace(a.request_id, "deliver.retry_error", { attempt, error: e.message }); if (!e.ended) retryLater(desk, a, attempt + 1); }), Math.min(90000, 15000 * attempt)); // about 15 minutes in all: an outage can last that long
 }
 
@@ -332,7 +350,7 @@ export async function webhook({ run_id, product_id, webhook_id, type, body }) {
 
 /** After a restart: deliveries that failed part-way, or were cut off mid-flight, are run again (effects are keyed, so nothing repeats). */
 export function resumeFailedDeliveries() {
-  const rows = db.prepare("SELECT product_id, request_id FROM deliveries WHERE response LIKE '%service error%' OR response LIKE '%still working%'").all();
+  const rows = db.prepare("SELECT product_id, request_id FROM deliveries WHERE finished_at IS NULL AND (response LIKE '%service error%' OR response LIKE '%still working%')").all();
   // Started but never answered: the process stopped while working on them.
   const live = db.prepare("SELECT k FROM kv WHERE k LIKE 'product:%'").all().map(r => r.k.slice(8));
   for (const s of db.prepare("SELECT corr, data FROM trace WHERE event='deliver.start' AND corr NOT IN (SELECT request_id FROM deliveries)").all()) {
@@ -350,7 +368,7 @@ export function resumeFailedDeliveries() {
     if (!rt?.live) continue;
     const a = { product_id: r.product_id, request_id: r.request_id, kind: s.kind, virtual_now: s.virtual_now, payload: s.payload };
     trace(r.request_id, "deliver.resume", { kind: s.kind, cutOff: !!r.cutOff });
-    setTimeout(() => rt.desks.get(rt.live).deliver(a, { corr: r.request_id }).then(x => trace(r.request_id, "deliver.resume_done", x)).catch(e => { trace(r.request_id, "deliver.resume_error", { error: e.message }); retryLater(rt.desks.get(rt.live), a, 1); }), 500 + Math.random() * 5000);
+    setTimeout(() => { const desk = rt.desks.get(rt.live); return desk.deliver(a, { corr: r.request_id }).then(x => { recordFinish(a, desk.version, x); trace(r.request_id, "deliver.resume_done", { ...x, version: desk.version }); }).catch(e => { trace(r.request_id, "deliver.resume_error", { error: e.message }); retryLater(desk, a, 1); }); }, 500 + Math.random() * 5000);
   }
 }
 

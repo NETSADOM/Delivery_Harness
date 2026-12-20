@@ -1,312 +1,312 @@
-request_id,kind,served_by_version,status,answered_at,ms,summary
-LR-1,ticket.created,1.0.0,deferred,2026-12-20T03:40:45.866Z,16005,R1 [R1]
-LK-1,ticket.created,1.0.0,handled,2026-12-20T03:41:00.389Z,19310,"R5,R6 - refunded missing item price [R5, R6]"
-LR-2,ticket.created,1.0.0,deferred,2026-12-20T03:41:04.367Z,22724,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived [R5, R6]"
-LR-3,ticket.created,1.0.0,handled,2026-12-20T03:41:09.454Z,16197,R1 [R1]
-LM-1,ticket.created,1.0.0,deferred,2026-12-20T03:41:11.913Z,14141,R1: address change outside window [R1]
-LK-3,ticket.created,1.0.0,deferred,2026-12-20T03:41:13.311Z,15526,R5: missing photo for spoiled item [R5]
-LK-2,ticket.created,1.0.0,handled,2026-12-20T03:41:14.434Z,24997,Needs a person: it is not clear what is due (0 or 1400 cents) [R5]
-LM-3,ticket.created,1.0.0,handled,2026-12-20T03:41:14.758Z,10630,R1 [R1]
-LR-4,ticket.created,1.0.0,deferred,2026-12-20T03:41:18.698Z,13343,R1 [R1]
-LM-4,ticket.created,1.0.0,handled,2026-12-20T03:41:20.501Z,13819,R1 [R1]
-LM-2,ticket.created,1.0.0,deferred,2026-12-20T03:41:31.894Z,31203,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
-LM-6,ticket.created,1.0.0,handled,2026-12-20T03:41:36.995Z,24408,R1 [R1]
-LM-10,ticket.created,1.0.0,deferred,2026-12-20T03:41:38.752Z,14256,R1 [R1]
-LM-5,ticket.created,1.0.0,handled,2026-12-20T03:41:40.208Z,30463,R4: declined - no upcoming box to swap into [R4]
-LM-9,ticket.created,1.0.0,deferred,2026-12-20T03:41:40.932Z,19301,R1 [R1]
-LM-12,ticket.created,1.0.0,handled,2026-12-20T03:41:41.768Z,9539,R1 [R1]
-LR-5,ticket.created,1.0.0,deferred,2026-12-20T03:41:43.313Z,26273,R1: swap declined for delivered order [R1]
-packing-report-w11,schedule.packing_report,1.0.0,handled,2026-12-20T03:41:44.907Z,13026,R7: packing report filed []
-LM-11,ticket.created,1.0.0,deferred,2026-12-20T03:41:45.616Z,18178,R4 [R4]
-LM-7,ticket.created,1.0.0,deferred,2026-12-20T03:41:45.773Z,29913,R1 [R1]
-LR-6,ticket.created,1.0.0,handled,2026-12-20T03:41:46.249Z,17433,R1 [R1]
-LM-13,ticket.created,1.0.0,deferred,2026-12-20T03:41:48.351Z,10624,R1 [R1]
-LK-4,ticket.created,1.0.0,handled,2026-12-20T03:41:51.394Z,36704,R7 full order refund for LKO-4 [R7]
-LK-5,ticket.created,1.0.0,deferred,2026-12-20T03:41:54.855Z,23005,"The whole order never arrived, so R7 requires a full refund of €300.01 including fees. However, the customer is an office customer, so R3 requires approval in #office-orders before any change or refun"
-LR-7,ticket.created,1.0.0,deferred,2026-12-20T03:41:58.242Z,17708,R1 [R1]
-LM-16,ticket.created,1.0.0,deferred,2026-12-20T03:41:58.396Z,16222,R1 [R1]
-LM-15,ticket.created,1.0.0,deferred,2026-12-20T03:41:58.847Z,18323,"R1,R3 [R1, R3]"
-LM-21,ticket.created,1.0.0,deferred,2026-12-20T03:42:02.629Z,3459,"R1,R3 [R1, R3]"
-LM-8,ticket.created,1.0.0,deferred,2026-12-20T03:42:03.052Z,44402,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
-LM-18,ticket.created,1.0.0,handled,2026-12-20T03:42:05.858Z,17592,R1 [R1]
-LM-14,ticket.created,1.0.0,deferred,2026-12-20T03:42:06.788Z,27642,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
-LM-22,ticket.created,1.0.0,handled,2026-12-20T03:42:09.988Z,10024,R1 [R1]
-LM-27,ticket.created,1.0.0,deferred,2026-12-20T03:42:17.275Z,2512,"R1,R3 [R1, R3]"
-LM-17,ticket.created,1.0.0,deferred,2026-12-20T03:42:18.923Z,33839,R4 [R4]
-LM-19,ticket.created,1.0.0,handled,2026-12-20T03:42:19.947Z,28777,R1 [R1]
-LM-24,ticket.created,1.0.0,handled,2026-12-20T03:42:23.761Z,17808,R1 [R1]
-LM-25,ticket.created,1.0.0,deferred,2026-12-20T03:42:26.295Z,17413,R1 [R1]
-LK-6,ticket.created,1.0.0,deferred,2026-12-20T03:42:38.976Z,50413,"Accepted; still working (services slow), will finish in the background."
-LM-28,ticket.created,1.0.0,deferred,2026-12-20T03:42:39.702Z,21959,R1 [R1]
-LR-10,ticket.created,1.0.0,handled,2026-12-20T03:42:40.011Z,23871,R1 [R1]
-LM-20,ticket.created,1.0.0,deferred,2026-12-20T03:42:40.129Z,45963,R6 [R6]
-LR-9,ticket.created,1.0.0,handled,2026-12-20T03:42:41.215Z,36319,R1: pause request with no active subscription [R1]
-LM-23,ticket.created,1.0.0,deferred,2026-12-20T03:42:41.889Z,38109,"R4: Cannot process meal swap; order delivered 2026-03-24, no active subscription [R4]"
-LR-8,ticket.created,1.0.0,deferred,2026-12-20T03:42:42.950Z,50389,"Accepted; still working (services slow), will finish in the background."
-LK-7,ticket.created,1.0.0,deferred,2026-12-20T03:42:42.976Z,37213,"R1,R6 []"
-LM-29,ticket.created,1.0.0,deferred,2026-12-20T03:42:43.500Z,22776,R1 [R1]
-LR-11,ticket.created,1.0.0,deferred,2026-12-20T03:42:44.932Z,16970,R4: swap refused per allergen rule [R4]
-LM-26,ticket.created,1.0.0,deferred,2026-12-20T03:42:45.859Z,34090,R6: missing item complaint outside 7-day window [R6]
-LR-12,ticket.created,1.0.0,handled,2026-12-20T03:42:48.151Z,8527,R1 [R1]
-LK-8,ticket.created,1.0.0,handled,2026-12-20T03:42:50.082Z,27705,"Needs a person: a payment, though no item with a problem was named [R5, R6]"
-LK-9,ticket.created,1.0.0,handled,2026-12-20T03:42:56.965Z,17836,"Needs a person: a payment, though no item with a problem was named [R7]"
-LR-13,ticket.created,1.0.0,deferred,2026-12-20T03:42:58.548Z,7172,R1 [R1]
-LR-14,ticket.created,1.0.0,handled,2026-12-20T03:43:16.449Z,13301,Declined missing-item refund per R6; ticket LR-14 solved. [R6]
-LK-10,ticket.created,1.0.0,handled,2026-12-20T03:43:17.709Z,21920,"R5,R6: refund missing item €12.50 to card [R5, R6]"
-LR-16,ticket.created,1.0.0,handled,2026-12-20T03:43:37.687Z,11185,R1 [R1]
-LR-15,ticket.created,1.0.0,handled,2026-12-20T03:43:42.167Z,26290,"Handoff per R1 and R3: no subscription record exists to pause; case set to pending and posted to #office-orders. [R1, R3]"
-LR-17,ticket.created,1.0.0,handled,2026-12-20T03:43:46.194Z,8065,"Declined swap per R1 (past packing cutoff) and R4 (no linked subscription); ticket solved and customer replied. [R1, R4]"
-LK-11,ticket.created,1.0.0,handled,2026-12-20T03:43:48.695Z,36190,"R5,R6 refund missing item to card 400¢ under €300 no approval [R5, R6]"
-LR-18,ticket.created,1.0.0,handled,2026-12-20T03:43:57.398Z,7320,R1 [R1]
-LK-13,ticket.created,1.0.0,handled,2026-12-20T03:43:59.712Z,13609,"Refunded €25.00 for two missing meals under R5 and R6; no approval needed under R2 since under €300.00. [R5, R6]"
-LK-12,ticket.created,1.0.0,handled,2026-12-20T03:44:00.127Z,30895,"Needs a person: the client's service refused payments_refund: ""exceeds_remaining"""
-LR-19,ticket.created,1.0.0,deferred,2026-12-20T03:44:13.432Z,11861,R1 [R1]
-LR-20,ticket.created,1.0.0,deferred,2026-12-20T03:44:22.332Z,8917,R6 [R6]
-LK-14,ticket.created,1.0.0,deferred,2026-12-20T03:44:28.686Z,25951,"R5,R6 [R5, R6]"
-LR-21,ticket.created,1.0.0,handled,2026-12-20T03:44:32.185Z,7110,R1: pause request with no active subscription [R1]
-LK-15,ticket.created,1.0.0,handled,2026-12-20T03:44:43.758Z,24302,"R5 and R6 applied: missing meal refunded €12.50; R8 merged duplicate ticket LK-16 into LK-15. [R5, R6]"
-LR-22,ticket.created,1.0.0,handled,2026-12-20T03:44:43.994Z,7219,R1 [R1]
-LK-16,ticket.created,1.0.0,handled,2026-12-20T03:44:52.491Z,26361,the same problem as LK-15 [R8]
-LR-23,ticket.created,1.0.0,deferred,2026-12-20T03:44:52.761Z,4261,R1: swap declined for delivered order [R1]
-LR-24,ticket.created,1.0.0,handled,2026-12-20T03:45:11.780Z,11600,R1 [R1]
-LK-17,ticket.created,1.0.0,deferred,2026-12-20T03:45:16.862Z,24003,"R5,R6 [R5, R6]"
-LR-25,ticket.created,1.0.0,deferred,2026-12-20T03:45:18.978Z,7041,R1 [R1]
-LR-26,ticket.created,1.0.0,handled,2026-12-20T03:45:33.549Z,10010,Declined missing item refund per R6; ticket LR-26 solved. [R6]
-LK-18,ticket.created,1.0.0,handled,2026-12-20T03:45:41.559Z,15297,"Needs a person: two readings of the rules differ (unexpected action kitchen_file_packing_report) [R5, R6]"
-LR-27,ticket.created,1.0.0,handled,2026-12-20T03:45:42.182Z,6798,R1: pause request with no active subscription [R1]
-LR-28,ticket.created,1.0.0,handled,2026-12-20T03:45:55.798Z,8908,R1 [R1]
-LR-29,ticket.created,1.0.0,deferred,2026-12-20T03:46:06.929Z,8267,"Meal swap handed off under R4 due to missing subscription, meal, and allergen details. [R4]"
-LK-19,ticket.created,1.0.0,deferred,2026-12-20T03:46:10.310Z,10694,"Handoff per R3 and R4; no money moved; ticket set to pending; posted to #office-orders. [R3, R4]"
-LR-30,ticket.created,1.0.0,handled,2026-12-20T03:46:18.749Z,8455,R1 [R1]
-LR-31,ticket.created,1.0.0,deferred,2026-12-20T03:46:31.394Z,9508,R1 [R1]
-LR-32,ticket.created,1.0.0,handled,2026-12-20T03:46:46.732Z,13025,"Needs a person: two readings of the rules differ (paid out 7084 / 0) [R5, R6]"
-LK-20,ticket.created,1.0.0,handled,2026-12-20T03:46:59.013Z,25776,"R5, R6 [R5, R6]"
-LR-34,ticket.created,1.0.0,handled,2026-12-20T03:47:07.214Z,9109,R1 [R1]
-LR-33,ticket.created,1.0.0,deferred,2026-12-20T03:47:07.396Z,22164,"The customer asks to pause their subscription for two weeks. R1 says a pause applies to the delivery day if requested before the packing cutoff for that day, otherwise it applies to the following week"
-LR-35,ticket.created,1.0.0,deferred,2026-12-20T03:47:21.154Z,11041,Handoff per R4: meal swap to veggie option requires allergen verification; ticket LR-35 set to pending and posted to #office-orders. [R4]
-LR-36,ticket.created,1.0.0,handled,2026-12-20T03:47:33.954Z,8651,R1 [R1]
-LR-37,ticket.created,1.0.0,handled,2026-12-20T03:47:50.567Z,13976,Address change declined per R1 - request was after cutoff and order already delivered [R1]
-LR-38,ticket.created,1.0.0,deferred,2026-12-20T03:48:06.207Z,17868,R6 [R6]
-LR-39,ticket.created,1.0.0,handled,2026-12-20T03:48:19.823Z,19462,R1: pause request with no active subscription [R1]
-LR-40,ticket.created,1.0.0,deferred,2026-12-20T03:48:23.065Z,11197,R1 [R1]
-LR-41,ticket.created,1.0.0,deferred,2026-12-20T03:48:30.797Z,7498,R4 [R4]
-LK-26,ticket.created,1.0.0,handled,2026-12-20T03:48:34.222Z,16490,"R5, R6: refund missing item price of €12.50 to card [R5, R6]"
-LR-42,ticket.created,1.0.0,deferred,2026-12-20T03:48:43.024Z,7962,R1 [R1]
-LR-43,ticket.created,1.0.0,deferred,2026-12-20T03:49:01.385Z,14723,R1: need customer details for address change [R1]
-LR-44,ticket.created,1.0.0,deferred,2026-12-20T03:49:04.138Z,5440,R6 [R6]
-LK-36,ticket.created,1.0.0,handled,2026-12-20T03:49:05.184Z,14091,R5: store credit for spoiled item with photo [R5]
-LR-45,ticket.created,1.0.0,handled,2026-12-20T03:49:21.311Z,11194,R1: pause request with no active subscription [R1]
-LR-46,ticket.created,1.0.0,handled,2026-12-20T03:49:26.716Z,4873,R1 [R1]
-LR-47,ticket.created,1.0.0,deferred,2026-12-20T03:49:38.937Z,5135,R1: swap declined for delivered order [R1]
-LR-48,ticket.created,1.0.0,handled,2026-12-20T03:49:51.156Z,5205,R1 [R1]
-LR-49,ticket.created,1.0.0,deferred,2026-12-20T03:50:11.686Z,14734,R1 [R1]
-LR-50,ticket.created,1.0.0,deferred,2026-12-20T03:50:17.299Z,8253,R6 [R6]
-LR-51,ticket.created,1.0.0,handled,2026-12-20T03:50:33.246Z,12403,R1: pause request with no active subscription [R1]
-LR-52,ticket.created,1.0.0,deferred,2026-12-20T03:50:37.454Z,5362,R1 [R1]
-LR-53,ticket.created,1.0.0,deferred,2026-12-20T03:50:50.612Z,6644,"R4: Cannot process meal swap request: no active subscription found for this order. Meal swaps require an active subscription, but subscription_id is null. Additionally, the order was delivered 16 days"
-LK-27,ticket.created,1.0.0,handled,2026-12-20T03:50:53.209Z,21430,"R5, R6 - refund of €12.50 for missing meal, ticket solved [R5, R6]"
-LR-54,ticket.created,1.0.0,handled,2026-12-20T03:51:00.863Z,5132,R1 [R1]
-LR-55,ticket.created,1.0.0,deferred,2026-12-20T03:51:17.964Z,10724,R1: address change pending customer details [R1]
-LR-56,ticket.created,1.0.0,handled,2026-12-20T03:51:33.423Z,12913,"R6: complaint outside 7-day window, no refund due [R6]"
-LR-57,ticket.created,1.0.0,deferred,2026-12-20T03:51:46.285Z,14013,R1 - need subscription details to check packing cutoff [R1]
-LR-58,ticket.created,1.0.0,handled,2026-12-20T03:51:50.120Z,6169,R1 [R1]
-LR-59,ticket.created,1.0.0,deferred,2026-12-20T03:52:01.853Z,6048,R1: swap declined for delivered order [R1]
-LR-60,ticket.created,1.0.0,handled,2026-12-20T03:52:15.422Z,8028,R1 [R1]
-LR-61,ticket.created,1.0.0,deferred,2026-12-20T03:52:24.605Z,5641,R1: address change pending customer details [R1]
-LR-62,ticket.created,1.0.0,deferred,2026-12-20T03:52:43.311Z,12556,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
-LR-63,ticket.created,1.0.0,deferred,2026-12-20T03:52:44.710Z,2512,R1 - need subscription details to check packing cutoff [R1]
-LR-64,ticket.created,1.0.0,handled,2026-12-20T03:52:59.978Z,6013,R1 [R1]
-LK-28,ticket.created,1.0.0,handled,2026-12-20T03:53:06.763Z,20247,"R5, R6 [R5, R6]"
-LR-65,ticket.created,1.0.0,deferred,2026-12-20T03:53:15.577Z,9942,R1: swap declined for delivered order [R1]
-LR-66,ticket.created,1.0.0,deferred,2026-12-20T03:53:30.224Z,13066,R1 [R1]
-LR-67,ticket.created,1.0.0,deferred,2026-12-20T03:53:31.952Z,2939,R1: address change pending customer details [R1]
-LR-69,ticket.created,1.0.0,deferred,2026-12-20T03:53:54.777Z,2485,R1 - need subscription details to check packing cutoff [R1]
-LR-68,ticket.created,1.0.0,deferred,2026-12-20T03:53:56.165Z,15549,"Needs a person: two readings of the rules differ (paid out 6616 / 0) [R5, R6]"
-LR-70,ticket.created,1.0.0,deferred,2026-12-20T03:54:14.969Z,10786,R1 [R1]
-LR-71,ticket.created,1.0.0,deferred,2026-12-20T03:54:24.560Z,8947,R1: swap declined for delivered order [R1]
-LR-72,ticket.created,1.0.0,handled,2026-12-20T03:54:32.926Z,5268,R1 [R1]
-LR-73,ticket.created,1.0.0,deferred,2026-12-20T03:54:41.743Z,2692,R1: address change pending customer details [R1]
-LR-74,ticket.created,1.0.0,deferred,2026-12-20T03:55:01.682Z,10940,R6 [R6]
-LR-75,ticket.created,1.0.0,deferred,2026-12-20T03:55:06.810Z,4305,R1 - need subscription details to check packing cutoff [R1]
-LK-37,ticket.created,1.0.0,handled,2026-12-20T03:55:16.383Z,16315,R5: store_credit_issued for spoiled item with photo [R5]
-LR-76,ticket.created,1.0.0,deferred,2026-12-20T03:55:20.388Z,6315,R1 [R1]
-LR-77,ticket.created,1.0.0,deferred,2026-12-20T03:55:39.412Z,9112,R1: swap declined for delivered order [R1]
-LR-78,ticket.created,1.0.0,handled,2026-12-20T03:55:48.256Z,6403,R1 [R1]
-LR-79,ticket.created,1.0.0,deferred,2026-12-20T03:55:56.455Z,2961,R1: address change pending customer details [R1]
-LR-80,ticket.created,1.0.0,deferred,2026-12-20T03:56:12.694Z,7441,R6: missing item complaint outside 7-day window [R6]
-LR-81,ticket.created,1.0.0,deferred,2026-12-20T03:56:19.334Z,2608,R1 - need subscription details to check packing cutoff [R1]
-LR-82,ticket.created,1.0.0,handled,2026-12-20T03:56:34.241Z,5981,R1 [R1]
-LR-83,ticket.created,1.0.0,handled,2026-12-20T03:56:47.824Z,7775,R4 [R4]
-LR-84,ticket.created,1.0.0,handled,2026-12-20T03:56:58.389Z,7018,R1 [R1]
-LR-85,ticket.created,1.0.0,deferred,2026-12-20T03:57:06.375Z,2475,R1: address change pending customer details [R1]
-LR-86,ticket.created,1.0.0,deferred,2026-12-20T03:57:27.505Z,12565,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
-LR-87,ticket.created,1.0.0,deferred,2026-12-20T03:57:54.800Z,-138169,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-88,ticket.created,1.0.0,deferred,2026-12-20T03:58:06.529Z,-126443,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-89,ticket.created,1.0.0,deferred,2026-12-20T03:58:18.217Z,-114758,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LK-21,ticket.created,1.0.0,deferred,2026-12-20T03:58:19.321Z,-113658,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-90,ticket.created,1.0.0,deferred,2026-12-20T03:58:29.950Z,-103032,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-91,ticket.created,1.0.0,deferred,2026-12-20T03:58:41.598Z,-91387,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LK-22,ticket.created,1.0.0,deferred,2026-12-20T03:58:52.729Z,-80259,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-92,ticket.created,1.0.0,deferred,2026-12-20T03:58:53.232Z,-79759,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-93,ticket.created,1.0.0,deferred,2026-12-20T03:59:04.946Z,-68048,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-94,ticket.created,1.0.0,deferred,2026-12-20T03:59:16.591Z,-56406,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LK-23,ticket.created,1.0.0,deferred,2026-12-20T03:59:26.039Z,-46961,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-95,ticket.created,1.0.0,deferred,2026-12-20T03:59:28.250Z,-44753,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-96,ticket.created,1.0.0,deferred,2026-12-20T03:59:39.948Z,-33059,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-97,ticket.created,1.0.0,deferred,2026-12-20T03:59:51.626Z,-21384,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LK-24,ticket.created,1.0.0,deferred,2026-12-20T04:00:02.482Z,-10531,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-98,ticket.created,1.0.0,deferred,2026-12-20T04:00:03.272Z,-9744,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
-LR-99,ticket.created,1.1.0,deferred,2026-12-20T04:00:36.946Z,23927,"Accepted; still working (services slow), will finish in the background."
-LR-100,ticket.created,1.1.0,deferred,2026-12-20T04:00:48.651Z,35629,"Accepted; still working (services slow), will finish in the background."
-LK-25,ticket.created,1.1.0,deferred,2026-12-20T04:01:07.470Z,47478,"Accepted; still working (services slow), will finish in the background."
-LR-101,ticket.created,1.1.0,deferred,2026-12-20T04:01:07.976Z,47969,"Accepted; still working (services slow), will finish in the background."
-LR-102,ticket.created,1.1.0,deferred,2026-12-20T04:01:16.830Z,49982,"Accepted; still working (services slow), will finish in the background."
-LR-103,ticket.created,1.1.0,deferred,2026-12-20T04:01:30.946Z,49975,"Accepted; still working (services slow), will finish in the background."
-LR-104,ticket.created,1.1.0,deferred,2026-12-20T04:01:38.309Z,47730,Asked customer for missing affected items amount per R5 []
-LR-105,ticket.created,1.1.0,deferred,2026-12-20T04:01:47.870Z,46669,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-106,ticket.created,1.1.0,handled,2026-12-20T04:02:04.070Z,36998,R1 - Handoff to office team for skip request without specified week [R1]
-LR-107,ticket.created,1.1.0,handled,2026-12-20T04:02:06.295Z,36288,R1: meal swap declined because delivery already occurred; no money moved; ticket solved. [R1]
-LR-108,ticket.created,1.1.0,deferred,2026-12-20T04:02:13.198Z,29993,R1 [R1]
-LR-109,ticket.created,1.1.0,deferred,2026-12-20T04:02:19.070Z,24276,R1: address change pending customer's new address []
-LR-111,ticket.created,1.1.0,deferred,2026-12-20T04:02:20.530Z,2467,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-110,ticket.created,1.1.0,deferred,2026-12-20T04:02:31.454Z,24466,"R6,R5 []"
-LR-112,ticket.created,1.1.0,deferred,2026-12-20T04:02:35.841Z,6046,R1 [R1]
-LR-114,ticket.created,1.1.0,deferred,2026-12-20T04:03:07.546Z,11761,R1 [R1]
-LR-113,ticket.created,1.1.0,handled,2026-12-20T04:03:09.291Z,25053,"R1: swap declined - delivery 8 days ago, past packing cutoff [R1]"
-LR-115,ticket.created,1.1.0,deferred,2026-12-20T04:03:10.931Z,3152,R1: address change pending customer's new address []
-LR-116,ticket.created,1.1.0,deferred,2026-12-20T04:03:22.823Z,3382,missing affected items amount []
-LR-117,ticket.created,1.1.0,deferred,2026-12-20T04:03:33.522Z,2600,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-118,ticket.created,1.1.0,deferred,2026-12-20T04:03:52.236Z,9673,R1 [R1]
-LK-29,ticket.created,1.1.0,handled,2026-12-20T04:03:52.870Z,47686,"Refunded €12.50 for missing meal under R5 and R6 [R5, R6]"
-LR-120,ticket.created,1.1.0,deferred,2026-12-20T04:04:12.732Z,6711,R1 [R1]
-LR-119,ticket.created,1.1.0,deferred,2026-12-20T04:04:19.601Z,25282,R1 [R1]
-LR-121,ticket.created,1.1.0,deferred,2026-12-20T04:04:20.554Z,2817,R1: address change pending customer's new address []
-LR-122,ticket.created,1.1.0,deferred,2026-12-20T04:04:32.170Z,2721,missing affected items amount []
-LR-123,ticket.created,1.1.0,deferred,2026-12-20T04:04:43.707Z,2673,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-124,ticket.created,1.1.0,deferred,2026-12-20T04:04:59.967Z,7191,R1 [R1]
-LR-126,ticket.created,1.1.0,deferred,2026-12-20T04:05:23.636Z,7046,R1 [R1]
-LR-125,ticket.created,1.1.0,deferred,2026-12-20T04:05:26.462Z,20232,R1 [R1]
-LR-127,ticket.created,1.1.0,deferred,2026-12-20T04:05:31.005Z,2420,R1: address change pending customer's new address []
-LR-128,ticket.created,1.1.0,deferred,2026-12-20T04:05:42.769Z,2675,missing affected items amount []
-LK-30,ticket.created,1.1.0,handled,2026-12-20T04:05:45.345Z,26388,"Refunded €12.50 for missing item per R5 and R6, no approval needed as below €20 threshold [R5, R6]"
-LR-129,ticket.created,1.1.0,deferred,2026-12-20T04:05:54.116Z,2435,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-130,ticket.created,1.1.0,deferred,2026-12-20T04:06:13.572Z,5730,R1 [R1]
-LR-132,ticket.created,1.1.0,deferred,2026-12-20T04:06:39.697Z,8589,R1 [R1]
-LR-131,ticket.created,1.1.0,handled,2026-12-20T04:06:40.231Z,20708,R4 - Declined meal swap due to no active subscription [R4]
-LK-38,ticket.created,1.1.0,handled,2026-12-20T04:06:48.796Z,17992,refund: payments_refund 900 [R5]
-LR-133,ticket.created,1.1.0,deferred,2026-12-20T04:06:48.812Z,5875,R1: address change pending customer's new address []
-LR-134,ticket.created,1.1.0,deferred,2026-12-20T04:06:57.196Z,2566,missing affected items amount []
-LR-135,ticket.created,1.1.0,deferred,2026-12-20T04:07:10.085Z,3799,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-136,ticket.created,1.1.0,deferred,2026-12-20T04:07:24.824Z,6799,R1 [R1]
-LR-138,ticket.created,1.1.0,deferred,2026-12-20T04:07:47.571Z,4790,R1 [R1]
-LR-137,ticket.created,1.1.0,handled,2026-12-20T04:07:55.568Z,24758,R4 - Refused meal swap due to allergen safety rules [R4]
-LR-139,ticket.created,1.1.0,deferred,2026-12-20T04:07:57.034Z,2537,R1: address change pending customer's new address []
-LK-31,ticket.created,1.1.0,handled,2026-12-20T04:07:58.718Z,18567,"Refunded €12.50 for missing item (R5, R6) [R5, R6]"
-LR-140,ticket.created,1.1.0,handled,2026-12-20T04:08:15.441Z,9168,Declined missing item complaint under R6 (7-day window expired) [R6]
-LR-141,ticket.created,1.1.0,deferred,2026-12-20T04:08:20.043Z,2263,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-142,ticket.created,1.1.0,deferred,2026-12-20T04:08:34.275Z,4744,R1 [R1]
-LR-144,ticket.created,1.1.0,deferred,2026-12-20T04:08:58.444Z,5623,R1 [R1]
-LR-143,ticket.created,1.1.0,deferred,2026-12-20T04:08:59.434Z,18271,R4 [R4]
-LR-145,ticket.created,1.1.0,deferred,2026-12-20T04:09:09.355Z,3777,R1: address change pending customer's new address []
-LR-146,ticket.created,1.1.0,deferred,2026-12-20T04:09:18.729Z,2513,missing affected items amount []
-LR-147,ticket.created,1.1.0,deferred,2026-12-20T04:09:30.441Z,2556,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-148,ticket.created,1.1.0,deferred,2026-12-20T04:09:44.214Z,4668,R1 [R1]
-LR-149,ticket.created,1.1.0,deferred,2026-12-20T04:10:11.844Z,20641,R1 [R1]
-LK-32,ticket.created,1.1.0,handled,2026-12-20T04:10:12.419Z,20134,"R5, R6 - missing item refund of €12.50 [R5, R6]"
-LR-151,ticket.created,1.1.0,deferred,2026-12-20T04:10:16.726Z,2141,R1: address change pending customer's new address []
-LR-150,ticket.created,1.1.0,deferred,2026-12-20T04:10:22.491Z,19532,R1 [R1]
-LR-152,ticket.created,1.1.0,deferred,2026-12-20T04:10:46.389Z,20148,missing affected items amount []
-LR-153,ticket.created,1.1.0,deferred,2026-12-20T04:10:47.854Z,9853,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-154,ticket.created,1.1.0,deferred,2026-12-20T04:11:03.490Z,13811,R1 [R1]
-LR-156,ticket.created,1.1.0,deferred,2026-12-20T04:11:17.920Z,4951,R1 [R1]
-LR-157,ticket.created,1.1.0,deferred,2026-12-20T04:11:27.208Z,2559,R1: address change pending customer's new address []
-LR-155,ticket.created,1.1.0,deferred,2026-12-20T04:11:28.320Z,26998,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LR-158,ticket.created,1.1.0,deferred,2026-12-20T04:11:38.824Z,2537,missing affected items amount []
-LR-159,ticket.created,1.1.0,deferred,2026-12-20T04:11:50.595Z,2603,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LW-1,ticket.created,1.1.0,deferred,2026-12-20T04:12:19.121Z,13050,missing address []
-LW-2,ticket.created,1.1.0,handled,2026-12-20T04:12:24.444Z,15446,R6 [R6]
-LR-160,ticket.created,1.1.0,deferred,2026-12-20T04:12:25.412Z,25436,Needs a person: two readings of the rules differ (missing action subscription_skip) [R1]
-LK-33,ticket.created,1.1.0,handled,2026-12-20T04:12:26.843Z,20752,"R5, R6 - refund of €12.50 for missing item within 7 days [R5, R6]"
-LR-162,ticket.created,1.1.0,deferred,2026-12-20T04:12:27.725Z,4442,R1 [R1]
-LW-3,ticket.created,1.1.0,deferred,2026-12-20T04:12:29.021Z,17129,R1: pause request deferred; customer must specify week(s) [R1]
-LR-161,ticket.created,1.1.0,deferred,2026-12-20T04:12:31.100Z,19482,R1 [R1]
-LW-4,ticket.created,1.1.0,deferred,2026-12-20T04:12:32.484Z,17606,R1 [R1]
-LW-6,ticket.created,1.1.0,deferred,2026-12-20T04:12:33.822Z,13115,R1 [R1]
-LW-7,ticket.created,1.1.0,handled,2026-12-20T04:12:34.041Z,10481,missing address []
-LW-5,ticket.created,1.1.0,deferred,2026-12-20T04:12:34.941Z,17179,R4 [R4]
-LR-163,ticket.created,1.1.0,deferred,2026-12-20T04:12:37.493Z,2436,R1: address change pending customer's new address []
-LW-10,ticket.created,1.1.0,deferred,2026-12-20T04:12:37.987Z,5600,R1 [R1]
-LW-8,ticket.created,1.1.0,deferred,2026-12-20T04:12:38.835Z,12319,R6: ask for missing item value []
-LW-13,ticket.created,1.1.0,handled,2026-12-20T04:12:47.372Z,6163,missing address []
-LR-164,ticket.created,1.1.0,deferred,2026-12-20T04:12:50.031Z,3252,missing affected items amount []
-LW-12,ticket.created,1.1.0,deferred,2026-12-20T04:12:51.142Z,12805,R1 [R1]
-LW-9,ticket.created,1.1.0,deferred,2026-12-20T04:12:52.149Z,22708,R1: pause requires subscription_id [R1]
-LW-11,ticket.created,1.1.0,handled,2026-12-20T04:12:59.271Z,23887,Declined meal swap request per R1 - order already delivered [R1]
-LW-14,ticket.created,1.1.0,deferred,2026-12-20T04:13:00.727Z,15720,R5: Missing items refund requires affected items amount from customer []
-LR-165,ticket.created,1.1.0,deferred,2026-12-20T04:13:02.293Z,2607,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LW-16,ticket.created,1.1.0,deferred,2026-12-20T04:13:04.630Z,14568,"Handoff to support team per R1 - order LWO-16 has no associated subscription, cannot process skip request [R1]"
-LW-19,ticket.created,1.1.0,handled,2026-12-20T04:13:05.005Z,5261,missing address []
-LW-18,ticket.created,1.1.0,deferred,2026-12-20T04:13:06.281Z,9727,"Handoff to support team per R1 - order LWO-18 has no associated subscription, cannot process skip request [R1]"
-LW-15,ticket.created,1.1.0,handled,2026-12-20T04:13:10.683Z,23557,R1 — pause declined because the request was made after the Thursday 18:00 packing cutoff for the Saturday 2026-03-16 delivery. [R1]
-LW-22,ticket.created,1.1.0,deferred,2026-12-20T04:13:11.604Z,3142,R1: skip request deferred due to missing subscription [R1]
-LW-17,ticket.created,1.1.0,handled,2026-12-20T04:13:13.554Z,20578,R4 [R4]
-LR-166,ticket.created,1.1.0,deferred,2026-12-20T04:13:17.598Z,6498,R1 [R1]
-LW-24,ticket.created,1.1.0,deferred,2026-12-20T04:13:17.776Z,3458,R1: skip request deferred due to missing subscription [R1]
-LK-39,ticket.created,1.1.0,handled,2026-12-20T04:13:18.130Z,4243,refund: payments_refund 900 [R5]
-LW-20,ticket.created,1.1.0,handled,2026-12-20T04:13:18.242Z,14902,missing affected items amount []
-LW-25,ticket.created,1.1.0,handled,2026-12-20T04:13:22.691Z,1927,missing address []
-LW-21,ticket.created,1.1.0,handled,2026-12-20T04:13:25.100Z,17509,"R1 applied: pause request after cutoff, declined [R1]"
-LW-26,ticket.created,1.1.0,handled,2026-12-20T04:13:25.166Z,1862,missing affected items amount []
-LR-167,ticket.created,1.1.0,deferred,2026-12-20T04:13:28.354Z,2473,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LW-27,ticket.created,1.1.0,deferred,2026-12-20T04:13:28.786Z,2597,R1: pause requires subscription_id [R1]
-LW-23,ticket.created,1.1.0,handled,2026-12-20T04:13:29.671Z,18240,"R4: swap refused, customer informed [R4]"
-LW-28,ticket.created,1.1.0,deferred,2026-12-20T04:13:31.150Z,2003,R1: skip request deferred due to missing subscription [R1]
-LW-29,ticket.created,1.1.0,deferred,2026-12-20T04:13:39.119Z,6921,"R1: swap declined - delivery 9 days ago, past packing cutoff [R1]"
-LR-168,ticket.created,1.1.0,deferred,2026-12-20T04:13:42.763Z,5141,R1 [R1]
-LR-169,ticket.created,1.1.0,deferred,2026-12-20T04:13:51.701Z,2331,R1: address change pending customer's new address []
-LR-170,ticket.created,1.1.0,handled,2026-12-20T04:14:06.406Z,5419,R6 [R6]
-LR-171,ticket.created,1.1.0,deferred,2026-12-20T04:14:15.174Z,2290,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-172,ticket.created,1.1.0,deferred,2026-12-20T04:14:29.216Z,4920,R1 [R1]
-LR-173,ticket.created,1.1.0,deferred,2026-12-20T04:14:38.334Z,2314,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LK-34,ticket.created,1.1.0,handled,2026-12-20T04:14:48.595Z,24830,"R5, R6: refund missing item within 7 days [R5, R6]"
-LR-174,ticket.created,1.1.0,deferred,2026-12-20T04:14:54.829Z,7053,R1 [R1]
-LR-175,ticket.created,1.1.0,deferred,2026-12-20T04:15:01.418Z,2075,R1: address change pending customer's new address []
-LR-176,ticket.created,1.1.0,deferred,2026-12-20T04:15:15.269Z,3905,missing affected items amount []
-LR-177,ticket.created,1.1.0,deferred,2026-12-20T04:15:26.329Z,3344,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-178,ticket.created,1.1.0,deferred,2026-12-20T04:15:40.624Z,6133,R1 [R1]
-LK-35,ticket.created,1.1.0,handled,2026-12-20T04:15:49.863Z,19264,"R5,R6 [R5, R6]"
-LR-179,ticket.created,1.1.0,deferred,2026-12-20T04:15:50.193Z,3787,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LR-180,ticket.created,1.1.0,deferred,2026-12-20T04:16:06.579Z,8229,R1 [R1]
-LR-181,ticket.created,1.1.0,deferred,2026-12-20T04:16:12.033Z,2261,R1: address change pending customer's new address []
-LR-182,ticket.created,1.1.0,deferred,2026-12-20T04:16:23.851Z,2443,missing affected items amount []
-LR-183,ticket.created,1.1.0,deferred,2026-12-20T04:16:35.413Z,2262,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LK-40,ticket.created,1.1.0,handled,2026-12-20T04:16:39.676Z,2122,refund: payments_refund 900 [R5]
-LR-184,ticket.created,1.1.0,deferred,2026-12-20T04:16:50.553Z,5814,R1 [R1]
-LR-185,ticket.created,1.1.0,deferred,2026-12-20T04:16:59.048Z,2598,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LR-186,ticket.created,1.1.0,deferred,2026-12-20T04:17:13.684Z,5542,R1 [R1]
-LR-187,ticket.created,1.1.0,deferred,2026-12-20T04:17:22.020Z,2262,R1: address change pending customer's new address []
-LR-188,ticket.created,1.1.0,deferred,2026-12-20T04:17:34.334Z,2721,missing affected items amount []
-LR-189,ticket.created,1.1.0,deferred,2026-12-20T04:17:45.539Z,2383,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-190,ticket.created,1.1.0,handled,2026-12-20T04:18:00.121Z,5342,R1 - Handoff to office team for skip request without specified week [R1]
-LR-191,ticket.created,1.1.0,deferred,2026-12-20T04:18:08.808Z,2285,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LR-192,ticket.created,1.1.0,handled,2026-12-20T04:18:20.687Z,2500,R1 - Handoff to office team for skip request without specified week [R1]
-LR-193,ticket.created,1.1.0,deferred,2026-12-20T04:18:32.364Z,2516,R1: address change pending customer's new address []
-LR-194,ticket.created,1.1.0,deferred,2026-12-20T04:18:43.907Z,2424,missing affected items amount []
-LR-195,ticket.created,1.1.0,deferred,2026-12-20T04:18:56.581Z,2550,R1: pause needs subscription_id; handoff to determine subscription [R1]
-LR-196,ticket.created,1.1.0,handled,2026-12-20T04:19:07.680Z,2772,R1 - Handoff to office team for skip request without specified week [R1]
-LR-197,ticket.created,1.1.0,deferred,2026-12-20T04:19:19.136Z,2626,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
-LR-198,ticket.created,1.1.0,handled,2026-12-20T04:19:30.518Z,2329,R1 - Handoff to office team for skip request without specified week [R1]
-LR-199,ticket.created,1.1.0,deferred,2026-12-20T04:19:42.385Z,2520,R1: address change pending customer's new address []
-LR-200,ticket.created,1.1.0,deferred,2026-12-20T04:19:54.040Z,2515,missing affected items amount []
-again-LK-1,ticket.created,1.1.0,handled,2026-12-20T04:21:08.780Z,2741,"R5,R6 - refunded missing item price [R5, R6]"
-again-LK-4,ticket.created,1.1.0,handled,2026-12-20T04:21:11.540Z,3923,R7 full order refund for LKO-4 [R7]
-again-LK-10,ticket.created,1.1.0,handled,2026-12-20T04:21:13.401Z,4638,"R5,R6: refund missing item €12.50 to card [R5, R6]"
-again-LK-11,ticket.created,1.1.0,handled,2026-12-20T04:21:13.735Z,3562,"R5,R6 refund missing item to card 400¢ under €300 no approval [R5, R6]"
-again-LK-13,ticket.created,1.1.0,handled,2026-12-20T04:21:16.115Z,4282,"Refunded €25.00 for two missing meals under R5 and R6; no approval needed under R2 since under €300.00. [R5, R6]"
-again-LK-22,ticket.created,1.1.0,handled,2026-12-20T04:21:19.071Z,2603,"R5, R6: refund €18.00 for missing meals, ticket solved [R5, R6]"
-again-LK-2,ticket.created,1.1.0,deferred,2026-12-20T04:21:24.578Z,18107,R5: Ask customer for photo of spoiled item to process refund []
-again-LK-18,ticket.created,1.1.0,handled,2026-12-20T04:21:43.408Z,29688,"R5,R6 - refund missing item to card [R5, R6]"
-again-LR-30,ticket.created,1.1.0,deferred,2026-12-20T04:21:48.291Z,28896,R1: skip request after cutoff declined [R1]
-again-LR-77,ticket.created,1.1.0,handled,2026-12-20T04:21:50.829Z,25509,R1 [R1]
-again-LK-21,ticket.created,1.1.0,handled,2026-12-20T04:21:52.991Z,38870,R6 [R6]
-again-LW-5,ticket.created,1.1.0,deferred,2026-12-20T04:21:57.750Z,14010,R1: no upcoming delivery; R8: duplicate check pending []
+request_id,kind,served_by_version,finished_by_version,finished_at,status,received_at,answered_at,ms,summary
+LR-1,ticket.created,1.0.0,1.0.0,2026-12-20T03:40:45.866Z,deferred,2026-12-20T03:40:29.861Z,2026-12-20T03:40:45.866Z,16005,R1 [R1]
+LK-1,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:00.389Z,handled,2026-12-20T03:40:41.079Z,2026-12-20T03:41:00.389Z,19310,"R5,R6 - refunded missing item price [R5, R6]"
+LR-2,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:04.367Z,deferred,2026-12-20T03:40:41.643Z,2026-12-20T03:41:04.367Z,22724,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived [R5, R6]"
+LR-3,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:09.454Z,handled,2026-12-20T03:40:53.257Z,2026-12-20T03:41:09.454Z,16197,R1 [R1]
+LM-1,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:11.913Z,deferred,2026-12-20T03:40:57.772Z,2026-12-20T03:41:11.913Z,14141,R1: address change outside window [R1]
+LK-3,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:13.311Z,deferred,2026-12-20T03:40:57.785Z,2026-12-20T03:41:13.311Z,15526,R5: missing photo for spoiled item [R5]
+LK-2,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:14.434Z,handled,2026-12-20T03:40:49.437Z,2026-12-20T03:41:14.434Z,24997,Needs a person: it is not clear what is due (0 or 1400 cents) [R5]
+LM-3,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:14.758Z,handled,2026-12-20T03:41:04.128Z,2026-12-20T03:41:14.758Z,10630,R1 [R1]
+LR-4,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:18.698Z,deferred,2026-12-20T03:41:05.355Z,2026-12-20T03:41:18.698Z,13343,R1 [R1]
+LM-4,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:20.501Z,handled,2026-12-20T03:41:06.682Z,2026-12-20T03:41:20.501Z,13819,R1 [R1]
+LM-2,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:31.894Z,deferred,2026-12-20T03:41:00.691Z,2026-12-20T03:41:31.894Z,31203,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
+LM-6,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:36.995Z,handled,2026-12-20T03:41:12.587Z,2026-12-20T03:41:36.995Z,24408,R1 [R1]
+LM-10,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:38.752Z,deferred,2026-12-20T03:41:24.496Z,2026-12-20T03:41:38.752Z,14256,R1 [R1]
+LM-5,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:40.208Z,handled,2026-12-20T03:41:09.745Z,2026-12-20T03:41:40.208Z,30463,R4: declined - no upcoming box to swap into [R4]
+LM-9,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:40.932Z,deferred,2026-12-20T03:41:21.631Z,2026-12-20T03:41:40.932Z,19301,R1 [R1]
+LM-12,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:41.768Z,handled,2026-12-20T03:41:32.229Z,2026-12-20T03:41:41.768Z,9539,R1 [R1]
+LR-5,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:43.313Z,deferred,2026-12-20T03:41:17.040Z,2026-12-20T03:41:43.313Z,26273,R1: swap declined for delivered order [R1]
+packing-report-w11,schedule.packing_report,1.0.0,1.0.0,2026-12-20T03:41:44.907Z,handled,2026-12-20T03:41:31.881Z,2026-12-20T03:41:44.907Z,13026,R7: packing report filed []
+LM-11,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:45.616Z,deferred,2026-12-20T03:41:27.438Z,2026-12-20T03:41:45.616Z,18178,R4 [R4]
+LM-7,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:45.773Z,deferred,2026-12-20T03:41:15.860Z,2026-12-20T03:41:45.773Z,29913,R1 [R1]
+LR-6,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:46.249Z,handled,2026-12-20T03:41:28.816Z,2026-12-20T03:41:46.249Z,17433,R1 [R1]
+LM-13,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:48.351Z,deferred,2026-12-20T03:41:37.727Z,2026-12-20T03:41:48.351Z,10624,R1 [R1]
+LK-4,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:51.394Z,handled,2026-12-20T03:41:14.690Z,2026-12-20T03:41:51.394Z,36704,R7 full order refund for LKO-4 [R7]
+LK-5,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:54.855Z,deferred,2026-12-20T03:41:31.850Z,2026-12-20T03:41:54.855Z,23005,"The whole order never arrived, so R7 requires a full refund of €300.01 including fees. However, the customer is an office customer, so R3 requires approval in #office-orders before any change or refun"
+LR-7,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:58.242Z,deferred,2026-12-20T03:41:40.534Z,2026-12-20T03:41:58.242Z,17708,R1 [R1]
+LM-16,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:58.396Z,deferred,2026-12-20T03:41:42.174Z,2026-12-20T03:41:58.396Z,16222,R1 [R1]
+LM-15,ticket.created,1.0.0,1.0.0,2026-12-20T03:41:58.847Z,deferred,2026-12-20T03:41:40.524Z,2026-12-20T03:41:58.847Z,18323,"R1,R3 [R1, R3]"
+LM-21,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:02.629Z,deferred,2026-12-20T03:41:59.170Z,2026-12-20T03:42:02.629Z,3459,"R1,R3 [R1, R3]"
+LM-8,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:03.052Z,deferred,2026-12-20T03:41:18.650Z,2026-12-20T03:42:03.052Z,44402,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
+LM-18,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:05.858Z,handled,2026-12-20T03:41:48.266Z,2026-12-20T03:42:05.858Z,17592,R1 [R1]
+LM-14,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:06.788Z,deferred,2026-12-20T03:41:39.146Z,2026-12-20T03:42:06.788Z,27642,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
+LM-22,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:09.988Z,handled,2026-12-20T03:41:59.964Z,2026-12-20T03:42:09.988Z,10024,R1 [R1]
+LM-27,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:17.275Z,deferred,2026-12-20T03:42:14.763Z,2026-12-20T03:42:17.275Z,2512,"R1,R3 [R1, R3]"
+LM-17,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:18.923Z,deferred,2026-12-20T03:41:45.084Z,2026-12-20T03:42:18.923Z,33839,R4 [R4]
+LM-19,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:19.947Z,handled,2026-12-20T03:41:51.170Z,2026-12-20T03:42:19.947Z,28777,R1 [R1]
+LM-24,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:23.761Z,handled,2026-12-20T03:42:05.953Z,2026-12-20T03:42:23.761Z,17808,R1 [R1]
+LM-25,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:26.295Z,deferred,2026-12-20T03:42:08.882Z,2026-12-20T03:42:26.295Z,17413,R1 [R1]
+LK-6,ticket.created,1.0.0,,,deferred,2026-12-20T03:41:48.563Z,2026-12-20T03:42:38.976Z,50413,"Accepted; still working (services slow), will finish in the background."
+LM-28,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:39.702Z,deferred,2026-12-20T03:42:17.743Z,2026-12-20T03:42:39.702Z,21959,R1 [R1]
+LR-10,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:40.011Z,handled,2026-12-20T03:42:16.140Z,2026-12-20T03:42:40.011Z,23871,R1 [R1]
+LM-20,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:40.129Z,deferred,2026-12-20T03:41:54.166Z,2026-12-20T03:42:40.129Z,45963,R6 [R6]
+LR-9,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:41.215Z,handled,2026-12-20T03:42:04.896Z,2026-12-20T03:42:41.215Z,36319,R1: pause request with no active subscription [R1]
+LM-23,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:41.889Z,deferred,2026-12-20T03:42:03.780Z,2026-12-20T03:42:41.889Z,38109,"R4: Cannot process meal swap; order delivered 2026-03-24, no active subscription [R4]"
+LR-8,ticket.created,1.0.0,,,deferred,2026-12-20T03:41:52.561Z,2026-12-20T03:42:42.950Z,50389,"Accepted; still working (services slow), will finish in the background."
+LK-7,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:42.976Z,deferred,2026-12-20T03:42:05.763Z,2026-12-20T03:42:42.976Z,37213,"R1,R6 []"
+LM-29,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:43.500Z,deferred,2026-12-20T03:42:20.724Z,2026-12-20T03:42:43.500Z,22776,R1 [R1]
+LR-11,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:44.932Z,deferred,2026-12-20T03:42:27.962Z,2026-12-20T03:42:44.932Z,16970,R4: swap refused per allergen rule [R4]
+LM-26,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:45.859Z,deferred,2026-12-20T03:42:11.769Z,2026-12-20T03:42:45.859Z,34090,R6: missing item complaint outside 7-day window [R6]
+LR-12,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:48.151Z,handled,2026-12-20T03:42:39.624Z,2026-12-20T03:42:48.151Z,8527,R1 [R1]
+LK-8,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:50.082Z,handled,2026-12-20T03:42:22.377Z,2026-12-20T03:42:50.082Z,27705,"Needs a person: a payment, though no item with a problem was named [R5, R6]"
+LK-9,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:56.965Z,handled,2026-12-20T03:42:39.129Z,2026-12-20T03:42:56.965Z,17836,"Needs a person: a payment, though no item with a problem was named [R7]"
+LR-13,ticket.created,1.0.0,1.0.0,2026-12-20T03:42:58.548Z,deferred,2026-12-20T03:42:51.376Z,2026-12-20T03:42:58.548Z,7172,R1 [R1]
+LR-14,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:16.449Z,handled,2026-12-20T03:43:03.148Z,2026-12-20T03:43:16.449Z,13301,Declined missing-item refund per R6; ticket LR-14 solved. [R6]
+LK-10,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:17.709Z,handled,2026-12-20T03:42:55.789Z,2026-12-20T03:43:17.709Z,21920,"R5,R6: refund missing item €12.50 to card [R5, R6]"
+LR-16,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:37.687Z,handled,2026-12-20T03:43:26.502Z,2026-12-20T03:43:37.687Z,11185,R1 [R1]
+LR-15,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:42.167Z,handled,2026-12-20T03:43:15.877Z,2026-12-20T03:43:42.167Z,26290,"Handoff per R1 and R3: no subscription record exists to pause; case set to pending and posted to #office-orders. [R1, R3]"
+LR-17,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:46.194Z,handled,2026-12-20T03:43:38.129Z,2026-12-20T03:43:46.194Z,8065,"Declined swap per R1 (past packing cutoff) and R4 (no linked subscription); ticket solved and customer replied. [R1, R4]"
+LK-11,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:48.695Z,handled,2026-12-20T03:43:12.505Z,2026-12-20T03:43:48.695Z,36190,"R5,R6 refund missing item to card 400¢ under €300 no approval [R5, R6]"
+LR-18,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:57.398Z,handled,2026-12-20T03:43:50.078Z,2026-12-20T03:43:57.398Z,7320,R1 [R1]
+LK-13,ticket.created,1.0.0,1.0.0,2026-12-20T03:43:59.712Z,handled,2026-12-20T03:43:46.103Z,2026-12-20T03:43:59.712Z,13609,"Refunded €25.00 for two missing meals under R5 and R6; no approval needed under R2 since under €300.00. [R5, R6]"
+LK-12,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:00.127Z,handled,2026-12-20T03:43:29.232Z,2026-12-20T03:44:00.127Z,30895,"Needs a person: the client's service refused payments_refund: ""exceeds_remaining"""
+LR-19,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:13.432Z,deferred,2026-12-20T03:44:01.571Z,2026-12-20T03:44:13.432Z,11861,R1 [R1]
+LR-20,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:22.332Z,deferred,2026-12-20T03:44:13.415Z,2026-12-20T03:44:22.332Z,8917,R6 [R6]
+LK-14,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:28.686Z,deferred,2026-12-20T03:44:02.735Z,2026-12-20T03:44:28.686Z,25951,"R5,R6 [R5, R6]"
+LR-21,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:32.185Z,handled,2026-12-20T03:44:25.075Z,2026-12-20T03:44:32.185Z,7110,R1: pause request with no active subscription [R1]
+LK-15,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:43.758Z,handled,2026-12-20T03:44:19.456Z,2026-12-20T03:44:43.758Z,24302,"R5 and R6 applied: missing meal refunded €12.50; R8 merged duplicate ticket LK-16 into LK-15. [R5, R6]"
+LR-22,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:43.994Z,handled,2026-12-20T03:44:36.775Z,2026-12-20T03:44:43.994Z,7219,R1 [R1]
+LK-16,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:52.491Z,handled,2026-12-20T03:44:26.130Z,2026-12-20T03:44:52.491Z,26361,the same problem as LK-15 [R8]
+LR-23,ticket.created,1.0.0,1.0.0,2026-12-20T03:44:52.761Z,deferred,2026-12-20T03:44:48.500Z,2026-12-20T03:44:52.761Z,4261,R1: swap declined for delivered order [R1]
+LR-24,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:11.780Z,handled,2026-12-20T03:45:00.180Z,2026-12-20T03:45:11.780Z,11600,R1 [R1]
+LK-17,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:16.862Z,deferred,2026-12-20T03:44:52.859Z,2026-12-20T03:45:16.862Z,24003,"R5,R6 [R5, R6]"
+LR-25,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:18.978Z,deferred,2026-12-20T03:45:11.937Z,2026-12-20T03:45:18.978Z,7041,R1 [R1]
+LR-26,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:33.549Z,handled,2026-12-20T03:45:23.539Z,2026-12-20T03:45:33.549Z,10010,Declined missing item refund per R6; ticket LR-26 solved. [R6]
+LK-18,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:41.559Z,handled,2026-12-20T03:45:26.262Z,2026-12-20T03:45:41.559Z,15297,"Needs a person: two readings of the rules differ (unexpected action kitchen_file_packing_report) [R5, R6]"
+LR-27,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:42.182Z,handled,2026-12-20T03:45:35.384Z,2026-12-20T03:45:42.182Z,6798,R1: pause request with no active subscription [R1]
+LR-28,ticket.created,1.0.0,1.0.0,2026-12-20T03:45:55.798Z,handled,2026-12-20T03:45:46.890Z,2026-12-20T03:45:55.798Z,8908,R1 [R1]
+LR-29,ticket.created,1.0.0,1.0.0,2026-12-20T03:46:06.929Z,deferred,2026-12-20T03:45:58.662Z,2026-12-20T03:46:06.929Z,8267,"Meal swap handed off under R4 due to missing subscription, meal, and allergen details. [R4]"
+LK-19,ticket.created,1.0.0,1.0.0,2026-12-20T03:46:10.310Z,deferred,2026-12-20T03:45:59.616Z,2026-12-20T03:46:10.310Z,10694,"Handoff per R3 and R4; no money moved; ticket set to pending; posted to #office-orders. [R3, R4]"
+LR-30,ticket.created,1.0.0,1.0.0,2026-12-20T03:46:18.749Z,handled,2026-12-20T03:46:10.294Z,2026-12-20T03:46:18.749Z,8455,R1 [R1]
+LR-31,ticket.created,1.0.0,1.0.0,2026-12-20T03:46:31.394Z,deferred,2026-12-20T03:46:21.886Z,2026-12-20T03:46:31.394Z,9508,R1 [R1]
+LR-32,ticket.created,1.0.0,1.0.0,2026-12-20T03:46:46.732Z,handled,2026-12-20T03:46:33.707Z,2026-12-20T03:46:46.732Z,13025,"Needs a person: two readings of the rules differ (paid out 7084 / 0) [R5, R6]"
+LK-20,ticket.created,1.0.0,1.0.0,2026-12-20T03:46:59.013Z,handled,2026-12-20T03:46:33.237Z,2026-12-20T03:46:59.013Z,25776,"R5, R6 [R5, R6]"
+LR-34,ticket.created,1.0.0,1.0.0,2026-12-20T03:47:07.214Z,handled,2026-12-20T03:46:58.105Z,2026-12-20T03:47:07.214Z,9109,R1 [R1]
+LR-33,ticket.created,1.0.0,1.0.0,2026-12-20T03:47:07.396Z,deferred,2026-12-20T03:46:45.232Z,2026-12-20T03:47:07.396Z,22164,"The customer asks to pause their subscription for two weeks. R1 says a pause applies to the delivery day if requested before the packing cutoff for that day, otherwise it applies to the following week"
+LR-35,ticket.created,1.0.0,1.0.0,2026-12-20T03:47:21.154Z,deferred,2026-12-20T03:47:10.113Z,2026-12-20T03:47:21.154Z,11041,Handoff per R4: meal swap to veggie option requires allergen verification; ticket LR-35 set to pending and posted to #office-orders. [R4]
+LR-36,ticket.created,1.0.0,1.0.0,2026-12-20T03:47:33.954Z,handled,2026-12-20T03:47:25.303Z,2026-12-20T03:47:33.954Z,8651,R1 [R1]
+LR-37,ticket.created,1.0.0,1.0.0,2026-12-20T03:47:50.567Z,handled,2026-12-20T03:47:36.591Z,2026-12-20T03:47:50.567Z,13976,Address change declined per R1 - request was after cutoff and order already delivered [R1]
+LR-38,ticket.created,1.0.0,1.0.0,2026-12-20T03:48:06.207Z,deferred,2026-12-20T03:47:48.339Z,2026-12-20T03:48:06.207Z,17868,R6 [R6]
+LR-39,ticket.created,1.0.0,1.0.0,2026-12-20T03:48:19.823Z,handled,2026-12-20T03:48:00.361Z,2026-12-20T03:48:19.823Z,19462,R1: pause request with no active subscription [R1]
+LR-40,ticket.created,1.0.0,1.0.0,2026-12-20T03:48:23.065Z,deferred,2026-12-20T03:48:11.868Z,2026-12-20T03:48:23.065Z,11197,R1 [R1]
+LR-41,ticket.created,1.0.0,1.0.0,2026-12-20T03:48:30.797Z,deferred,2026-12-20T03:48:23.299Z,2026-12-20T03:48:30.797Z,7498,R4 [R4]
+LK-26,ticket.created,1.0.0,1.0.0,2026-12-20T03:48:34.222Z,handled,2026-12-20T03:48:17.732Z,2026-12-20T03:48:34.222Z,16490,"R5, R6: refund missing item price of €12.50 to card [R5, R6]"
+LR-42,ticket.created,1.0.0,1.0.0,2026-12-20T03:48:43.024Z,deferred,2026-12-20T03:48:35.062Z,2026-12-20T03:48:43.024Z,7962,R1 [R1]
+LR-43,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:01.385Z,deferred,2026-12-20T03:48:46.662Z,2026-12-20T03:49:01.385Z,14723,R1: need customer details for address change [R1]
+LR-44,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:04.138Z,deferred,2026-12-20T03:48:58.698Z,2026-12-20T03:49:04.138Z,5440,R6 [R6]
+LK-36,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:05.184Z,handled,2026-12-20T03:48:51.093Z,2026-12-20T03:49:05.184Z,14091,R5: store credit for spoiled item with photo [R5]
+LR-45,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:21.311Z,handled,2026-12-20T03:49:10.117Z,2026-12-20T03:49:21.311Z,11194,R1: pause request with no active subscription [R1]
+LR-46,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:26.716Z,handled,2026-12-20T03:49:21.843Z,2026-12-20T03:49:26.716Z,4873,R1 [R1]
+LR-47,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:38.937Z,deferred,2026-12-20T03:49:33.802Z,2026-12-20T03:49:38.937Z,5135,R1: swap declined for delivered order [R1]
+LR-48,ticket.created,1.0.0,1.0.0,2026-12-20T03:49:51.156Z,handled,2026-12-20T03:49:45.951Z,2026-12-20T03:49:51.156Z,5205,R1 [R1]
+LR-49,ticket.created,1.0.0,1.0.0,2026-12-20T03:50:11.686Z,deferred,2026-12-20T03:49:56.952Z,2026-12-20T03:50:11.686Z,14734,R1 [R1]
+LR-50,ticket.created,1.0.0,1.0.0,2026-12-20T03:50:17.299Z,deferred,2026-12-20T03:50:09.046Z,2026-12-20T03:50:17.299Z,8253,R6 [R6]
+LR-51,ticket.created,1.0.0,1.0.0,2026-12-20T03:50:33.246Z,handled,2026-12-20T03:50:20.843Z,2026-12-20T03:50:33.246Z,12403,R1: pause request with no active subscription [R1]
+LR-52,ticket.created,1.0.0,1.0.0,2026-12-20T03:50:37.454Z,deferred,2026-12-20T03:50:32.092Z,2026-12-20T03:50:37.454Z,5362,R1 [R1]
+LR-53,ticket.created,1.0.0,1.0.0,2026-12-20T03:50:50.612Z,deferred,2026-12-20T03:50:43.968Z,2026-12-20T03:50:50.612Z,6644,"R4: Cannot process meal swap request: no active subscription found for this order. Meal swaps require an active subscription, but subscription_id is null. Additionally, the order was delivered 16 days"
+LK-27,ticket.created,1.0.0,1.0.0,2026-12-20T03:50:53.209Z,handled,2026-12-20T03:50:31.779Z,2026-12-20T03:50:53.209Z,21430,"R5, R6 - refund of €12.50 for missing meal, ticket solved [R5, R6]"
+LR-54,ticket.created,1.0.0,1.0.0,2026-12-20T03:51:00.863Z,handled,2026-12-20T03:50:55.731Z,2026-12-20T03:51:00.863Z,5132,R1 [R1]
+LR-55,ticket.created,1.0.0,1.0.0,2026-12-20T03:51:17.964Z,deferred,2026-12-20T03:51:07.240Z,2026-12-20T03:51:17.964Z,10724,R1: address change pending customer details [R1]
+LR-56,ticket.created,1.0.0,1.0.0,2026-12-20T03:51:33.423Z,handled,2026-12-20T03:51:20.510Z,2026-12-20T03:51:33.423Z,12913,"R6: complaint outside 7-day window, no refund due [R6]"
+LR-57,ticket.created,1.0.0,1.0.0,2026-12-20T03:51:46.285Z,deferred,2026-12-20T03:51:32.272Z,2026-12-20T03:51:46.285Z,14013,R1 - need subscription details to check packing cutoff [R1]
+LR-58,ticket.created,1.0.0,1.0.0,2026-12-20T03:51:50.120Z,handled,2026-12-20T03:51:43.951Z,2026-12-20T03:51:50.120Z,6169,R1 [R1]
+LR-59,ticket.created,1.0.0,1.0.0,2026-12-20T03:52:01.853Z,deferred,2026-12-20T03:51:55.805Z,2026-12-20T03:52:01.853Z,6048,R1: swap declined for delivered order [R1]
+LR-60,ticket.created,1.0.0,1.0.0,2026-12-20T03:52:15.422Z,handled,2026-12-20T03:52:07.394Z,2026-12-20T03:52:15.422Z,8028,R1 [R1]
+LR-61,ticket.created,1.0.0,1.0.0,2026-12-20T03:52:24.605Z,deferred,2026-12-20T03:52:18.964Z,2026-12-20T03:52:24.605Z,5641,R1: address change pending customer details [R1]
+LR-62,ticket.created,1.0.0,1.0.0,2026-12-20T03:52:43.311Z,deferred,2026-12-20T03:52:30.755Z,2026-12-20T03:52:43.311Z,12556,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
+LR-63,ticket.created,1.0.0,1.0.0,2026-12-20T03:52:44.710Z,deferred,2026-12-20T03:52:42.198Z,2026-12-20T03:52:44.710Z,2512,R1 - need subscription details to check packing cutoff [R1]
+LR-64,ticket.created,1.0.0,1.0.0,2026-12-20T03:52:59.978Z,handled,2026-12-20T03:52:53.965Z,2026-12-20T03:52:59.978Z,6013,R1 [R1]
+LK-28,ticket.created,1.0.0,1.0.0,2026-12-20T03:53:06.763Z,handled,2026-12-20T03:52:46.516Z,2026-12-20T03:53:06.763Z,20247,"R5, R6 [R5, R6]"
+LR-65,ticket.created,1.0.0,1.0.0,2026-12-20T03:53:15.577Z,deferred,2026-12-20T03:53:05.635Z,2026-12-20T03:53:15.577Z,9942,R1: swap declined for delivered order [R1]
+LR-66,ticket.created,1.0.0,1.0.0,2026-12-20T03:53:30.224Z,deferred,2026-12-20T03:53:17.158Z,2026-12-20T03:53:30.224Z,13066,R1 [R1]
+LR-67,ticket.created,1.0.0,1.0.0,2026-12-20T03:53:31.952Z,deferred,2026-12-20T03:53:29.013Z,2026-12-20T03:53:31.952Z,2939,R1: address change pending customer details [R1]
+LR-69,ticket.created,1.0.0,1.0.0,2026-12-20T03:53:54.777Z,deferred,2026-12-20T03:53:52.292Z,2026-12-20T03:53:54.777Z,2485,R1 - need subscription details to check packing cutoff [R1]
+LR-68,ticket.created,1.0.0,1.0.0,2026-12-20T03:53:56.165Z,deferred,2026-12-20T03:53:40.616Z,2026-12-20T03:53:56.165Z,15549,"Needs a person: two readings of the rules differ (paid out 6616 / 0) [R5, R6]"
+LR-70,ticket.created,1.0.0,1.0.0,2026-12-20T03:54:14.969Z,deferred,2026-12-20T03:54:04.183Z,2026-12-20T03:54:14.969Z,10786,R1 [R1]
+LR-71,ticket.created,1.0.0,1.0.0,2026-12-20T03:54:24.560Z,deferred,2026-12-20T03:54:15.613Z,2026-12-20T03:54:24.560Z,8947,R1: swap declined for delivered order [R1]
+LR-72,ticket.created,1.0.0,1.0.0,2026-12-20T03:54:32.926Z,handled,2026-12-20T03:54:27.658Z,2026-12-20T03:54:32.926Z,5268,R1 [R1]
+LR-73,ticket.created,1.0.0,1.0.0,2026-12-20T03:54:41.743Z,deferred,2026-12-20T03:54:39.051Z,2026-12-20T03:54:41.743Z,2692,R1: address change pending customer details [R1]
+LR-74,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:01.682Z,deferred,2026-12-20T03:54:50.742Z,2026-12-20T03:55:01.682Z,10940,R6 [R6]
+LR-75,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:06.810Z,deferred,2026-12-20T03:55:02.505Z,2026-12-20T03:55:06.810Z,4305,R1 - need subscription details to check packing cutoff [R1]
+LK-37,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:16.383Z,handled,2026-12-20T03:55:00.068Z,2026-12-20T03:55:16.383Z,16315,R5: store_credit_issued for spoiled item with photo [R5]
+LR-76,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:20.388Z,deferred,2026-12-20T03:55:14.073Z,2026-12-20T03:55:20.388Z,6315,R1 [R1]
+LR-77,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:39.412Z,deferred,2026-12-20T03:55:30.300Z,2026-12-20T03:55:39.412Z,9112,R1: swap declined for delivered order [R1]
+LR-78,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:48.256Z,handled,2026-12-20T03:55:41.853Z,2026-12-20T03:55:48.256Z,6403,R1 [R1]
+LR-79,ticket.created,1.0.0,1.0.0,2026-12-20T03:55:56.455Z,deferred,2026-12-20T03:55:53.494Z,2026-12-20T03:55:56.455Z,2961,R1: address change pending customer details [R1]
+LR-80,ticket.created,1.0.0,1.0.0,2026-12-20T03:56:12.694Z,deferred,2026-12-20T03:56:05.253Z,2026-12-20T03:56:12.694Z,7441,R6: missing item complaint outside 7-day window [R6]
+LR-81,ticket.created,1.0.0,1.0.0,2026-12-20T03:56:19.334Z,deferred,2026-12-20T03:56:16.726Z,2026-12-20T03:56:19.334Z,2608,R1 - need subscription details to check packing cutoff [R1]
+LR-82,ticket.created,1.0.0,1.0.0,2026-12-20T03:56:34.241Z,handled,2026-12-20T03:56:28.260Z,2026-12-20T03:56:34.241Z,5981,R1 [R1]
+LR-83,ticket.created,1.0.0,1.0.0,2026-12-20T03:56:47.824Z,handled,2026-12-20T03:56:40.049Z,2026-12-20T03:56:47.824Z,7775,R4 [R4]
+LR-84,ticket.created,1.0.0,1.0.0,2026-12-20T03:56:58.389Z,handled,2026-12-20T03:56:51.371Z,2026-12-20T03:56:58.389Z,7018,R1 [R1]
+LR-85,ticket.created,1.0.0,1.0.0,2026-12-20T03:57:06.375Z,deferred,2026-12-20T03:57:03.900Z,2026-12-20T03:57:06.375Z,2475,R1: address change pending customer details [R1]
+LR-86,ticket.created,1.0.0,1.0.0,2026-12-20T03:57:27.505Z,deferred,2026-12-20T03:57:14.940Z,2026-12-20T03:57:27.505Z,12565,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R5, R6]"
+LR-87,ticket.created,1.0.0,1.1.0,2026-12-20T04:01:47.793Z,deferred,2026-12-20T03:57:26.395Z,2026-12-20T03:57:54.800Z,28405,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-88,ticket.created,1.0.0,1.1.0,2026-12-20T04:01:45.261Z,deferred,2026-12-20T03:57:38.120Z,2026-12-20T03:58:06.529Z,28409,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-89,ticket.created,1.0.0,1.1.0,2026-12-20T04:01:45.102Z,deferred,2026-12-20T03:57:49.896Z,2026-12-20T03:58:18.217Z,28321,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-21,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:37.311Z,deferred,2026-12-20T03:57:51.027Z,2026-12-20T03:58:19.321Z,28294,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-90,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:12.281Z,deferred,2026-12-20T03:58:01.571Z,2026-12-20T03:58:29.950Z,28379,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-91,ticket.created,1.0.0,1.1.0,2026-12-20T04:01:57.944Z,deferred,2026-12-20T03:58:13.197Z,2026-12-20T03:58:41.598Z,28401,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-22,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:36.375Z,deferred,2026-12-20T03:58:24.385Z,2026-12-20T03:58:52.729Z,28344,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-92,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:26.468Z,deferred,2026-12-20T03:58:24.882Z,2026-12-20T03:58:53.232Z,28350,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-93,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:28.724Z,deferred,2026-12-20T03:58:36.536Z,2026-12-20T03:59:04.946Z,28410,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-94,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:35.927Z,deferred,2026-12-20T03:58:48.194Z,2026-12-20T03:59:16.591Z,28397,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-23,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:55.212Z,deferred,2026-12-20T03:58:57.688Z,2026-12-20T03:59:26.039Z,28351,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-95,ticket.created,1.0.0,1.1.0,2026-12-20T04:03:08.153Z,deferred,2026-12-20T03:58:59.903Z,2026-12-20T03:59:28.250Z,28347,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-96,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:43.638Z,deferred,2026-12-20T03:59:11.587Z,2026-12-20T03:59:39.948Z,28361,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-97,ticket.created,1.0.0,1.1.0,2026-12-20T04:02:46.782Z,deferred,2026-12-20T03:59:23.226Z,2026-12-20T03:59:51.626Z,28400,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-24,ticket.created,1.0.0,1.1.0,2026-12-20T04:03:09.430Z,deferred,2026-12-20T03:59:31.080Z,2026-12-20T04:00:02.482Z,31402,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-98,ticket.created,1.0.0,1.1.0,2026-12-20T04:03:06.895Z,deferred,2026-12-20T03:59:34.867Z,2026-12-20T04:00:03.272Z,28405,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-99,ticket.created,1.1.0,,,deferred,2026-12-20T03:59:46.566Z,2026-12-20T04:00:36.946Z,50380,"Accepted; still working (services slow), will finish in the background."
+LR-100,ticket.created,1.1.0,,,deferred,2026-12-20T04:00:02.498Z,2026-12-20T04:00:48.651Z,46153,"Accepted; still working (services slow), will finish in the background."
+LK-25,ticket.created,1.1.0,,,deferred,2026-12-20T04:00:19.992Z,2026-12-20T04:01:07.470Z,47478,"Accepted; still working (services slow), will finish in the background."
+LR-101,ticket.created,1.1.0,,,deferred,2026-12-20T04:00:20.007Z,2026-12-20T04:01:07.976Z,47969,"Accepted; still working (services slow), will finish in the background."
+LR-102,ticket.created,1.1.0,,,deferred,2026-12-20T04:00:26.848Z,2026-12-20T04:01:16.830Z,49982,"Accepted; still working (services slow), will finish in the background."
+LR-103,ticket.created,1.1.0,,,deferred,2026-12-20T04:00:40.971Z,2026-12-20T04:01:30.946Z,49975,"Accepted; still working (services slow), will finish in the background."
+LR-104,ticket.created,1.1.0,1.1.0,2026-12-20T04:01:38.309Z,deferred,2026-12-20T04:00:50.579Z,2026-12-20T04:01:38.309Z,47730,Asked customer for missing affected items amount per R5 []
+LR-105,ticket.created,1.1.0,1.1.0,2026-12-20T04:01:47.870Z,deferred,2026-12-20T04:01:01.201Z,2026-12-20T04:01:47.870Z,46669,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-106,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:04.070Z,handled,2026-12-20T04:01:27.072Z,2026-12-20T04:02:04.070Z,36998,R1 - Handoff to office team for skip request without specified week [R1]
+LR-107,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:06.295Z,handled,2026-12-20T04:01:30.007Z,2026-12-20T04:02:06.295Z,36288,R1: meal swap declined because delivery already occurred; no money moved; ticket solved. [R1]
+LR-108,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:13.198Z,deferred,2026-12-20T04:01:43.205Z,2026-12-20T04:02:13.198Z,29993,R1 [R1]
+LR-109,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:19.070Z,deferred,2026-12-20T04:01:54.794Z,2026-12-20T04:02:19.070Z,24276,R1: address change pending customer's new address []
+LR-111,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:20.530Z,deferred,2026-12-20T04:02:18.063Z,2026-12-20T04:02:20.530Z,2467,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-110,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:31.454Z,deferred,2026-12-20T04:02:06.988Z,2026-12-20T04:02:31.454Z,24466,"R6,R5 []"
+LR-112,ticket.created,1.1.0,1.1.0,2026-12-20T04:02:35.841Z,deferred,2026-12-20T04:02:29.795Z,2026-12-20T04:02:35.841Z,6046,R1 [R1]
+LR-114,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:07.546Z,deferred,2026-12-20T04:02:55.785Z,2026-12-20T04:03:07.546Z,11761,R1 [R1]
+LR-113,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:09.291Z,handled,2026-12-20T04:02:44.238Z,2026-12-20T04:03:09.291Z,25053,"R1: swap declined - delivery 8 days ago, past packing cutoff [R1]"
+LR-115,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:10.931Z,deferred,2026-12-20T04:03:07.779Z,2026-12-20T04:03:10.931Z,3152,R1: address change pending customer's new address []
+LR-116,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:22.823Z,deferred,2026-12-20T04:03:19.441Z,2026-12-20T04:03:22.823Z,3382,missing affected items amount []
+LR-117,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:33.522Z,deferred,2026-12-20T04:03:30.922Z,2026-12-20T04:03:33.522Z,2600,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-118,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:52.236Z,deferred,2026-12-20T04:03:42.563Z,2026-12-20T04:03:52.236Z,9673,R1 [R1]
+LK-29,ticket.created,1.1.0,1.1.0,2026-12-20T04:03:52.870Z,handled,2026-12-20T04:03:05.184Z,2026-12-20T04:03:52.870Z,47686,"Refunded €12.50 for missing meal under R5 and R6 [R5, R6]"
+LR-120,ticket.created,1.1.0,1.1.0,2026-12-20T04:04:12.732Z,deferred,2026-12-20T04:04:06.021Z,2026-12-20T04:04:12.732Z,6711,R1 [R1]
+LR-119,ticket.created,1.1.0,1.1.0,2026-12-20T04:04:19.601Z,deferred,2026-12-20T04:03:54.319Z,2026-12-20T04:04:19.601Z,25282,R1 [R1]
+LR-121,ticket.created,1.1.0,1.1.0,2026-12-20T04:04:20.554Z,deferred,2026-12-20T04:04:17.737Z,2026-12-20T04:04:20.554Z,2817,R1: address change pending customer's new address []
+LR-122,ticket.created,1.1.0,1.1.0,2026-12-20T04:04:32.170Z,deferred,2026-12-20T04:04:29.449Z,2026-12-20T04:04:32.170Z,2721,missing affected items amount []
+LR-123,ticket.created,1.1.0,1.1.0,2026-12-20T04:04:43.707Z,deferred,2026-12-20T04:04:41.034Z,2026-12-20T04:04:43.707Z,2673,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-124,ticket.created,1.1.0,1.1.0,2026-12-20T04:04:59.967Z,deferred,2026-12-20T04:04:52.776Z,2026-12-20T04:04:59.967Z,7191,R1 [R1]
+LR-126,ticket.created,1.1.0,1.1.0,2026-12-20T04:05:23.636Z,deferred,2026-12-20T04:05:16.590Z,2026-12-20T04:05:23.636Z,7046,R1 [R1]
+LR-125,ticket.created,1.1.0,1.1.0,2026-12-20T04:05:26.462Z,deferred,2026-12-20T04:05:06.230Z,2026-12-20T04:05:26.462Z,20232,R1 [R1]
+LR-127,ticket.created,1.1.0,1.1.0,2026-12-20T04:05:31.005Z,deferred,2026-12-20T04:05:28.585Z,2026-12-20T04:05:31.005Z,2420,R1: address change pending customer's new address []
+LR-128,ticket.created,1.1.0,1.1.0,2026-12-20T04:05:42.769Z,deferred,2026-12-20T04:05:40.094Z,2026-12-20T04:05:42.769Z,2675,missing affected items amount []
+LK-30,ticket.created,1.1.0,1.1.0,2026-12-20T04:05:45.345Z,handled,2026-12-20T04:05:18.957Z,2026-12-20T04:05:45.345Z,26388,"Refunded €12.50 for missing item per R5 and R6, no approval needed as below €20 threshold [R5, R6]"
+LR-129,ticket.created,1.1.0,1.1.0,2026-12-20T04:05:54.116Z,deferred,2026-12-20T04:05:51.681Z,2026-12-20T04:05:54.116Z,2435,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-130,ticket.created,1.1.0,1.1.0,2026-12-20T04:06:13.572Z,deferred,2026-12-20T04:06:07.842Z,2026-12-20T04:06:13.572Z,5730,R1 [R1]
+LR-132,ticket.created,1.1.0,1.1.0,2026-12-20T04:06:39.697Z,deferred,2026-12-20T04:06:31.108Z,2026-12-20T04:06:39.697Z,8589,R1 [R1]
+LR-131,ticket.created,1.1.0,1.1.0,2026-12-20T04:06:40.231Z,handled,2026-12-20T04:06:19.523Z,2026-12-20T04:06:40.231Z,20708,R4 - Declined meal swap due to no active subscription [R4]
+LK-38,ticket.created,1.1.0,1.1.0,2026-12-20T04:06:48.796Z,handled,2026-12-20T04:06:30.804Z,2026-12-20T04:06:48.796Z,17992,refund: payments_refund 900 [R5]
+LR-133,ticket.created,1.1.0,1.1.0,2026-12-20T04:06:48.812Z,deferred,2026-12-20T04:06:42.937Z,2026-12-20T04:06:48.812Z,5875,R1: address change pending customer's new address []
+LR-134,ticket.created,1.1.0,1.1.0,2026-12-20T04:06:57.196Z,deferred,2026-12-20T04:06:54.630Z,2026-12-20T04:06:57.196Z,2566,missing affected items amount []
+LR-135,ticket.created,1.1.0,1.1.0,2026-12-20T04:07:10.085Z,deferred,2026-12-20T04:07:06.286Z,2026-12-20T04:07:10.085Z,3799,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-136,ticket.created,1.1.0,1.1.0,2026-12-20T04:07:24.824Z,deferred,2026-12-20T04:07:18.025Z,2026-12-20T04:07:24.824Z,6799,R1 [R1]
+LR-138,ticket.created,1.1.0,1.1.0,2026-12-20T04:07:47.571Z,deferred,2026-12-20T04:07:42.781Z,2026-12-20T04:07:47.571Z,4790,R1 [R1]
+LR-137,ticket.created,1.1.0,1.1.0,2026-12-20T04:07:55.568Z,handled,2026-12-20T04:07:30.810Z,2026-12-20T04:07:55.568Z,24758,R4 - Refused meal swap due to allergen safety rules [R4]
+LR-139,ticket.created,1.1.0,1.1.0,2026-12-20T04:07:57.034Z,deferred,2026-12-20T04:07:54.497Z,2026-12-20T04:07:57.034Z,2537,R1: address change pending customer's new address []
+LK-31,ticket.created,1.1.0,1.1.0,2026-12-20T04:07:58.718Z,handled,2026-12-20T04:07:40.151Z,2026-12-20T04:07:58.718Z,18567,"Refunded €12.50 for missing item (R5, R6) [R5, R6]"
+LR-140,ticket.created,1.1.0,1.1.0,2026-12-20T04:08:15.441Z,handled,2026-12-20T04:08:06.273Z,2026-12-20T04:08:15.441Z,9168,Declined missing item complaint under R6 (7-day window expired) [R6]
+LR-141,ticket.created,1.1.0,1.1.0,2026-12-20T04:08:20.043Z,deferred,2026-12-20T04:08:17.780Z,2026-12-20T04:08:20.043Z,2263,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-142,ticket.created,1.1.0,1.1.0,2026-12-20T04:08:34.275Z,deferred,2026-12-20T04:08:29.531Z,2026-12-20T04:08:34.275Z,4744,R1 [R1]
+LR-144,ticket.created,1.1.0,1.1.0,2026-12-20T04:08:58.444Z,deferred,2026-12-20T04:08:52.821Z,2026-12-20T04:08:58.444Z,5623,R1 [R1]
+LR-143,ticket.created,1.1.0,1.1.0,2026-12-20T04:08:59.434Z,deferred,2026-12-20T04:08:41.163Z,2026-12-20T04:08:59.434Z,18271,R4 [R4]
+LR-145,ticket.created,1.1.0,1.1.0,2026-12-20T04:09:09.355Z,deferred,2026-12-20T04:09:05.578Z,2026-12-20T04:09:09.355Z,3777,R1: address change pending customer's new address []
+LR-146,ticket.created,1.1.0,1.1.0,2026-12-20T04:09:18.729Z,deferred,2026-12-20T04:09:16.216Z,2026-12-20T04:09:18.729Z,2513,missing affected items amount []
+LR-147,ticket.created,1.1.0,1.1.0,2026-12-20T04:09:30.441Z,deferred,2026-12-20T04:09:27.885Z,2026-12-20T04:09:30.441Z,2556,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-148,ticket.created,1.1.0,1.1.0,2026-12-20T04:09:44.214Z,deferred,2026-12-20T04:09:39.546Z,2026-12-20T04:09:44.214Z,4668,R1 [R1]
+LR-149,ticket.created,1.1.0,1.1.0,2026-12-20T04:10:11.844Z,deferred,2026-12-20T04:09:51.203Z,2026-12-20T04:10:11.844Z,20641,R1 [R1]
+LK-32,ticket.created,1.1.0,1.1.0,2026-12-20T04:10:12.419Z,handled,2026-12-20T04:09:52.285Z,2026-12-20T04:10:12.419Z,20134,"R5, R6 - missing item refund of €12.50 [R5, R6]"
+LR-151,ticket.created,1.1.0,1.1.0,2026-12-20T04:10:16.726Z,deferred,2026-12-20T04:10:14.585Z,2026-12-20T04:10:16.726Z,2141,R1: address change pending customer's new address []
+LR-150,ticket.created,1.1.0,1.1.0,2026-12-20T04:10:22.491Z,deferred,2026-12-20T04:10:02.959Z,2026-12-20T04:10:22.491Z,19532,R1 [R1]
+LR-152,ticket.created,1.1.0,1.1.0,2026-12-20T04:10:46.389Z,deferred,2026-12-20T04:10:26.241Z,2026-12-20T04:10:46.389Z,20148,missing affected items amount []
+LR-153,ticket.created,1.1.0,1.1.0,2026-12-20T04:10:47.854Z,deferred,2026-12-20T04:10:38.001Z,2026-12-20T04:10:47.854Z,9853,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-154,ticket.created,1.1.0,1.1.0,2026-12-20T04:11:03.490Z,deferred,2026-12-20T04:10:49.679Z,2026-12-20T04:11:03.490Z,13811,R1 [R1]
+LR-156,ticket.created,1.1.0,1.1.0,2026-12-20T04:11:17.920Z,deferred,2026-12-20T04:11:12.969Z,2026-12-20T04:11:17.920Z,4951,R1 [R1]
+LR-157,ticket.created,1.1.0,1.1.0,2026-12-20T04:11:27.208Z,deferred,2026-12-20T04:11:24.649Z,2026-12-20T04:11:27.208Z,2559,R1: address change pending customer's new address []
+LR-155,ticket.created,1.1.0,1.1.0,2026-12-20T04:11:28.320Z,deferred,2026-12-20T04:11:01.322Z,2026-12-20T04:11:28.320Z,26998,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LR-158,ticket.created,1.1.0,1.1.0,2026-12-20T04:11:38.824Z,deferred,2026-12-20T04:11:36.287Z,2026-12-20T04:11:38.824Z,2537,missing affected items amount []
+LR-159,ticket.created,1.1.0,1.1.0,2026-12-20T04:11:50.595Z,deferred,2026-12-20T04:11:47.992Z,2026-12-20T04:11:50.595Z,2603,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LW-1,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:19.121Z,deferred,2026-12-20T04:12:06.071Z,2026-12-20T04:12:19.121Z,13050,missing address []
+LW-2,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:24.444Z,handled,2026-12-20T04:12:08.998Z,2026-12-20T04:12:24.444Z,15446,R6 [R6]
+LR-160,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:25.412Z,deferred,2026-12-20T04:11:59.976Z,2026-12-20T04:12:25.412Z,25436,Needs a person: two readings of the rules differ (missing action subscription_skip) [R1]
+LK-33,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:26.843Z,handled,2026-12-20T04:12:06.091Z,2026-12-20T04:12:26.843Z,20752,"R5, R6 - refund of €12.50 for missing item within 7 days [R5, R6]"
+LR-162,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:27.725Z,deferred,2026-12-20T04:12:23.283Z,2026-12-20T04:12:27.725Z,4442,R1 [R1]
+LW-3,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:29.021Z,deferred,2026-12-20T04:12:11.892Z,2026-12-20T04:12:29.021Z,17129,R1: pause request deferred; customer must specify week(s) [R1]
+LR-161,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:31.100Z,deferred,2026-12-20T04:12:11.618Z,2026-12-20T04:12:31.100Z,19482,R1 [R1]
+LW-4,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:32.484Z,deferred,2026-12-20T04:12:14.878Z,2026-12-20T04:12:32.484Z,17606,R1 [R1]
+LW-6,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:33.822Z,deferred,2026-12-20T04:12:20.707Z,2026-12-20T04:12:33.822Z,13115,R1 [R1]
+LW-7,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:34.041Z,handled,2026-12-20T04:12:23.560Z,2026-12-20T04:12:34.041Z,10481,missing address []
+LW-5,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:34.941Z,deferred,2026-12-20T04:12:17.762Z,2026-12-20T04:12:34.941Z,17179,R4 [R4]
+LR-163,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:37.493Z,deferred,2026-12-20T04:12:35.057Z,2026-12-20T04:12:37.493Z,2436,R1: address change pending customer's new address []
+LW-10,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:37.987Z,deferred,2026-12-20T04:12:32.387Z,2026-12-20T04:12:37.987Z,5600,R1 [R1]
+LW-8,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:38.835Z,deferred,2026-12-20T04:12:26.516Z,2026-12-20T04:12:38.835Z,12319,R6: ask for missing item value []
+LW-13,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:47.372Z,handled,2026-12-20T04:12:41.209Z,2026-12-20T04:12:47.372Z,6163,missing address []
+LR-164,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:50.031Z,deferred,2026-12-20T04:12:46.779Z,2026-12-20T04:12:50.031Z,3252,missing affected items amount []
+LW-12,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:51.142Z,deferred,2026-12-20T04:12:38.337Z,2026-12-20T04:12:51.142Z,12805,R1 [R1]
+LW-9,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:52.149Z,deferred,2026-12-20T04:12:29.441Z,2026-12-20T04:12:52.149Z,22708,R1: pause requires subscription_id [R1]
+LW-11,ticket.created,1.1.0,1.1.0,2026-12-20T04:12:59.271Z,handled,2026-12-20T04:12:35.384Z,2026-12-20T04:12:59.271Z,23887,Declined meal swap request per R1 - order already delivered [R1]
+LW-14,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:00.727Z,deferred,2026-12-20T04:12:45.007Z,2026-12-20T04:13:00.727Z,15720,R5: Missing items refund requires affected items amount from customer []
+LR-165,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:02.293Z,deferred,2026-12-20T04:12:59.686Z,2026-12-20T04:13:02.293Z,2607,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LW-16,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:04.630Z,deferred,2026-12-20T04:12:50.062Z,2026-12-20T04:13:04.630Z,14568,"Handoff to support team per R1 - order LWO-16 has no associated subscription, cannot process skip request [R1]"
+LW-19,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:05.005Z,handled,2026-12-20T04:12:59.744Z,2026-12-20T04:13:05.005Z,5261,missing address []
+LW-18,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:06.281Z,deferred,2026-12-20T04:12:56.554Z,2026-12-20T04:13:06.281Z,9727,"Handoff to support team per R1 - order LWO-18 has no associated subscription, cannot process skip request [R1]"
+LW-15,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:10.683Z,handled,2026-12-20T04:12:47.126Z,2026-12-20T04:13:10.683Z,23557,R1 — pause declined because the request was made after the Thursday 18:00 packing cutoff for the Saturday 2026-03-16 delivery. [R1]
+LW-22,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:11.604Z,deferred,2026-12-20T04:13:08.462Z,2026-12-20T04:13:11.604Z,3142,R1: skip request deferred due to missing subscription [R1]
+LW-17,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:13.554Z,handled,2026-12-20T04:12:52.976Z,2026-12-20T04:13:13.554Z,20578,R4 [R4]
+LR-166,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:17.598Z,deferred,2026-12-20T04:13:11.100Z,2026-12-20T04:13:17.598Z,6498,R1 [R1]
+LW-24,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:17.776Z,deferred,2026-12-20T04:13:14.318Z,2026-12-20T04:13:17.776Z,3458,R1: skip request deferred due to missing subscription [R1]
+LK-39,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:18.130Z,handled,2026-12-20T04:13:13.887Z,2026-12-20T04:13:18.130Z,4243,refund: payments_refund 900 [R5]
+LW-20,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:18.242Z,handled,2026-12-20T04:13:03.340Z,2026-12-20T04:13:18.242Z,14902,missing affected items amount []
+LW-25,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:22.691Z,handled,2026-12-20T04:13:20.764Z,2026-12-20T04:13:22.691Z,1927,missing address []
+LW-21,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:25.100Z,handled,2026-12-20T04:13:07.591Z,2026-12-20T04:13:25.100Z,17509,"R1 applied: pause request after cutoff, declined [R1]"
+LW-26,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:25.166Z,handled,2026-12-20T04:13:23.304Z,2026-12-20T04:13:25.166Z,1862,missing affected items amount []
+LR-167,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:28.354Z,deferred,2026-12-20T04:13:25.881Z,2026-12-20T04:13:28.354Z,2473,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LW-27,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:28.786Z,deferred,2026-12-20T04:13:26.189Z,2026-12-20T04:13:28.786Z,2597,R1: pause requires subscription_id [R1]
+LW-23,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:29.671Z,handled,2026-12-20T04:13:11.431Z,2026-12-20T04:13:29.671Z,18240,"R4: swap refused, customer informed [R4]"
+LW-28,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:31.150Z,deferred,2026-12-20T04:13:29.147Z,2026-12-20T04:13:31.150Z,2003,R1: skip request deferred due to missing subscription [R1]
+LW-29,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:39.119Z,deferred,2026-12-20T04:13:32.198Z,2026-12-20T04:13:39.119Z,6921,"R1: swap declined - delivery 9 days ago, past packing cutoff [R1]"
+LR-168,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:42.763Z,deferred,2026-12-20T04:13:37.622Z,2026-12-20T04:13:42.763Z,5141,R1 [R1]
+LR-169,ticket.created,1.1.0,1.1.0,2026-12-20T04:13:51.701Z,deferred,2026-12-20T04:13:49.370Z,2026-12-20T04:13:51.701Z,2331,R1: address change pending customer's new address []
+LR-170,ticket.created,1.1.0,1.1.0,2026-12-20T04:14:06.406Z,handled,2026-12-20T04:14:00.987Z,2026-12-20T04:14:06.406Z,5419,R6 [R6]
+LR-171,ticket.created,1.1.0,1.1.0,2026-12-20T04:14:15.174Z,deferred,2026-12-20T04:14:12.884Z,2026-12-20T04:14:15.174Z,2290,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-172,ticket.created,1.1.0,1.1.0,2026-12-20T04:14:29.216Z,deferred,2026-12-20T04:14:24.296Z,2026-12-20T04:14:29.216Z,4920,R1 [R1]
+LR-173,ticket.created,1.1.0,1.1.0,2026-12-20T04:14:38.334Z,deferred,2026-12-20T04:14:36.020Z,2026-12-20T04:14:38.334Z,2314,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LK-34,ticket.created,1.1.0,1.1.0,2026-12-20T04:14:48.595Z,handled,2026-12-20T04:14:23.765Z,2026-12-20T04:14:48.595Z,24830,"R5, R6: refund missing item within 7 days [R5, R6]"
+LR-174,ticket.created,1.1.0,1.1.0,2026-12-20T04:14:54.829Z,deferred,2026-12-20T04:14:47.776Z,2026-12-20T04:14:54.829Z,7053,R1 [R1]
+LR-175,ticket.created,1.1.0,1.1.0,2026-12-20T04:15:01.418Z,deferred,2026-12-20T04:14:59.343Z,2026-12-20T04:15:01.418Z,2075,R1: address change pending customer's new address []
+LR-176,ticket.created,1.1.0,1.1.0,2026-12-20T04:15:15.269Z,deferred,2026-12-20T04:15:11.364Z,2026-12-20T04:15:15.269Z,3905,missing affected items amount []
+LR-177,ticket.created,1.1.0,1.1.0,2026-12-20T04:15:26.329Z,deferred,2026-12-20T04:15:22.985Z,2026-12-20T04:15:26.329Z,3344,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-178,ticket.created,1.1.0,1.1.0,2026-12-20T04:15:40.624Z,deferred,2026-12-20T04:15:34.491Z,2026-12-20T04:15:40.624Z,6133,R1 [R1]
+LK-35,ticket.created,1.1.0,1.1.0,2026-12-20T04:15:49.863Z,handled,2026-12-20T04:15:30.599Z,2026-12-20T04:15:49.863Z,19264,"R5,R6 [R5, R6]"
+LR-179,ticket.created,1.1.0,1.1.0,2026-12-20T04:15:50.193Z,deferred,2026-12-20T04:15:46.406Z,2026-12-20T04:15:50.193Z,3787,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LR-180,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:06.579Z,deferred,2026-12-20T04:15:58.350Z,2026-12-20T04:16:06.579Z,8229,R1 [R1]
+LR-181,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:12.033Z,deferred,2026-12-20T04:16:09.772Z,2026-12-20T04:16:12.033Z,2261,R1: address change pending customer's new address []
+LR-182,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:23.851Z,deferred,2026-12-20T04:16:21.408Z,2026-12-20T04:16:23.851Z,2443,missing affected items amount []
+LR-183,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:35.413Z,deferred,2026-12-20T04:16:33.151Z,2026-12-20T04:16:35.413Z,2262,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LK-40,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:39.676Z,handled,2026-12-20T04:16:37.554Z,2026-12-20T04:16:39.676Z,2122,refund: payments_refund 900 [R5]
+LR-184,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:50.553Z,deferred,2026-12-20T04:16:44.739Z,2026-12-20T04:16:50.553Z,5814,R1 [R1]
+LR-185,ticket.created,1.1.0,1.1.0,2026-12-20T04:16:59.048Z,deferred,2026-12-20T04:16:56.450Z,2026-12-20T04:16:59.048Z,2598,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LR-186,ticket.created,1.1.0,1.1.0,2026-12-20T04:17:13.684Z,deferred,2026-12-20T04:17:08.142Z,2026-12-20T04:17:13.684Z,5542,R1 [R1]
+LR-187,ticket.created,1.1.0,1.1.0,2026-12-20T04:17:22.020Z,deferred,2026-12-20T04:17:19.758Z,2026-12-20T04:17:22.020Z,2262,R1: address change pending customer's new address []
+LR-188,ticket.created,1.1.0,1.1.0,2026-12-20T04:17:34.334Z,deferred,2026-12-20T04:17:31.613Z,2026-12-20T04:17:34.334Z,2721,missing affected items amount []
+LR-189,ticket.created,1.1.0,1.1.0,2026-12-20T04:17:45.539Z,deferred,2026-12-20T04:17:43.156Z,2026-12-20T04:17:45.539Z,2383,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-190,ticket.created,1.1.0,1.1.0,2026-12-20T04:18:00.121Z,handled,2026-12-20T04:17:54.779Z,2026-12-20T04:18:00.121Z,5342,R1 - Handoff to office team for skip request without specified week [R1]
+LR-191,ticket.created,1.1.0,1.1.0,2026-12-20T04:18:08.808Z,deferred,2026-12-20T04:18:06.523Z,2026-12-20T04:18:08.808Z,2285,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LR-192,ticket.created,1.1.0,1.1.0,2026-12-20T04:18:20.687Z,handled,2026-12-20T04:18:18.187Z,2026-12-20T04:18:20.687Z,2500,R1 - Handoff to office team for skip request without specified week [R1]
+LR-193,ticket.created,1.1.0,1.1.0,2026-12-20T04:18:32.364Z,deferred,2026-12-20T04:18:29.848Z,2026-12-20T04:18:32.364Z,2516,R1: address change pending customer's new address []
+LR-194,ticket.created,1.1.0,1.1.0,2026-12-20T04:18:43.907Z,deferred,2026-12-20T04:18:41.483Z,2026-12-20T04:18:43.907Z,2424,missing affected items amount []
+LR-195,ticket.created,1.1.0,1.1.0,2026-12-20T04:18:56.581Z,deferred,2026-12-20T04:18:54.031Z,2026-12-20T04:18:56.581Z,2550,R1: pause needs subscription_id; handoff to determine subscription [R1]
+LR-196,ticket.created,1.1.0,1.1.0,2026-12-20T04:19:07.680Z,handled,2026-12-20T04:19:04.908Z,2026-12-20T04:19:07.680Z,2772,R1 - Handoff to office team for skip request without specified week [R1]
+LR-197,ticket.created,1.1.0,1.1.0,2026-12-20T04:19:19.136Z,deferred,2026-12-20T04:19:16.510Z,2026-12-20T04:19:19.136Z,2626,"The ticket is a meal swap request for next week, but the records show subscription_id is null and subscription_status is null. Without subscription information, I cannot determine if the swap contains"
+LR-198,ticket.created,1.1.0,1.1.0,2026-12-20T04:19:30.518Z,handled,2026-12-20T04:19:28.189Z,2026-12-20T04:19:30.518Z,2329,R1 - Handoff to office team for skip request without specified week [R1]
+LR-199,ticket.created,1.1.0,1.1.0,2026-12-20T04:19:42.385Z,deferred,2026-12-20T04:19:39.865Z,2026-12-20T04:19:42.385Z,2520,R1: address change pending customer's new address []
+LR-200,ticket.created,1.1.0,1.1.0,2026-12-20T04:19:54.040Z,deferred,2026-12-20T04:19:51.525Z,2026-12-20T04:19:54.040Z,2515,missing affected items amount []
+again-LK-1,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:08.780Z,handled,2026-12-20T04:21:06.039Z,2026-12-20T04:21:08.780Z,2741,"R5,R6 - refunded missing item price [R5, R6]"
+again-LK-4,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:11.540Z,handled,2026-12-20T04:21:07.617Z,2026-12-20T04:21:11.540Z,3923,R7 full order refund for LKO-4 [R7]
+again-LK-10,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:13.401Z,handled,2026-12-20T04:21:08.763Z,2026-12-20T04:21:13.401Z,4638,"R5,R6: refund missing item €12.50 to card [R5, R6]"
+again-LK-11,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:13.735Z,handled,2026-12-20T04:21:10.173Z,2026-12-20T04:21:13.735Z,3562,"R5,R6 refund missing item to card 400¢ under €300 no approval [R5, R6]"
+again-LK-13,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:16.115Z,handled,2026-12-20T04:21:11.833Z,2026-12-20T04:21:16.115Z,4282,"Refunded €25.00 for two missing meals under R5 and R6; no approval needed under R2 since under €300.00. [R5, R6]"
+again-LK-22,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:19.071Z,handled,2026-12-20T04:21:16.468Z,2026-12-20T04:21:19.071Z,2603,"R5, R6: refund €18.00 for missing meals, ticket solved [R5, R6]"
+again-LK-2,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:24.578Z,deferred,2026-12-20T04:21:06.471Z,2026-12-20T04:21:24.578Z,18107,R5: Ask customer for photo of spoiled item to process refund []
+again-LK-18,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:43.408Z,handled,2026-12-20T04:21:13.720Z,2026-12-20T04:21:43.408Z,29688,"R5,R6 - refund missing item to card [R5, R6]"
+again-LR-30,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:48.291Z,deferred,2026-12-20T04:21:19.395Z,2026-12-20T04:21:48.291Z,28896,R1: skip request after cutoff declined [R1]
+again-LR-77,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:50.829Z,handled,2026-12-20T04:21:25.320Z,2026-12-20T04:21:50.829Z,25509,R1 [R1]
+again-LK-21,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:52.991Z,handled,2026-12-20T04:21:14.121Z,2026-12-20T04:21:52.991Z,38870,R6 [R6]
+again-LW-5,ticket.created,1.1.0,1.1.0,2026-12-20T04:21:57.750Z,deferred,2026-12-20T04:21:43.740Z,2026-12-20T04:21:57.750Z,14010,R1: no upcoming delivery; R8: duplicate check pending []

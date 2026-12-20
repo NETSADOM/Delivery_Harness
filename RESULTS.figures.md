@@ -156,7 +156,7 @@ Live steps with a model (one stage of one delivery): 42. Steps where at least on
 
 ### Per delivery
 
-307 deliveries; model cost $1.353883 in total, $0.004410 per delivery; answer time median 14.1 s, max 51.0 s. Per-delivery rows: deliveries/friday-run2-*.csv.
+307 deliveries; model cost $1.353883 in total, $0.004410 per delivery; answer time median 14.2 s, max 51.0 s. Per-delivery rows: deliveries/friday-run2-*.csv.
 
 ### Per stage and model (routing)
 
@@ -361,7 +361,7 @@ Live steps with a model (one stage of one delivery): 760. Steps where at least o
 
 ### Per delivery
 
-168 deliveries; model cost $0.146942 in total, $0.000875 per delivery; answer time median 15.4 s, max 50.5 s. Per-delivery rows: deliveries/friday-run4-*.csv.
+168 deliveries; model cost $0.146942 in total, $0.000875 per delivery; answer time median 17.6 s, max 50.5 s. Per-delivery rows: deliveries/friday-run4-*.csv.
 
 ### Per stage and model (routing)
 
@@ -477,7 +477,7 @@ Live steps with a model (one stage of one delivery): 426. Steps where at least o
 
 ### Per delivery
 
-311 deliveries; model cost $0.192821 in total, $0.000620 per delivery; answer time median 9.1 s, max 50.4 s. Per-delivery rows: deliveries/friday-run5-*.csv.
+311 deliveries; model cost $0.192821 in total, $0.000620 per delivery; answer time median 10.9 s, max 50.4 s. Per-delivery rows: deliveries/friday-run5-*.csv.
 
 ### Per stage and model (routing)
 
