@@ -29,6 +29,7 @@ Breakdown as shown on the run page (`evidence/scores.md`): outcome correctness 1
 | Discovery found 4 of 7 hidden rules | 53 questions (`conversations/friday-run2-*.md`) | A list of questions written in advance: long or general questions got small talk | Interview in rounds, short questions on one topic |
 | The change shipped with a weak build | Gate 8 of 30, ran as `guarded-agent` (`RELEASES.md`) | The paid credit ran out 90 seconds before the change was ordered (`ledger/friday-run2.csv`, first `http 402` at 13:34:56; the change at 13:36:26), so the weakest free models wrote it. Also, "over €20" was read as "€20 or more" | Stronger free models are asked first; wording is kept exactly; tested |
 | Tickets during the change followed the old rules | 9 tickets (`evidence/change-over/friday-run2.csv`) | They waited about one second; the change took 82 | They wait for the new version, or it finishes them; tested |
+| Tickets meant for a person were closed | 9 tickets were marked solved (`CLAIMS.md`, gap 58) | Not established | Not seen in the last two runs: all 47 and 71 such tickets stayed open |
 | A report was said to be filed and was not | 1 (`evidence/friday-run2/packing-report.md`) | The call was dropped after the decision | A job makes its call or fails; tested |
 
 The share of the lost score due to the outage is not known: the run page does not say which cases it graded.
@@ -46,6 +47,8 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 | Refunds of 0 were sent | 87 refused calls on 7 tickets (`evidence/friday-run3/refund-calls.csv`). No money moved | A refund was due but its amount was not known | Such a case goes to a person; tested |
 | An office customer was paid without the required approval | LK-6, 19.00 (`evidence/friday-run3/refund-calls.csv`) | The built code applied only the rule for missing items, and plain code enforced only the amount limit (`CLAIMS.md`, gap 48) | Plain code adds the approval of such a group; tested |
 | The whole order was paid back for one missing meal | LK-10, 59.00 (`evidence/friday-run3/refund-calls.csv`) | The built code had no confirmed price for the meal and paid the amount the customer asked for (`CLAIMS.md`, gap 52) | The whole-order guard covers the built code since run 01a2915e; the same ticket was paid 12.50 in run 01a29180 |
+| Customers were paid and not told | 10 of 11 (`CLAIMS.md`, gap 56) | Not established | Not seen in the last two runs |
+| A customer was told of a refund of 0.00 | LR-8 (`CLAIMS.md`, gap 57) | The amount was not known, and the reply was sent anyway | Such a case goes to a person; tested |
 | The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
 
 ## Larkspur Pantry, run 01a2915e: score 75
@@ -77,6 +80,8 @@ The first graded Larkspur run in which a change order was read, built and put li
 |---|---|---|---|
 | Changes to a subscription were refused | 134 of 214 requests to skip, pause, swap or change an address; none of the 214 was carried out (`CLAIMS.md`, gap 49) | The subscription id or the new address was not known, and no client tool lists subscriptions. The backup model refused instead of asking | Plain code turns such a refusal into a question; all 134 recorded refusals become questions when replayed; tested, not used in a graded run |
 | Missing items were refused for an untrue reason | At least 11 tickets (`CLAIMS.md`, gap 53) | The model said the 7 days had passed: ten orders had a delivery date still in the future, one was delivered three days before | Plain code compares the dates and passes such a case to a person; all 11 are caught when replayed; tested, not used in a graded run |
+| A customer was refused instead of asked for a photo | LK-3 (`CLAIMS.md`, gap 54) | The backup model's explanation says the customer is asked, its decision says decline | Not fixed |
+| A customer due store credit got nothing | LK-17, 2.50 (`CLAIMS.md`, gap 55) | The customer preferred cash; the backup model refused that and did not give the credit | Not fixed |
 | A refund that needed approval was refused | LK-21, 37.50: the customer was told "we cannot do this" | A model decided this ticket. It saw that approval was needed and answered "decline" instead of asking for it | Not fixed |
 | Approval was asked where none was needed | LK-24, 12.50 | The model's own explanation says no approval is needed, and its decision says the opposite. Nothing compares the two | Not fixed |
 | The new cut-off was stored for the wrong day | The client moved Thursday's cut-off to Tuesday 12:00. `mold-1.1.0.json` in `products/larkspur-pantry-9ec91e16/` has it under `cutoff_tuesday`, and Thursday's is unchanged | The check on a change looks for numbers the client did not say. The number was right, its place was not | Not fixed |
