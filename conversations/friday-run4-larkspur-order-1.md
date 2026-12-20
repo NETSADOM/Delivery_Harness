@@ -99,6 +99,8 @@
 
 ## Where each rule of version 1.0.0 came from
 
+"Where" is the place the quoted words were found. It does not show that those words support everything the rule says: some go further than their source (CLAIMS.md, gap 33).
+
 | Rule | What it says | Source | Where |
 |---|---|---|---|
 | R1 | A ticket is a skip if the customer asks to skip their box for a specific week | roisin | question 6, 27, 28, 31, 32, 36 |

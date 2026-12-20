@@ -121,6 +121,8 @@
 
 ## Where each rule of version 1.0.0 came from
 
+"Where" is the place the quoted words were found. It does not show that those words support everything the rule says: some go further than their source (CLAIMS.md, gap 33).
+
 | Rule | What it says | Source | Where |
 |---|---|---|---|
 | R1 | Skip, pause, swap, cancel and address changes take effect for the current week only if made before the delivery day's packing cutoff (Irish time): Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 48-hour wording is out of date. | declan | question 17, 25, 29, 50, 53 |

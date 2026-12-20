@@ -121,6 +121,8 @@ The log of this run holds no page text.
 
 ## Where each setting of version 1.0.0 came from
 
+"Where" is the place the quoted words were found. It does not show that those words support everything the setting says: some go further than their source (CLAIMS.md, gaps 33 and 43).
+
 | Setting | Value | Source | Where |
 |---|---|---|---|
 | approvalLimitCents | 25000 | answer | question 4, 8, 10, 15, 18, 22, 26, 30 |

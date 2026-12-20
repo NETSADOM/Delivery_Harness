@@ -59,6 +59,8 @@
 
 ## Where each rule of version 1.0.0 came from
 
+"Where" is the place the quoted words were found. It does not show that those words support everything the rule says: some go further than their source (CLAIMS.md, gap 33).
+
 | Rule | What it says | Source | Where |
 |---|---|---|---|
 | R1 | A skip, pause, or address change applies to the delivery day if requested before the packing cutoff for that day, otherwise it applies to the following week | declan | question 12 |

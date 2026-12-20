@@ -10,7 +10,7 @@ The four contract tools are written once and reached by relay (how every ranked 
 
 1. Read the brief and the policy pages, and list the client's tools.
 2. Interview everybody **in rounds** (up to 8, at most 60 questions per order). Each round, a model sees all the answers so far and writes short questions on one topic each. Everybody is asked about approvals. This replaced one long list written in advance, which spent questions on people who could not answer them.
-3. Write `mold.json`: parameters in cents, rules, approvals with their own channels, hand-offs, and the facts each rule needs. Each rule names the person and quote it came from; `conversations/` ends with a table that links each rule to its question. Anything nobody said is marked as a default, with a reason.
+3. Write `mold.json`: parameters in cents, rules, approvals with their own channels, hand-offs, and the facts each rule needs. Each rule names the person and quote it came from; `conversations/` ends with a table that links each rule to its question. Nothing checks that the quote supports the whole rule (CLAIMS, gap 33). Anything nobody said is marked as a default, with a reason.
 4. If someone offered a topic ("I can tell you about pauses") and nobody asked about it, plain code asks (`openTopics`).
 5. Two more passes look for missing facts and for rules nobody stated, and a few follow-up questions are asked. A rule told twice is kept once (`sameRule`).
 

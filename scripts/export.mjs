@@ -51,7 +51,7 @@ for (const { label, path } of sources) {
     const asked = quote => { const q = flat(quote).slice(0, 60), hits = q ? answers.flatMap((a, i) => flat(a).includes(q) ? [i + 1] : []) : []; return hits.length ? `question ${hits.join(", ")}` : null; };
     const rows = m.rules ? m.rules.map(x => [x.id, x.text, x.default || x.source?.persona === "default" ? "nobody: a default" : x.source?.persona ?? "not recorded", (x.default || x.source?.persona === "default" ? null : asked(x.source?.quote)) ?? (x.default ? x.reason ?? "" : /page/.test(x.source?.persona ?? "") ? "the pages above" : x.source?.persona === "request" ? "the client's request" : "not found in an answer")])
       : (m.decisions ?? []).map(x => [x.key, String(x.value), x.source ?? "not recorded", asked(x.evidence) ?? (x.evidence ? `evidence noted: "${x.evidence}"` : "no evidence noted")]);
-    return `\n## Where each ${m.rules ? "rule" : "setting"} of version 1.0.0 came from\n\n| ${m.rules ? "Rule" : "Setting"} | ${m.rules ? "What it says" : "Value"} | Source | Where |\n|---|---|---|---|\n` + rows.map(x => `| ${x.map(cell).join(" | ")} |`).join("\n") + "\n";
+    return `\n## Where each ${m.rules ? "rule" : "setting"} of version 1.0.0 came from\n\n"Where" is the place the quoted words were found. It does not show that those words support everything the ${m.rules ? "rule" : "setting"} says: some go further than their source (CLAIMS.md, gap${m.rules ? " 33" : "s 33 and 43"}).\n\n| ${m.rules ? "Rule" : "Setting"} | ${m.rules ? "What it says" : "Value"} | Source | Where |\n|---|---|---|---|\n` + rows.map(x => `| ${x.map(cell).join(" | ")} |`).join("\n") + "\n";
   }
 
   // Deliveries: request id, the version that served it, status, when it was answered, how long it took.
