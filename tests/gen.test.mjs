@@ -759,3 +759,36 @@ test("a change is not refused because its subscription or the new address is unk
     await w.send("K-95"); assert.equal(w.of("helpdesk_set_status").at(-1).status, status); assert.equal(w.of("plan_pause").length, 0);
   }
 });
+const oneCase = (name, { ticket, order, rules, facts, read, decision, source = null }) => {
+  const w = shop(), tools = { ...SHOP, orders_update_address: T("orders_update_address", ["order_id", "address", K]) }; w.say(null);
+  w.app = createGenericApp({ version: "1.0.0", productId: `${name}-${w.order}`, build: { mode: source ? "code" : "guarded-agent", source, failingRules: [] }, worldMcp: { tools, listTools: async () => tools, call: async (tool, args) => {
+    if (tool === "helpdesk_get_ticket") return { ticket: { customer: "c-1", order_id: w.order, text: ticket } }; if (tool === "orders_get") return { order: { id: w.order, customer: "c-1", total: 4750, ...order } }; if (tool === "plans_get") return { error: "not_found" };
+    w.calls.push({ name: tool, args }); return { ok: true }; } },
+    mold: { format: "mold/v1", params: {}, reply: {}, notices: null, kinds: [], approval: {}, rules, facts } });
+  script = { ...script, read: { facts: read(w) }, agent: () => ({ money: [], actions: [], needs_approval: false, handoff: false, ask_customer: false, ...decision(w) }) };
+  return w;
+};
+test("only an address is stored as an address: a sentence of the customer is asked about instead", async () => {
+  for (const t of ["Please send my next box to my new address.", "my new address", "I've moved", "new address", "null", "", null, "Dublin"]) assert.equal(A.isAddress(t), false, String(t));
+  for (const t of ["12 Elm Street, Cork", "Rose Cottage, Dingle", "Flat 3\nBlock I\nGalway", "Our Lady's Road 4, Dublin", "LKO-1 delivery address", "Müllerstraße 5", "The Old Mill Kinsale"]) assert.equal(A.isAddress(t), true, t);
+  const facts = [{ name: "ticket_kind", type: "string" }, { name: "order_id", type: "string" }, { name: "wanted", type: "string", description: "what the customer wants" }];
+  for (const coded of [true, false]) for (const [address, moved, status] of [["Please send my next box to my new address.", 0, "pending"], ["12 Elm Street, Cork", 1, "solved"]]) {
+    const w = oneCase(`addr${coded}`, { ticket: address, rules: [{ id: "Q1", text: "An address can be changed before the cut-off" }], facts, read: w => ({ ticket_kind: "move", order_id: w.order, wanted: address }),
+      decision: w => ({ outcome: "change_address", rules: ["Q1"], actions: [{ tool: "orders_update_address", args: { order_id: w.order, address }, after_approval: false }], explanation: "in time" }),
+      source: coded ? 'export function decide(f) { return { outcome: "change_address", rules: ["Q1"], money: [], actions: [{ tool: "orders_update_address", args: { order_id: f.order_id, address: f.wanted }, after_approval: false }], needs_approval: false, handoff: false, ask_customer: false }; }' : null });
+    await w.send("K-96"); assert.equal(w.of("orders_update_address").length, moved, `${coded} ${address}`); assert.equal(w.of("helpdesk_set_status").at(-1).status, status, `${coded} ${address}`);
+  }
+});
+test("a refusal as too late that the dates contradict goes to a person; a true one stands", async () => {
+  const rules = [{ id: "Q1", text: "Missing items must be reported within 7 days of delivery" }, { id: "Q2", text: "Spoiled items need a photo" }], now = "2026-03-09T12:00:00Z";
+  const of = (delivered_at, explanation, cited = ["Q1"]) => A.untrueLateness({ rules: cited, explanation }, rules, { virtual_now: now }, [{ tool: "orders_get", result: { order: { delivered_at, placed_at: "2026-01-01" } } }]).length;
+  assert.equal(of("2026-03-27T10:00", "18 days after today, past the 7-day window"), 1); assert.equal(of("2026-03-06T17:00", "outside the 7-day window"), 1); assert.equal(of("2026-03-02T10:00", "outside the window"), 1, "day 7 is in time");
+  assert.equal(of("2026-03-01T10:00", "outside the 7-day window"), 0); assert.equal(of("2026-03-06T17:00", "it is in time, but cash is not offered"), 0); assert.equal(of("2026-03-06T17:00", "delivered 3 days ago, which is within the 7-day window, but the amount exceeds the limit"), 0);
+  assert.equal(of("2026-03-06T17:00", "It was delivered 3 days ago, which is within the 7-day window. However, 37.50 exceeds the approval limit."), 0); assert.equal(of("2026-03-06T17:00", "The yoghurt is within the 7-day window. The bread is outside the 7-day window."), 1); assert.equal(of("2026-03-06T17:00", "outside the window", ["Q2"]), 0);
+  assert.equal(of(null, "outside the window"), 0); assert.equal(A.untrueLateness({ rules: ["W"], explanation: "too late" }, [{ id: "W", text: "Returns within fourteen days of purchase" }], { virtual_now: now, purchased_at: "2026-03-01" }).length, 1);
+  for (const [days, status] of [[-5, "open"], [3, "open"], [20, "solved"]]) {
+    const w = oneCase(`late${days}`, { ticket: "A jar was missing.", order: { delivered_at: new Date(Date.now() - days * 864e5).toISOString() }, rules, facts: [{ name: "ticket_kind", type: "string" }], read: () => ({ ticket_kind: "missing_item" }),
+      decision: () => ({ outcome: "declined", rules: ["Q1"], explanation: "The complaint is outside the 7-day window" }) });
+    await w.send("K-97"); assert.equal(w.of("helpdesk_set_status").at(-1).status, status, String(days)); assert.equal(w.of("payments_refund").length, 0);
+  }
+});

@@ -8,7 +8,7 @@
 import { db, now, trace, sha, kvGet, kvSet, llmJSON } from "../infra.mjs";
 import { World, normTicket } from "../app/world.mjs";
 import { toolsDigest, isPost, approvalRoutes, groupApprovals, withGroupApprovals, EARLIER } from "./mold.mjs";
-import { isWriteTool, isMoneyTool, amountOf, actionCatalog, isActionTool, isMergeTool, shapeProblems, ungroundedIds, groundedAmount, recordNumbers, lineAmounts, listOf, isPayout, paidOut, charged, isChargeTool, disagreement, same, goodsPrice, isGoodsPrice, proven, orderTotals, emptyWords, unknownForRequest } from "./actions.mjs";
+import { isWriteTool, isMoneyTool, amountOf, actionCatalog, isActionTool, isMergeTool, shapeProblems, ungroundedIds, groundedAmount, recordNumbers, lineAmounts, listOf, isPayout, paidOut, charged, isChargeTool, disagreement, same, goodsPrice, isGoodsPrice, proven, orderTotals, emptyWords, unknownForRequest, notAddresses, untrueLateness } from "./actions.mjs";
 import { load, PAST_LIMIT, withoutMerge } from "./build.mjs";
 import { formOf, learn, recall, talkOf, talkFor } from "./reuse.mjs";
 
@@ -576,6 +576,9 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         // The agent refuses a change whose subject nobody has looked at, because its id or the new value is unknown: that is a question to the customer, not a no.
         const unknown = by === "agent" && !d.handoff && !d.ask_customer && !listOf(d).length && !(d.money ?? []).length && /declin|reject|deny|denied|refus|not allowed|too late/i.test(String(d.outcome)) ? unknownForRequest(facts, mold.facts, catalog, ctx.records) : [];
         if (unknown.length) { trace(corr, "app.refusal_to_question", { unknown, decision: d }); d = { ...d, outcome: "ask_customer", ask_customer: true, needs_approval: false, missing: unknown, explanation: `Cannot be decided yet, the customer has to tell us: ${unknown.map(x => x.split(":")[0]).join(", ")}` }; }
+        // It refuses because the time is over, and the dates say it is not: its other reasons are no better known, so a person looks.
+        const early = by === "agent" && !d.handoff && !d.ask_customer && !listOf(d).length && !paidOut(d) ? untrueLateness(d, rulesOfCases, facts, ctx.records) : [];
+        if (early.length) { trace(corr, "app.refusal_not_late", { early, decision: d }); d = { ...d, outcome: "handoff", money: [], needs_approval: false, handoff: true, refused: true, explanation: `Needs a person: refused as too late, but ${early.map(x => `the ${x.limit} of ${x.rule} had not passed (${x.date})`).join("; ")}` }; }
         d.by = by;
         // What the question is about: the unknown facts that would change the code's answer once they are known.
         if (by === "code" && d.ask_customer) { const is = x => { try { const r = decideMod.decide(structuredClone(x), { ...(decideModParams() ?? {}), ...mold.params }); return JSON.stringify([!!r.ask_customer, paidOut(r), listOf(r).length]); } catch { return null; } }, now_ = is(facts);
@@ -597,6 +600,9 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
           }
           if (differ.length) { trace(corr, "app.second_opinion_differs", { differ, first: d, second }); d = { ...d, outcome: "handoff", actions: [], money: [], needs_approval: false, handoff: true, refused: true, explanation: `Needs a person: two readings of the rules differ (${differ.join("; ")})`.slice(0, 500) }; }
         }
+        // Whoever decided: what would be stored as an address has to be one, or the customer is asked for it.
+        const odd = d.handoff || d.ask_customer ? [] : notAddresses(d);
+        if (odd.length) { trace(corr, "app.not_an_address", { odd, decision: d }); d = { ...d, outcome: "ask_customer", ask_customer: true, actions: [], money: [], needs_approval: false, missing: ["the full new address: street, house and town"], explanation: "Cannot be carried out yet: the message gives no address that can be stored" }; }
         // An action that cannot be carried out exactly as decided is not attempted some other way: a person gets the case.
         // So does a second round of money or actions on a case that already acted.
         const bad = d.handoff || d.ask_customer ? [] : decisionProblems(d, ctx, catalog, by);

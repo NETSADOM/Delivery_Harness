@@ -196,6 +196,42 @@ export function unknownForRequest(facts, factList, catalog, records = []) {
     if (/_id$/.test(arg)) return (blank(facts[arg]) || refuted(facts[arg])) && !records.some(r => !r.error && held(r.result, arg)) ? [say(arg, factList.find(f => f.name === arg))] : [];
     if (/week|date|day|time|until|from|start|end|slot/.test(arg)) return [];
     const asked = factList.filter(f => f.name.includes(arg) && /request|new|wanted|desired/.test(f.name));
-    return asked.length && asked.every(f => blank(facts[f.name])) ? [say(arg, asked[0])] : [];
+    return asked.length && asked.every(f => blank(facts[f.name]) || /address/.test(arg) && !isAddress(facts[f.name])) ? [say(arg, asked[0])] : [];
   });
+}
+
+/**
+ * Whether a text can be stored as a postal address: false for what is plainly something else, such as the customer's own sentence ("Please send my
+ * next box to my new address."). A house without a number is fine. It cannot tell whether the address exists.
+ */
+export function isAddress(v) {
+  const t = String(v ?? "").trim();
+  if (!/\p{L}/u.test(t) || /^(null|none|unknown|n\/?a|undefined)$/i.test(t)) return false;
+  if (/\b(please|my|send|thanks|thank you|(new|same|other|different) address)\b|\b(I|[Ww]e)(['’](m|ve|d|ll|re)| (am|are|have|had|moved|want|need|would|will|live))\b/i.test(t)) return false;
+  return /[\d,\n]/.test(t) || t.split(/\s+/).length > 2;
+}
+/** The changes of a decision that would store something as an address which is none. */
+export const notAddresses = d => listOf(d).flatMap(x => Object.entries(x?.args ?? {}).filter(([k, v]) => /(^|_)address$/i.test(k) && typeof v !== "object" && !isAddress(v)).map(([arg, value]) => ({ tool: x.tool, arg, value })));
+
+const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"];
+/**
+ * A refusal "because the time for it is over" that the dates do not bear out: [{ rule, limit, date }] for each time limit of the cited rules that has
+ * not run out, counted from a date in the records or facts. [] when the refusal has another reason, when a limit has run out, or when no date is known.
+ */
+export function untrueLateness(d, rules, facts, records = []) {
+  // Sentence by sentence: one message can hold a request in time and a late one, and "exceeds" can be about an amount.
+  const late = s => /outside|exceed|\bpast\b|late\b|expired|beyond|no longer|not (made |reported |sent )?within|(more|later|longer) than|\bdays later/i.test(s) && /\b(days?|hours?|window|deadline|time|period|late)\b/i.test(s) && !/\b(is|was|are|were)( still)? within\b|\bin time\b/i.test(s);
+  if (!String(d?.explanation ?? "").split(/[.;]\s+/).some(late)) return [];
+  const now = Date.parse(facts?.virtual_now ?? ""); if (!Number.isFinite(now)) return [];
+  const dates = [], walk = (x, k = "") => { if (x && typeof x === "object") for (const [n, v] of Object.entries(x)) walk(v, Array.isArray(x) ? k : n); else if (typeof x === "string" && /^\d{4}-\d\d-\d\d/.test(x) && Number.isFinite(Date.parse(x))) dates.push([k.toLowerCase(), x]); };
+  for (const r of records) if (!r.error && r.tool !== "earlier_cases") walk(r.result); if (!dates.length) walk(facts);
+  const found = [], cited = rules.filter(r => (d.rules ?? []).map(String).includes(String(r.id)));
+  for (const r of cited) for (const m of String(r.text).matchAll(/\b(?:within|after|over|older than|more than|later than)\s+(\d+|[a-z]+)[ -](?:calendar )?(day|hour)s?\b(?:\s+(?:of|after|from|since)\s+(?:the |its |their )?(\p{L}+))?/giu)) {
+    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : SMALL.indexOf(m[1].toLowerCase()); if (n < 0) continue;
+    const stem = (m[3] ?? "delivery").toLowerCase().slice(0, 6), own = dates.filter(([k]) => k.includes(stem)); if (!own.length) continue;
+    const left = ([, v]) => /^day/i.test(m[2]) ? Math.round((Date.parse(facts.virtual_now.slice(0, 10)) - Date.parse(v.slice(0, 10))) / 864e5) <= n : (now - Date.parse(v)) / 36e5 <= n;
+    if (!own.every(left)) return [];
+    found.push({ rule: r.id, limit: `${n} ${m[2].toLowerCase()}s`, date: own[0][1] });
+  }
+  return found;
 }
