@@ -669,3 +669,18 @@ test("a rule that failed its checks for one kind of request is still trusted for
     await w.send("K-80"); assert.equal(agents, asked, JSON.stringify(on));
   }
 });
+test("what a colleague offers to talk about is asked, once, unless it was answered already", () => {
+  const t = (question, answer, persona = "omar") => ({ persona, question, answer });
+  const said = [t("What needs your approval?", "I can tell you about skips, swaps, pauses, or missing and spoiled meals."), t("Until when can a member skip?", "Skips are fine until 17:00 three days before."), t("Who decides?", "Ask me about success, or what goes to a person.", "petra")];
+  assert.deepEqual(M.openTopics(said).filter(x => x.persona === "omar").map(x => x.topic), ["swaps", "pauses", "missing and spoiled meals"]);
+  assert.deepEqual(M.openTopics([...said, t(M.openTopics(said).find(x => x.topic === "pauses").question, "Up to 8 weeks.")]).filter(x => x.persona === "omar").map(x => x.topic), ["swaps", "missing and spoiled meals"]);
+});
+test("a rule told twice is one rule; another number or a 'not' makes it another", () => {
+  const r = "A credit above $30 needs finance's approval before it is given.";
+  assert.equal(M.sameRule(r, "A credit above $30 needs finance's approval before it is given"), true); assert.equal(M.sameRule(r, r.replace("30", "50")), false); assert.equal(M.sameRule("Skips are allowed after the cut-off", "Skips are not allowed after the cut-off"), false);
+  assert.equal(M.normalizeMold({ rules: [{ text: r }, { text: r }, { text: "Swaps are free" }] }).rules.length, 2);
+});
+test("'everything in it was spoiled' is the whole box; 'the whole box, a meal was missing' is one meal", () => {
+  const whole = m => A.proven({ quote: m, whole_order: true, items: [] }, m).whole_order;
+  assert.equal(whole("The whole box on the 15th arrived warm, everything in it was spoiled."), true); assert.equal(whole("Refund the whole box B-10, 59.00, a meal was missing."), false);
+});

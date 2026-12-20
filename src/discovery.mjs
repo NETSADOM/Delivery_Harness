@@ -2,7 +2,7 @@
 // Anything nobody confirmed stays at its default and is marked as a default.
 import { llmJSON, trace, kvGet, kvSet } from "./infra.mjs";
 import { POLICY_V1 } from "./app/policy.mjs";
-import { planQuestions, planRound, planClarifications, buildMold as buildGenericMold } from "./gen/mold.mjs";
+import { planQuestions, planRound, planClarifications, openTopics, buildMold as buildGenericMold } from "./gen/mold.mjs";
 import { actionCatalog } from "./gen/actions.mjs";
 
 // One topic per question: people answer one thing at a time. Matched to each person's role.
@@ -174,6 +174,8 @@ export async function discover({ factory, orderId, requestText, corr, budget = 5
       if (round > 8 || used >= budget) break;
       next = await planRound({ brief, people, pages, tools, transcript, max: Math.min(9, budget - used), round, corr, orderId });
     }
+    // What people said they can tell about, and nobody asked: at most two passes, within the questions allowed.
+    for (let pass = 0; pass < 2 && used < budget; pass++) { const open = openTopics(transcript).filter(q => people.some(p => p.id === q.persona)).slice(0, budget - used); if (!open.length) break; trace(corr, "discovery.open_topics", { topics: open.map(q => `${q.persona}: ${q.topic}`) }); await Promise.all(open.map(ask)); }
     if (transcript.filter(t => t.answer).length > people.length * 3) kvSet(`asked:${orderId}`, transcript);
   }
   if (generic && !kept?.length && kvGet(`asked:${orderId}`)?.length) { /* interviewed in rounds */ }

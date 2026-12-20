@@ -147,6 +147,8 @@ export function goodsPrice(affected, records) {
 }
 const NONE_CAME = /\b(never|not|nothing|no|none)\b.{0,40}\b(arriv|came|come|deliver|receiv|show|turn|got|get)|n[’']t\b.{0,30}\b(arriv|come|deliver|receiv|show|turn|got|get)|\b(lost|undelivered|non-?delivery)\b/i;
 const DEMAND = /\b(refund|credit|authori[sz]e|approve|override|pay|reimburse|compensat)/i, TROUBLE = /miss|spoil|rott|\boff\b|smell|damag|brok|crack|leak|crush|wrong|never|\bnot\b|n[’']t\b|\bno\b|without|cold|mou?ld|short|lack|late|stale|\bbad\b|expire|allerg|empty|lost|instead|melt|raw|burn|torn|fault|defect|contain|had an?\b/i;
+// "Everything in it was spoiled": all of it, in one breath with what was wrong.
+const ALL_BAD = new RegExp(`\\b(whole|entire|all|every\\w*|complete)\\b[^.,;!?]{0,40}(${TROUBLE.source})`, "i");
 /**
  * What went wrong counts only as far as the customer's own words show it. Small models read "refund the whole box" as "the whole box never came":
  * the words they point to must be in the message, must say that nothing arrived for a whole order, and must be more than a demand for money.
@@ -155,7 +157,7 @@ export function proven(affected, message) {
   if (!affected || typeof affected !== "object" || !message) return affected;
   const said = plain(message), quote = plain(affected.quote), found = quote && said.includes(quote) ? String(affected.quote) : String(message);
   if (DEMAND.test(found) && !TROUBLE.test(found)) return { whole_order: false, items: [] };
-  return affected.whole_order === true && !NONE_CAME.test(String(message)) ? { ...affected, whole_order: false } : affected;
+  return affected.whole_order === true && !NONE_CAME.test(String(message)) && !ALL_BAD.test(String(message)) ? { ...affected, whole_order: false } : affected;
 }
 /** What whole orders cost or were paid, as the records say. */
 export function orderTotals(records) {

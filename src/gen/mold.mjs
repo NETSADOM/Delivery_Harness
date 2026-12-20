@@ -171,6 +171,31 @@ export function fixInclusive(mold) {
 }
 
 /** A second reading of the answers: rules the first pass dropped are added, and every action is linked to the rules that lead to it. */
+/** The same rule twice, word for word or nearly, with the same numbers: a weaker model repeats the whole list as "missing". */
+export function sameRule(a, b) {
+  const ws = t => flat(t).split(" "), x = new Set(ws(a)), y = new Set(ws(b)), both = [...x].filter(w => y.has(w)).length, nums = t => [...numbersIn(t)].sort((p, q) => p - q).join();
+  return both / Math.max(1, new Set([...x, ...y]).size) >= 0.8 && nums(a) === nums(b) && /\b(not|no|never)\b/.test(flat(a)) === /\b(not|no|never)\b/.test(flat(b));
+}
+
+const REDIRECT = /\b(?:tell you about|ask me about|help (?:you )?with|talk (?:to you )?about|questions? about)\s+([^.!?]+)/i;
+/**
+ * What somebody offered to talk about and was never asked. People who do not know an answer often say what they do know ("I can tell you about skips,
+ * swaps, pauses"): each of those that has no real answer yet is worth one question to that person.
+ */
+export function openTopics(transcript) {
+  const out = [], stem = w => w.toLowerCase().slice(0, 5), keys = t => flat(t).split(" ").filter(w => w.length > 3 && !/^(what|when|goes|about|with|from|that|this|they|them|your|anything|something|which|there|person)$/.test(w));
+  for (const id of new Set(transcript.map(t => t.persona))) {
+    const mine = transcript.filter(t => t.persona === id && t.answer), real = mine.filter(t => !REDIRECT.test(t.answer)), offers = mine.filter(t => REDIRECT.test(t.answer)).map(t => REDIRECT.exec(t.answer)[1]);
+    const topics = [...new Set(offers.flatMap(o => o.split(/,|;|\bor\b/i)).map(t => t.replace(/^\s*(and|the)\s+/i, "").trim()).filter(t => t.length > 2 && t.length < 80))];
+    for (const topic of topics) {
+      const ks = keys(topic).map(stem); if (!ks.length || out.some(o => o.persona === id && o.topic === topic)) continue;
+      const asked = t => ks.every(k => flat(t.question).split(" ").some(w => w.startsWith(k)) || flat(t.answer).split(" ").some(w => w.startsWith(k)));
+      if (!real.some(asked) && !mine.some(t => t.question.includes(`rules for ${topic}`))) out.push({ persona: id, topic, question: `What are the rules for ${topic}? What is allowed, until when, and who approves or must be told?` });
+    }
+  }
+  return out;
+}
+
 export async function auditRules(mold, { answers, said = answers, pages, orderId, corr }) {
   const r = await llmJSON(`You check a list of rules against what the client's people said. Return {"missing": [{"text": "the rule in one sentence, with its
 exact numbers and boundaries", "params": {"<snake_case>": <number>}, "source": {"persona": "id or 'policy page'", "quote": "short exact quote"}}],
@@ -182,6 +207,7 @@ rule covers in full. Never invent a rule. An action nobody described gets an emp
   const ids = new Set(mold.rules.map(x => x.id)), renamed = {}; let n = mold.rules.length;
   for (const [i, x] of (Array.isArray(r?.missing) ? r.missing : []).entries()) {
     if (!x?.text || isQuestion(x.text) || isInvented(x, said)) continue;
+    const twin = mold.rules.find(y => sameRule(y.text, x.text)); if (twin) { renamed[`M${i + 1}`] = twin.id; continue; }
     let id; do id = `R${++n}`; while (ids.has(id)); ids.add(id); renamed[`M${i + 1}`] = id;
     const params = Object.entries(x.params ?? {}).filter(([k, v]) => typeof v === "number" && !(k in mold.params)); Object.assign(mold.params, Object.fromEntries(params));
     mold.rules.push({ id, text: String(x.text), params: params.map(([k]) => k), source: x.source ?? { persona: "unknown" }, default: false, reason: "stated by the client; added on the second reading" });
@@ -299,7 +325,7 @@ export function notFacts(facts, actions = []) {
 export function normalizeMold(m, { requestText } = {}) {
   const rules = (Array.isArray(m.rules) ? m.rules : []).filter(r => r && r.text && !isQuestion(r.text)).map((r, i) => ({
     id: String(r.id ?? `R${i + 1}`), text: String(r.text), params: Array.isArray(r.params) ? r.params : [],
-    source: r.source ?? { persona: "unknown" }, default: !!r.default, reason: r.reason ?? null }));
+    source: r.source ?? { persona: "unknown" }, default: !!r.default, reason: r.reason ?? null })).filter((r, i, all) => !all.slice(0, i).some(x => sameRule(x.text, r.text)));
   // A model sometimes declares the facts under params ("requested_date": "date"): a type name is not a value, so it is a fact.
   const params = {}, declared = [];
   for (const [k, v] of Object.entries(m.params ?? {})) if (typeof v === "string" && /^(string|number|integer|boolean|date|list|array|datetime)$/i.test(v)) declared.push({ name: k, type: /^(array|list)$/i.test(v) ? "list" : /^datetime$/i.test(v) ? "date" : v.toLowerCase(), description: "" });
