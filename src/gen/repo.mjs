@@ -6,6 +6,7 @@
 //  - SIMHOURS_GIT_REMOTE (the Sim Hours sandbox): "{repo}" in it is replaced by the repo name; a URL ending
 //    in "/" gets "<repo>.git" appended; any other URL is one repository, and each product goes to its own branch.
 //  - GH_OWNER with the GitHub CLI logged in: "gh repo create <owner>/<repo> --private", issues on GitHub.
+//    HARNESS_GH_TOKEN makes the harness's own account the creator instead of the signed-in one.
 //  - none: local repository only (issues in ISSUES.md), pushed later.
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync, readFileSync, existsSync } from "node:fs";
@@ -15,9 +16,15 @@ import { DATA, env, trace } from "../infra.mjs";
 
 const BOT = { name: env.BOT_NAME ?? "halden-factory-bot", email: env.BOT_EMAIL ?? "halden-factory-bot@users.noreply.github.com" };
 const root = fileURLToPath(DATA);
+// With HARNESS_GH_TOKEN (a token of the harness's own GitHub account) repositories, issues and pushes are made by that account.
+// Without it they are made by whoever is signed in to the GitHub CLI.
+const account = () => env.HARNESS_GH_TOKEN ? { ...process.env, GH_TOKEN: env.HARNESS_GH_TOKEN } : process.env;
 // Never wait on a sign-in window or a stuck network during a run: a push that fails stays local and goes with the next one.
-const git = (cwd, ...args) => execFileSync("git", args, { cwd, timeout: 45000, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "never" } }).trim();
-const gh = (...args) => execFileSync("gh", args, { timeout: 30000, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+const git = (cwd, ...args) => execFileSync("git", args, { cwd, timeout: 45000, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: { ...account(), GIT_TERMINAL_PROMPT: "0", GCM_INTERACTIVE: "never" } }).trim();
+const gh = (...args) => execFileSync("gh", args, { timeout: 30000, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"], env: account() }).trim();
+
+/** The GitHub account that repositories and issues would be created with now. */
+export const creator = () => gh("api", "user", "--jq", ".login");
 
 function remoteFor(name) {
   const r = env.SIMHOURS_GIT_REMOTE;
