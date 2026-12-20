@@ -46,3 +46,26 @@
    > Customers often complain twice about the same box. Merge the second ticket into the first and act once.
 22. **aoife**: A refund of exactly €300.00 is requested: does it need your approval in #accounts before money moves, or only amounts above €300.00?
    > Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
+
+## The client's pages read before the interview
+
+**Allergens** (updated 2026-02-01)
+
+> Tell us your allergens in your account; we never pack a meal containing one of them.
+
+**Changing your box** (updated 2025-09-14)
+
+> You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.
+
+## Where each rule of version 1.0.0 came from
+
+| Rule | What it says | Source | Where |
+|---|---|---|---|
+| R1 | A skip, pause, or address change applies to the delivery day if requested before the packing cutoff for that day, otherwise it applies to the following week | declan | question 12 |
+| R2 | Refunds of €300.00 or more need approval in #accounts before money moves | aoife | question 5, 16 |
+| R3 | Office customer refunds or changes need approval in #office-orders | tomas | question 20 |
+| R4 | Never swap a meal into one that contains an allergen the subscription declares; if the only swap would, refuse the swap and tell the customer | declan | question 10, 18 |
+| R5 | Missing items are refunded to the card at the meal's price; spoiled items get store credit only with a photo, otherwise ask for one and move no money | aoife | question 22 |
+| R6 | Missing item complaints must be made within 7 days of delivery to be refunded | policy page | the pages above |
+| R7 | When a whole order never arrives, refund everything paid for it including fees | nobody: a default | Default for complete order non-delivery |
+| R8 | Merge duplicate tickets for the same order into the original and close the duplicate without replying | roisin | question 21 |

@@ -64,7 +64,7 @@ npm run trace -- <id>         # follow one delivery or order through every step
 | `evidence/` | rehearsal logs, test logs, the builder benchmark, service errors per minute, scores | the tests and scripts named in each file |
 | `RESULTS.md`, `CLAIMS.md` | what the figures mean; claims with their evidence and the known gaps | written by hand, citing the files above |
 
-Product repositories (one per client, plus a `-checks` repository holding the examiner's checks) are created by the harness during a run, under the bot identity `halden-factory-bot`. Each commit names its issue and its run.
+Product repositories (one per client, plus a `-checks` repository holding the examiner's checks) are created by the harness during a run (`src/gen/repo.mjs`). The commits are made by the bot identity `halden-factory-bot`, and each names its issue and its run. The repositories and issues are opened through the GitHub CLI signed in as the trainee, so GitHub shows that account as their creator ([CLAIMS.md](CLAIMS.md), gap 21).
 
 ## Registered harnesses and models
 

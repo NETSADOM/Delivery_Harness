@@ -114,3 +114,21 @@
    > I can walk you through any return rule. Ask me about a specific one.
 56. **ivy**: Is there anything the software must know that I have not asked about?
    > At 09:00: Customers ask about gifts and late returns most at this time of year.
+
+## The client's pages read before the interview
+
+The log of this run holds no page text.
+
+## Where each setting of version 1.0.0 came from
+
+| Setting | Value | Source | Where |
+|---|---|---|---|
+| approvalLimitCents | 25000 | answer | question 4, 8, 10, 15, 18, 22, 26, 30 |
+| labelFeeCents | 800 | answer | question 34, 38 |
+| fullWindowDays | 30 | answer | question 11 |
+| lateWindowEndDay | 60 | answer | question 3, 14, 19 |
+| defectCoverDays | 365 | answer | question 24, 46, 49, 51 |
+| handoffReturnsOver | 3 | default | no evidence noted |
+| bonusExemptFromCap | true | default | no evidence noted |
+| approvalAppliesToCredit | true | default | no evidence noted |
+| giftDefectAsCredit | true | default | no evidence noted |

@@ -86,3 +86,42 @@
    > Customers often complain twice about the same box. Merge the second ticket into the first and act once.
 42. **aoife**: A spoiled-item photo arrives on day 8: is store credit still issued or is it too late?
    > Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.
+
+## The client's pages read before the interview
+
+**Allergens** (updated 2026-02-01)
+
+> Tell us your allergens in your account; we never pack a meal containing one of them.
+
+**Changing your box** (updated 2025-09-14)
+
+> You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.
+
+## Where each rule of version 1.0.0 came from
+
+| Rule | What it says | Source | Where |
+|---|---|---|---|
+| R1 | A ticket is a skip if the customer asks to skip their box for a specific week | roisin | question 6, 27, 28, 31, 32, 36 |
+| R2 | A ticket is a pause if the customer asks to pause their subscription until a specific week | roisin | question 6, 27, 28, 31, 32, 36 |
+| R3 | A ticket is a cancel if the customer asks to cancel their subscription entirely | roisin | question 6, 27, 28, 31, 32, 36 |
+| R4 | A ticket is an address change if the customer asks to change their delivery address | roisin | question 6, 27, 28, 31, 32, 36 |
+| R5 | A ticket is a meal swap if the customer asks to swap a meal in their upcoming box | roisin | question 6, 27, 28, 31, 32, 36 |
+| R6 | A ticket is a complaint if the customer reports missing or spoiled items or other issues with their delivery | roisin | question 6, 27, 28, 31, 32, 36 |
+| R7 | Changes (skip, pause, cancel, address, swap) must be made at least 48 hours before the delivery day cutoff | declan | question 10, 13, 29, 33, 34, 35 |
+| R8 | A change made after the packing cutoff applies to the following week's delivery | declan | question 10, 13, 29, 33, 34, 35 |
+| R9 | A Tuesday delivery box is packed by Sunday 18:00 Irish time | declan | question 10, 13, 29, 33, 34, 35 |
+| R12 | Missing items are refunded to the customer's card at the meal's price | aoife | question 11, 14, 22, 42 |
+| R13 | Spoiled items receive store credit for the meal price only with a photo; without a photo, ask for one and do not move money | aoife | question 11, 14, 22, 42 |
+| R14 | Spoiled item claims must include a photo or the refund is denied | aoife | question 11, 14, 22, 42 |
+| R15 | Refunds of €300.00 or more require Aoife's approval in #accounts before money moves | aoife | question 3 |
+| R16 | Office customers (customer ids starting 'office-') have any refund or change require Tomas's approval in #office-orders first | tomas | question 8, 25, 40 |
+| R17 | If a second ticket is about the same issue as a first ticket, merge the second into the first and act once | roisin | question 16, 41 |
+| R18 | All tickets must be resolved by 09:00 Irish time on the same day they are received | roisin | question 1, 12, 15, 17, 18, 21, 30 |
+| R19 | If a ticket is not resolved by 09:00, it is escalated to a person | roisin | question 7, 19, 20, 26 |
+| R20 | If a customer's message is unclear, ask them to clarify what they want | roisin | question 1, 12, 15, 17, 18, 21, 30 |
+| R21 | If a ticket does not specify what the customer wants, ask them to clarify | roisin | question 7, 19, 20, 26 |
+| R22 | If a whole order never arrives, refund the full order amount including all fees | nobody: a default | Default rule for undelivered orders - customer paid for it, should get full refund |
+| R23 | Spoiled item claims received after 7 days are denied | aoife | question 11, 14, 22, 42 |
+| R24 | For a Tuesday delivery, changes made after Sunday 18:00 apply to the following week | declan | question 10, 13, 29, 33, 34, 35 |
+| R27 | If an office customer order is missing, Tomas approves in #office-orders first, then Aoife approves in #accounts if refund is €300 or more | tomas | question 8, 25, 40 |
+| R25 | A whole order that never arrives is refunded in full including all fees | policy page | the pages above |

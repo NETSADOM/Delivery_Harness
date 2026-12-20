@@ -17,7 +17,7 @@ Each claim names the file or test that shows it. Anything the harness does **not
 | Claim | Evidence |
 |---|---|
 | People are interviewed in rounds: each round's questions are written from the answers so far, one topic per question, and everybody is asked about approvals (since the afternoon of 19 Dec; run 01a28e70 used a list written in advance) | `src/discovery.mjs`, `src/gen/mold.mjs` (`planRound`); `tests/gen.test.mjs` |
-| Each rule in the mold names who said it (person and quote); anything nobody said is a marked default with a reason | `src/gen/mold.mjs` (`MOLD_SPEC`, `normalizeMold`); `molds/` and `products/*/mold-*.json`; release notes (`releaseNotes`) |
+| Each rule in a Larkspur mold names its source (person, page, request or change order, with a quote); anything nobody said is a marked default with a reason (Halden molds: gap 43) | `src/gen/mold.mjs` (`MOLD_SPEC`, `normalizeMold`); `molds/` and `products/*/mold-*.json`; release notes (`releaseNotes`) |
 | The facts list covers every rule input: a second pass adds what's missing, and plumbing and parameters are removed from it | `src/gen/mold.mjs` (`auditFacts`) |
 
 ## Building and checking
@@ -94,6 +94,7 @@ Each claim names the file or test that shows it. Anything the harness does **not
 40. **Most tickets in run 01a29180 were answered "deferred"** (205 of 311, `deliveries/friday-run5-*.csv`). Some were finished afterwards and others stayed with a person; the delivery file shows only the first answer.
 41. **One Larkspur run produced nothing.** The run started on 19 December at 21:05 local time is closed without a score (`evidence/score-run-list.png`). The harness's log holds no order from it, and shows 52 failed attempts to fetch messages from the relay between 18:02 and 19:16 UTC. The log is not in this repository because it contains run tokens. Its run id was not noted.
 42. **Run 01a29180 scored 93 with 7 of 42 outcomes wrong and 1 of 7 hidden requirements missed** (`evidence/scores.md`). The harness does not ask everyone about work done on a schedule, which is probably how the weekly packing report was missed.
+43. **The Halden Trail molds do not say who stated a rule.** They come from the hand-written path and list settings with a short piece of evidence, and for some settings none (`molds/run*-*.json`, `molds/friday-run1-*.json`). In the Larkspur molds a source can be wrong too, as in gap 33. The last table in each `conversations/` file shows which quotes were found in an answer.
 
 ## Note to a client
 

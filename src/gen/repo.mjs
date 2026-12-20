@@ -1,4 +1,4 @@
-// A home per product: a git repository made by the harness under its own identity, with issues, and
+// A home per product: a git repository opened by the harness with issues, commits under the harness's own identity, and
 // commits that name their issue and the run that made them. Checks live in a SEPARATE repository that the
 // builder never receives (the builder is a model call that is only ever given the mold).
 //

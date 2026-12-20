@@ -35,7 +35,22 @@ for (const { label, path } of sources) {
     if (!t) continue;
     const answer = a => { try { return JSON.parse(a).data.reply; } catch { return a; } };
     writeFileSync(`conversations/${label}-${o.order_id}.md`, `# Discovery: ${o.order_id} (run ${o.run_id}, ${label})\n\n${t.length} questions. Each line is the question the harness asked and the reply recorded.\n\n` +
-      t.map((x, i) => `${i + 1}. **${x.persona}**: ${x.question}\n   > ${String(answer(x.answer) ?? `(no answer: ${x.error})`).replace(/\n/g, " ")}`).join("\n") + "\n");
+      t.map((x, i) => `${i + 1}. **${x.persona}**: ${x.question}\n   > ${String(answer(x.answer) ?? `(no answer: ${x.error})`).replace(/\n/g, " ")}`).join("\n") + "\n" + pagesRead(o.order_id) + rulesFrom(o, t.map(x => String(answer(x.answer) ?? ""))));
+  }
+
+  // The client's pages as the harness read them, and where each rule of the first version came from.
+  function pagesRead(order) {
+    const row = db.prepare("SELECT data FROM trace WHERE event='discovery.policy_pages' AND corr=? ORDER BY id DESC LIMIT 1").get(order);
+    const pages = row ? JSON.parse(row.data).pages.map(p => { try { return JSON.parse(p).page.page; } catch { return null; } }).filter(Boolean) : [];
+    return "\n## The client's pages read before the interview\n\n" + (pages.length ? pages.map(p => `**${p.title}** (updated ${p.updated})\n\n${p.text.split("\n").filter(Boolean).map(l => `> ${l}`).join("\n>\n")}`).join("\n\n") : "The log of this run holds no page text.") + "\n";
+  }
+  function rulesFrom(o, answers) {
+    const m = kv(`product:${o.product_id ?? o.order_id}`)?.versions?.["1.0.0"], flat = s => String(s ?? "").replace(/\s+/g, " ").trim(), cell = s => flat(s).replace(/\|/g, "/");
+    if (!m) return "";
+    const asked = quote => { const q = flat(quote).slice(0, 60), hits = q ? answers.flatMap((a, i) => flat(a).includes(q) ? [i + 1] : []) : []; return hits.length ? `question ${hits.join(", ")}` : null; };
+    const rows = m.rules ? m.rules.map(x => [x.id, x.text, x.default || x.source?.persona === "default" ? "nobody: a default" : x.source?.persona ?? "not recorded", (x.default || x.source?.persona === "default" ? null : asked(x.source?.quote)) ?? (x.default ? x.reason ?? "" : /page/.test(x.source?.persona ?? "") ? "the pages above" : x.source?.persona === "request" ? "the client's request" : "not found in an answer")])
+      : (m.decisions ?? []).map(x => [x.key, String(x.value), x.source ?? "not recorded", asked(x.evidence) ?? (x.evidence ? `evidence noted: "${x.evidence}"` : "no evidence noted")]);
+    return `\n## Where each ${m.rules ? "rule" : "setting"} of version 1.0.0 came from\n\n| ${m.rules ? "Rule" : "Setting"} | ${m.rules ? "What it says" : "Value"} | Source | Where |\n|---|---|---|---|\n` + rows.map(x => `| ${x.map(cell).join(" | ")} |`).join("\n") + "\n";
   }
 
   // Deliveries: request id, the version that served it, status, when it was answered, how long it took.

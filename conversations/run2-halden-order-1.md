@@ -114,3 +114,21 @@
    > Replies are plain and short, name the clause, and sign "Halden Trail Support".
 56. **ivy**: Is there anything the software must know that I have not asked about?
    > At 09:00: Customers ask about gifts and late returns most at this time of year.
+
+## The client's pages read before the interview
+
+The log of this run holds no page text.
+
+## Where each setting of version 1.0.0 came from
+
+| Setting | Value | Source | Where |
+|---|---|---|---|
+| approvalLimitCents | 25000 | answer | question 1 |
+| labelFeeCents | 800 | answer | question 33, 45, 48 |
+| fullWindowDays | 30 | answer | question 15 |
+| lateWindowEndDay | 60 | answer | question 19 |
+| defectCoverDays | 365 | answer | question 23 |
+| handoffReturnsOver | 3 | answer | question 8, 34 |
+| bonusExemptFromCap | true | answer | no evidence noted |
+| approvalAppliesToCredit | true | answer | no evidence noted |
+| giftDefectAsCredit | true | answer | no evidence noted |

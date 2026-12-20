@@ -104,3 +104,27 @@
    > At 09:00: The packing list for Monday changed late twice this month.
 51. **tomas**: Tomás, if an office customer requests a meal swap that violates the allergen rule, should customer care or you handle the refusal?
    > Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first.
+
+## The client's pages read before the interview
+
+**Allergens** (updated 2026-02-01)
+
+> Tell us your allergens in your account; we never pack a meal containing one of them.
+
+**Changing your box** (updated 2025-09-14)
+
+> You can skip, pause or change your box up to 48 hours before your delivery day. Missing or damaged items are refunded to your card; contact us within 7 days.
+
+## Where each rule of version 1.0.0 came from
+
+| Rule | What it says | Source | Where |
+|---|---|---|---|
+| R1 | Merge the second ticket into the first and act once when a customer opens two tickets about one thing. | roisin | question 21 |
+| R2 | Refunds of €300.00 or more need Aoife's approval in #accounts before money moves. | aoife | question 2, 47 |
+| R3 | Office customer orders (customer ids starting office-) need Tomás's approval in #office-orders for any refund or change. | tomas | question 12, 27, 51 |
+| R4 | Tuesday boxes close Sunday 18:00, Thursday boxes close Tuesday 18:00, Saturday boxes close Thursday 18:00 in Irish time; changes after cutoff apply to the following week. | declan | question 7, 11, 18, 22, 25, 31, 33, 38 |
+| R5 | Never swap a meal into one that contains an allergen the subscription declares; refuse the swap and tell the customer if the only swap would violate this. | declan | question 14 |
+| R6 | Missing items are refunded to the card at the meal's price. | aoife | question 10, 15, 28, 29, 32, 43, 48 |
+| R7 | Spoiled items get store credit for the meal only with a photo; without a photo ask for one and move no money. | aoife | question 10, 15, 28, 29, 32, 43, 48 |
+| R8 | File last week's packing report every Monday at 09:00 Irish time listing skips, pauses and swaps per delivery day. | declan | question 40 |
+| R9 | Sign replies 'The Larkspur Pantry team' and keep them short and warm. | roisin | question 16 |

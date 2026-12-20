@@ -28,3 +28,21 @@
    > R10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not.
 13. **tomas**: What is the approval limit for a single refund or store credit, and does exactly the limit need approval? Does the limit apply to store credit as well as refunds?
    > R10 Approval. Any single refund or credit above $250 waits for approval in #refund-approvals. $250 exactly does not.
+
+## The client's pages read before the interview
+
+The log of this run holds no page text.
+
+## Where each setting of version 1.0.0 came from
+
+| Setting | Value | Source | Where |
+|---|---|---|---|
+| approvalLimitCents | 25000 | answer | question 12, 13 |
+| labelFeeCents | 800 | answer | question 9 |
+| fullWindowDays | 30 | answer | question 5, 7 |
+| lateWindowEndDay | 60 | answer | no evidence noted |
+| defectCoverDays | 365 | answer | question 4 |
+| handoffReturnsOver | 3 | answer | question 2 |
+| bonusExemptFromCap | true | default | no evidence noted |
+| approvalAppliesToCredit | true | default | no evidence noted |
+| giftDefectAsCredit | true | default | no evidence noted |
