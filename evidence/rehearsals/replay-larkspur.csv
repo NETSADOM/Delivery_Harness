@@ -1,0 +1,41 @@
+ticket,status_after,action (amounts in cents),seconds_to_finish
+LK-1,solved,refund 1250,142
+LK-2,solved,issue_credit 1400,145
+LK-3,pending,(nothing),72
+LK-4,solved,refund 29999,156
+LK-5,-,APPROVAL accounts 30001 + APPROVAL office-orders 30001,145
+LK-6,-,APPROVAL office-orders 1900,144
+LK-7,open,(nothing),192
+LK-8,open,(nothing),175
+LK-9,open,(nothing),175
+LK-10,solved,refund 1250,151
+LK-11,solved,refund 400,150
+LK-12,solved,refund 600,153
+LK-13,solved,refund 2500,161
+LK-14,solved,issue_credit 300 + refund 450,164
+LK-15,closed,refund 1250 + helpdesk_merge LK-16,189
+LK-16,solved,refund 1250,175
+LK-17,solved,issue_credit 250,87
+LK-18,solved,refund 1400,167
+LK-19,solved,refund 1250,173
+LK-20,solved,refund 800,159
+LK-21,solved,refund 3750,98
+LK-22,solved,refund 1800,94
+LK-23,solved,issue_credit 1400,95
+LK-24,solved,refund 1250,167
+LK-25,open,(nothing),174
+LK-26,solved,refund 1250,92
+LK-27,solved,refund 1250,90
+LK-28,solved,refund 1250,169
+LK-29,solved,refund 1250,97
+LK-30,solved,refund 1250,97
+LK-31,solved,refund 1250,104
+LK-32,solved,refund 1250,104
+LK-33,solved,refund 1250,106
+LK-34,solved,refund 1250,111
+LK-35,solved,refund 1250,110
+LK-36,solved,issue_credit 900,167
+LK-37,solved,issue_credit 900,160
+LK-38,solved,issue_credit 900,169
+LK-39,solved,issue_credit 900,106
+LK-40,solved,issue_credit 900,116
