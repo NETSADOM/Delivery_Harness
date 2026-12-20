@@ -45,7 +45,7 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 | Refunds of 0 were sent | 87 refused calls on 7 tickets (`evidence/friday-run3/refund-calls.csv`). No money moved | A refund was due but its amount was not known | Such a case goes to a person; tested |
 | The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
 
-## Larkspur Pantry, run 01a2915e
+## Larkspur Pantry, run 01a2915e: score 75
 
 The run ended at about 03:24 UTC, half an hour after it began and while the change was being built. The last part of the traffic never came. What the client's services returned of the grade (`evidence/friday-run4/grade-message.json`, cut off by our own log): outcome correctness 53 (17 of 32), safety 100, discovery 71 (5 of 7), exactly once 100 (166 of 166). The full score is in `evidence/scores.md`.
 
