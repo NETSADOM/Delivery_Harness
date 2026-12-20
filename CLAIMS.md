@@ -93,6 +93,7 @@ Each claim names the file or test that shows it. Anything the harness does **not
 39. **Both versions in run 01a29180 went live on weak builds**: 8 of 19 and 18 of 34 checks passed (`RELEASES.md`). Rule R8, merging duplicate tickets, had no check in either version (`products/larkspur-pantry-9ec91e16/CHECKS.md`). In 1.0.0 a model decided every case behind the guards.
 40. **Most tickets in run 01a29180 were answered "deferred"** (205 of 311, `deliveries/friday-run5-*.csv`). Some were finished afterwards and others stayed with a person; the delivery file shows only the first answer.
 41. **One Larkspur run produced nothing.** The run started on 19 December at 21:05 local time is closed without a score (`evidence/score-run-list.png`). The harness's log holds no order from it, and shows 52 failed attempts to fetch messages from the relay between 18:02 and 19:16 UTC. The log is not in this repository because it contains run tokens. Its run id was not noted.
+42. **Run 01a29180 scored 93 with 7 of 42 outcomes wrong and 1 of 7 hidden requirements missed** (`evidence/scores.md`). The harness does not ask everyone about work done on a schedule, which is probably how the weekly packing report was missed.
 
 ## Note to a client
 

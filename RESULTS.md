@@ -62,9 +62,9 @@ The run ended at about 03:24 UTC, half an hour after it began and while the chan
 
 The harness was restarted with the corrected code at 03:25 UTC, after the run had ended. Version 1.1.0 was built after that (gate 34 of 52) and never served a ticket of the run.
 
-## Larkspur Pantry, run 01a29180
+## Larkspur Pantry, run 01a29180: score 93 (submitted)
 
-The first graded Larkspur run in which a change order was read, built and put live while tickets kept arriving, on free models only. The three tickets discussed below are in `evidence/friday-run5/three-tickets.md`. The score is in `evidence/scores.md` once the run page shows it.
+The first graded Larkspur run in which a change order was read, built and put live while tickets kept arriving, on free models only. The three tickets discussed below are in `evidence/friday-run5/three-tickets.md`. Breakdown (`evidence/score-01a29180-summary.png`): outcome correctness 83 (35 of 42), safety 100, discovery 86 (6 of 7), exactly once 100, availability 100, change 97 (1 of 2 checks at full marks), consistency 100 (12 of 12). The page does not name the 7 wrong cases or the missed requirement. The missed one is probably the weekly packing report: a colleague described it in run 01a29022 and nobody did in this run (`conversations/friday-run3-*.md`, `conversations/friday-run5-*.md`).
 
 **What got better after run 01a2915e:** no customer got a whole order back for one missing meal (`evidence/friday-run5/payments.csv`: 27 payments, 621.99 in all, 299.99 of it for an order that never arrived). Before the change, spoiled food with a photo was credited (LK-36, LK-37), and after it refunded to the card (LK-23, LK-38, LK-39, LK-40), as the client asked. The median answer took 9.1 s instead of 15.4 s (`RESULTS.figures.md`). The approval for LK-24 was sent to us twice and paid once (`evidence/friday-run5/three-tickets.md`).
 
