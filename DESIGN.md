@@ -48,6 +48,7 @@ Each delivery: look up the records → read the ticket into facts → decide →
 - **Readings must agree.** When the code would do more than ask a question, a second model reads the ticket too. If the two lead to different results a third reads, and without a majority a payout goes to a person.
 - **Once per case.** Effects are keyed on the ticket and the action, not the request. The same refund asked for on a second ticket is not paid again.
 - **Approvals.** Each rule uses its own channel. If two approvals apply, both are needed, and one "no" is enough to stop. When a rule wants an approval for a whole group of customers, plain code adds it from the customer's id or a fact about the customer, whoever made the decision (since the last graded run, CLAIMS, gap 48).
+- **No refusal in the dark.** When the backup model refuses a change but the id its tool needs, or the new address, is not known, plain code asks the customer for it (since the last graded run, CLAIMS, gap 49).
 - **No false "done".** If a service refuses an action, the customer is not told it happened. A scheduled job really calls its tool or fails and is retried.
 - **Trouble with the client's services.** Calls are retried after 2, 4 and 8 seconds. After that the delivery is answered as deferred and tried again for about 15 minutes, three cases at a time. A case that could not be read is never decided. All calls stop when the run ends.
 

@@ -45,6 +45,7 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 | The client's services refused us too | 12,680 refusals before the run ended (`evidence/friday-run3/service-errors.csv`) | Our own retries looked everything up again each time; held tickets were released together at the switch | Same fix |
 | Refunds of 0 were sent | 87 refused calls on 7 tickets (`evidence/friday-run3/refund-calls.csv`). No money moved | A refund was due but its amount was not known | Such a case goes to a person; tested |
 | An office customer was paid without the required approval | LK-6, 19.00 (`evidence/friday-run3/refund-calls.csv`) | The built code applied only the rule for missing items, and plain code enforced only the amount limit (`CLAIMS.md`, gap 48) | Plain code adds the approval of such a group; tested |
+| The whole order was paid back for one missing meal | LK-10, 59.00 (`evidence/friday-run3/refund-calls.csv`) | The built code had no confirmed price for the meal and paid the amount the customer asked for (`CLAIMS.md`, gap 52) | The whole-order guard covers the built code since run 01a2915e; the same ticket was paid 12.50 in run 01a29180 |
 | The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
 
 ## Larkspur Pantry, run 01a2915e: score 75
@@ -55,7 +56,8 @@ The run ended at about 03:24 UTC, half an hour after it began and while the chan
 
 | What went wrong | Measured | Cause | Fixed since |
 |---|---|---|---|
-| The whole order was paid back for one missing meal | 5 tickets, 219.98 in all (`evidence/friday-run4/payments.csv`) | The order showed no meal price. The guard against this missed readings that were reused and decisions made by the built code | Both are guarded; tested |
+| The whole order was paid back for one missing meal | 6 tickets, 241.92 in all (`evidence/friday-run4/payments.csv`); one of them, LR-62, 21.94, after a person approved it (`CLAIMS.md`, gaps 31 and 51) | The order showed no meal price. The guard against this missed readings that were reused and decisions made by the built code | Both are guarded; tested |
+| An address was overwritten with a sentence | LR-61: "Please send my next box to my new address." was stored as the address (`CLAIMS.md`, gap 50) | Nothing checks that a new address looks like one | Not fixed |
 | Spoiled food was refunded to the card, not credited | 5 tickets in the same file (LK-2, LK-14, LK-17, LK-36, LK-37) | The mold had one request kind, "complaint", for both, so the built code could not tell them apart | Not fixed |
 | A weak first build | Gate 29 of 56, against 18 of 22 in the last rehearsal (`RELEASES.md`, `evidence/rehearsals/replay-larkspur.md`) | The mold held 24 rules, some of them wrong: a 48-hour limit that a colleague had called out of date, and a 7-day limit on spoiled items that only the client's policy page states | Not fixed |
 | The change was misread | "€20" became "€2.00" in a rule, and one of the changed rules was handed back unchanged | The number check took the 2 from "Two changes from now" as stated | A change is read again in both cases; tested |
@@ -73,6 +75,8 @@ The first graded Larkspur run in which a change order was read, built and put li
 
 | What went wrong | Measured | Cause | Fixed since |
 |---|---|---|---|
+| Changes to a subscription were refused | 134 of 214 requests to skip, pause, swap or change an address; none of the 214 was carried out (`CLAIMS.md`, gap 49) | The subscription id or the new address was not known, and no client tool lists subscriptions. The backup model refused instead of asking | Plain code turns such a refusal into a question; all 134 recorded refusals become questions when replayed; tested, not used in a graded run |
+| Missing items were refused for an untrue reason | At least 11 tickets (`CLAIMS.md`, gap 53) | The model said the 7 days had passed: ten orders had a delivery date still in the future, one was delivered three days before | Not fixed |
 | A refund that needed approval was refused | LK-21, 37.50: the customer was told "we cannot do this" | A model decided this ticket. It saw that approval was needed and answered "decline" instead of asking for it | Not fixed |
 | Approval was asked where none was needed | LK-24, 12.50 | The model's own explanation says no approval is needed, and its decision says the opposite. Nothing compares the two | Not fixed |
 | The new cut-off was stored for the wrong day | The client moved Thursday's cut-off to Tuesday 12:00. `mold-1.1.0.json` in `products/larkspur-pantry-9ec91e16/` has it under `cutoff_tuesday`, and Thursday's is unchanged | The check on a change looks for numbers the client did not say. The number was right, its place was not | Not fixed |
@@ -225,4 +229,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 20 December, after the last graded run and the fixes of gaps 44, 45 and 48, all passing with models switched off: 18 policy tests, 98 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 20 December, after the last graded run and the fixes of gaps 44, 45, 48 and 49, all passing with models switched off: 18 policy tests, 99 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).

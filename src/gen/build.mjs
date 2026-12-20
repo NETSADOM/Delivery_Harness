@@ -24,7 +24,7 @@ const FIELDS = `decide(f, P) returns an object:
   "explanation": short string naming the rules }`;
 
 /** How a rule with a limit reads when nobody said what happens past it. Builder, examiner and agent share it, so they do not each guess. */
-export const PAST_LIMIT = `A rule that allows something up to a limit or cut-off refuses it past that point unless another rule says what happens then: outcome "decline", no action, no money, no hand-off and no question (the app tells the customer why). When a rule does send such a case to a person or a team, hand it off. A cut-off for changing a delivery that is still to come says nothing about a complaint on what was delivered already (missing, spoiled, wrong): such a complaint is never refused because of it.`;
+export const PAST_LIMIT = `A rule that allows something up to a limit or cut-off refuses it past that point unless that rule or another says what happens then ("applies to the following week" is no refusal: the change is made for that week): outcome "decline", no action, no money, no hand-off and no question (the app tells the customer why). When a rule does send such a case to a person or a team, hand it off. A cut-off for changing a delivery that is still to come says nothing about a complaint on what was delivered already (missing, spoiled, wrong): such a complaint is never refused because of it.`;
 
 const moldForBuild = m => JSON.stringify({ product: m.product, purpose: m.purpose, params: m.params, rules: m.rules.map(r => ({ id: r.id, text: r.text, params: r.params })),
   approval: m.approval, handoff: m.handoff, missing_info: m.missing_info, facts: m.facts, actions: m.actions ?? [], kinds: m.kinds, effective: m.effective ?? [] }, null, 1);

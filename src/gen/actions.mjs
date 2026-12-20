@@ -180,3 +180,22 @@ export function groundedAmount(cents, nums, params = {}) {
   const fees = [0, ...Object.entries(params).filter(([k, v]) => /cents|fee/i.test(k) && Number.isInteger(v)).map(([, v]) => v)];
   return fees.some(f => { const t = cents + f; return nums.has(t) || ns.includes(t) || ns.some((a, i) => ns.some((b, j) => j >= i && (a + b === t || ns.some((c, k) => k >= j && a + b + c === t)))); });
 }
+
+/**
+ * What is still unknown for the change a customer asks for: ids the client's tool cannot do without, and values only the customer can give (a new
+ * address). An id the client's own system answered with "unknown" is not known either: the reading may have guessed it. Times are left out: a change that comes too late may be refused. [] when no tool fits the kind of request, or nothing is missing.
+ */
+export function unknownForRequest(facts, factList, catalog, records = []) {
+  const parts = s => String(s ?? "").toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 2), blank = v => v === null || v === undefined || v === "" || v === "null";
+  const kind = factList.find(f => /kind|type|intent/i.test(f.name) && typeof facts?.[f.name] === "string"), words = kind ? parts(facts[kind.name]) : [];
+  const tool = catalog.find(c => words.some(w => parts(c.tool).includes(w))); if (!tool) return [];
+  const held = (x, k) => Array.isArray(x) ? x.some(y => held(y, k)) : !!x && typeof x === "object" && Object.entries(x).some(([n, v]) => n === k && !blank(v) && typeof v !== "object" || held(v, k));
+  const using = id => records.filter(r => Object.values(r.args ?? {}).includes(id)), refuted = id => using(id).some(r => /unknown|not.?found/i.test(String(r.error ?? r.result?.error ?? ""))) && !using(id).some(r => !r.error && !r.result?.error);
+  const say = (arg, f) => `${arg.replace(/_/g, " ")}: ${f?.description ?? ""}`.slice(0, 160);
+  return (tool.required ?? []).flatMap(arg => {
+    if (/_id$/.test(arg)) return (blank(facts[arg]) || refuted(facts[arg])) && !records.some(r => !r.error && held(r.result, arg)) ? [say(arg, factList.find(f => f.name === arg))] : [];
+    if (/week|date|day|time|until|from|start|end|slot/.test(arg)) return [];
+    const asked = factList.filter(f => f.name.includes(arg) && /request|new|wanted|desired/.test(f.name));
+    return asked.length && asked.every(f => blank(facts[f.name])) ? [say(arg, asked[0])] : [];
+  });
+}

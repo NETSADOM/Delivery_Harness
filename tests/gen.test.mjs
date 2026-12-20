@@ -741,3 +741,21 @@ test("group approvals are read only from rules that hold for a whole group", () 
   const g = of("Office customer refunds need approval in #office-orders"), skip = { rules: ["R1"], money: [], actions: [{ tool: "plan_skip", args: {} }], needs_approval: false };
   assert.equal(M.withGroupApprovals(skip, g, { is_office_customer: true }), skip); // the rule speaks of refunds only
 });
+test("a change is not refused because its subscription or the new address is unknown: the customer is asked", async () => {
+  // As in run 01a29180: 134 requests to skip, pause, swap or move a box were refused by the backup agent; no subscription had been found for any of them.
+  const list = [{ name: "ticket_kind", type: "string" }, { name: "plan_id", type: "string", description: "the member's plan" }, { name: "requested_new_address", type: "string", description: "where to send it" }];
+  const cat = [{ tool: "plan_pause", required: ["plan_id", "until_week"] }, { tool: "orders_update_address", required: ["address", "order_id"] }], ask = (f, r = []) => A.unknownForRequest(f, list, cat, r).map(x => x.split(":")[0]);
+  assert.deepEqual(ask({ ticket_kind: "pause", plan_id: null }), ["plan id"]); assert.deepEqual(ask({ ticket_kind: "pause", plan_id: "PL-1" }), []);
+  assert.deepEqual(ask({ ticket_kind: "pause", plan_id: null }, [{ result: { plan: { plan_id: "PL-1" } } }]), []); assert.deepEqual(ask({ ticket_kind: "missing_item" }), []);
+  assert.deepEqual(ask({ ticket_kind: "pause", plan_id: "plan-guess" }, [{ args: { plan_id: "plan-guess" }, result: { error: "plan_unknown" } }]), ["plan id"], "a guessed id the client's system does not know");
+  assert.deepEqual(ask({ ticket_kind: "address_change", order_id: "O-1", requested_new_address: null }), ["address"]); assert.deepEqual(ask({ ticket_kind: "address_change", order_id: "O-1", requested_new_address: "1 Elm St" }), []);
+  for (const [plan_id, status] of [[null, "pending"], ["PL-77", "solved"]]) {
+    const w = shop(); w.say(null);
+    w.app = createGenericApp({ version: "1.0.0", productId: `refuse-${w.order}`, build: { mode: "guarded-agent", source: null, failingRules: [] }, worldMcp: { tools: SHOP, listTools: async () => SHOP, call: async (tool, args) => {
+      if (tool === "helpdesk_get_ticket") return { ticket: { customer: "c-1", order_id: w.order, text: "Please pause my plan." } }; if (tool === "orders_get") return { order: { id: w.order, customer: "c-1", total: 4750 } }; if (tool === "plans_get") return { error: "not_found" };
+      w.calls.push({ name: tool, args }); return { ok: true }; } },
+      mold: { format: "mold/v1", params: {}, reply: {}, notices: null, kinds: [], approval: {}, rules: [{ id: "Q1", text: "A pause asked for after the cut-off applies to the following week" }], facts: list } });
+    script = { ...script, read: { facts: { ticket_kind: "pause", plan_id, requested_new_address: null } }, agent: () => ({ outcome: "declined", rules: ["Q1"], money: [], actions: [], needs_approval: false, handoff: false, ask_customer: false, explanation: "the order was delivered already" }) };
+    await w.send("K-95"); assert.equal(w.of("helpdesk_set_status").at(-1).status, status); assert.equal(w.of("plan_pause").length, 0);
+  }
+});
