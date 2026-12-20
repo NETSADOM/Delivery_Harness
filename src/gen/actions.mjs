@@ -214,18 +214,37 @@ export function isAddress(v) {
 export const notAddresses = d => listOf(d).flatMap(x => Object.entries(x?.args ?? {}).filter(([k, v]) => /(^|_)address$/i.test(k) && typeof v !== "object" && !isAddress(v)).map(([arg, value]) => ({ tool: x.tool, arg, value })));
 
 const SMALL = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen"];
+// Sentence by sentence: one message can hold a request in time and a late one, and "exceeds" can be about an amount.
+const sentences = d => String(d?.explanation ?? "").split(/[.;]\s+/);
+const saysLate = s => /outside|exceed|\bpast\b|late\b|expired|beyond|no longer|not (made |reported |sent )?within|(more|later|longer) than|\bdays later/i.test(s) && /\b(days?|hours?|window|deadline|time|period|late)\b/i.test(s) && !/\b(is|was|are|were)( still)? within\b|\bin time\b/i.test(s);
+const citedRules = (d, rules) => rules.filter(r => (d?.rules ?? []).map(String).includes(String(r.id)));
+/**
+ * What a refusal says is not there (a photo, a receipt), though a cited rule says to ask the customer for it: ["photo: ..."]. [] when no cited rule asks
+ * for it, when the facts say it was given, or when the refusal is also for being late.
+ */
+export function unaskedProof(d, rules, facts, factList) {
+  if (sentences(d).some(saysLate)) return [];
+  const asks = citedRules(d, rules).map(r => String(r.text).toLowerCase()).filter(x => /\bask(s|ed)?\b[^.;]*\b(for|them|customer)\b/.test(x) && !/\b(never|not) ask/.test(x)), said = String(d?.explanation ?? "").toLowerCase();
+  const gone = w => new RegExp(`\\b(no|without|not|missing|lacks?|requires?|needs?)\\b[^.;]*\\b${w}|\\b${w}[^.;]*\\b(not|missing|required)\\b`).test(said);
+  return factList.filter(f => f.type === "boolean" && !facts?.[f.name] && /^has_|provided|attached|given|sent|included|supplied|shown/.test(f.name)).flatMap(f => {
+    const word = f.name.split("_").find(w => w.length > 3 && !/^(provided|attached|given|sent|included|supplied|shown|item|items|missing|spoiled|damaged|broken|customer|order|ticket)$/.test(w) && gone(w) && asks.some(a => a.includes(w)));
+    return word ? [`${word}: ${f.description ?? ""}`.slice(0, 160)] : []; });
+}
+/** A refusal because the customer would like something else (cash, not credit) than what a cited rule gives them: their wish does not take that away. */
+export function refusedForWish(d, rules) {
+  const what = /credit|refund|voucher|exchange|replace/i;
+  return !sentences(d).some(saysLate) && sentences(d).some(s => /\b(rather|instead of|prefer\w*)\b/i.test(s) && what.test(s)) && citedRules(d, rules).some(r => what.test(r.text));
+}
 /**
  * A refusal "because the time for it is over" that the dates do not bear out: [{ rule, limit, date }] for each time limit of the cited rules that has
  * not run out, counted from a date in the records or facts. [] when the refusal has another reason, when a limit has run out, or when no date is known.
  */
 export function untrueLateness(d, rules, facts, records = []) {
-  // Sentence by sentence: one message can hold a request in time and a late one, and "exceeds" can be about an amount.
-  const late = s => /outside|exceed|\bpast\b|late\b|expired|beyond|no longer|not (made |reported |sent )?within|(more|later|longer) than|\bdays later/i.test(s) && /\b(days?|hours?|window|deadline|time|period|late)\b/i.test(s) && !/\b(is|was|are|were)( still)? within\b|\bin time\b/i.test(s);
-  if (!String(d?.explanation ?? "").split(/[.;]\s+/).some(late)) return [];
+  if (!sentences(d).some(saysLate)) return [];
   const now = Date.parse(facts?.virtual_now ?? ""); if (!Number.isFinite(now)) return [];
   const dates = [], walk = (x, k = "") => { if (x && typeof x === "object") for (const [n, v] of Object.entries(x)) walk(v, Array.isArray(x) ? k : n); else if (typeof x === "string" && /^\d{4}-\d\d-\d\d/.test(x) && Number.isFinite(Date.parse(x))) dates.push([k.toLowerCase(), x]); };
   for (const r of records) if (!r.error && r.tool !== "earlier_cases") walk(r.result); if (!dates.length) walk(facts);
-  const found = [], cited = rules.filter(r => (d.rules ?? []).map(String).includes(String(r.id)));
+  const found = [], cited = citedRules(d, rules);
   for (const r of cited) for (const m of String(r.text).matchAll(/\b(?:within|after|over|older than|more than|later than)\s+(\d+|[a-z]+)[ -](?:calendar )?(day|hour)s?\b(?:\s+(?:of|after|from|since)\s+(?:the |its |their )?(\p{L}+))?/giu)) {
     const n = /^\d+$/.test(m[1]) ? Number(m[1]) : SMALL.indexOf(m[1].toLowerCase()); if (n < 0) continue;
     const stem = (m[3] ?? "delivery").toLowerCase().slice(0, 6), own = dates.filter(([k]) => k.includes(stem)); if (!own.length) continue;

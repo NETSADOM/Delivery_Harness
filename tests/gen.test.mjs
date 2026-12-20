@@ -792,3 +792,22 @@ test("a refusal as too late that the dates contradict goes to a person; a true o
     await w.send("K-97"); assert.equal(w.of("helpdesk_set_status").at(-1).status, status, String(days)); assert.equal(w.of("payments_refund").length, 0);
   }
 });
+test("a refusal for want of a photo becomes the question the rule asks for; one that is late, or whose rule asks nothing, stands", async () => {
+  const rules = [{ id: "Q1", text: "Spoiled items get store credit only with a photo, otherwise ask for one and move no money" }, { id: "Q2", text: "Claims without a photo are denied" }], facts = [{ name: "ticket_kind", type: "string" }, { name: "has_photo", type: "boolean", description: "a photo came with the message" }];
+  const of = (explanation, cited = ["Q1"], has_photo = false) => A.unaskedProof({ rules: cited, explanation }, rules, { has_photo }, facts).length;
+  assert.equal(of("A photo is required. No photo was provided, so it is declined."), 1); assert.equal(of("No photo was provided.", ["Q2"]), 0); assert.equal(of("No photo was provided.", ["Q1"], true), 0);
+  assert.equal(of("No photo, and it is outside the 7-day window."), 0); assert.equal(of("The customer wants every order refunded."), 0);
+  for (const [has_photo, status] of [[false, "pending"], [true, "solved"]]) {
+    const w = oneCase(`photo${has_photo}`, { ticket: "The cream was spoiled.", rules, facts, read: () => ({ ticket_kind: "spoiled_item", has_photo }), decision: () => ({ outcome: "decline", rules: ["Q1"], explanation: "No photo was provided, so the request is declined." }) });
+    await w.send("K-98"); assert.equal(w.of("helpdesk_set_status").at(-1).status, status); assert.equal(w.of("payments_refund").length, 0);
+  }
+});
+test("wanting something else than the rule gives is no reason to refuse: asked once more, then a person", async () => {
+  const rules = [{ id: "Q1", text: "Missing items are refunded to the card at their price" }], facts = [{ name: "ticket_kind", type: "string" }], no = { outcome: "decline", rules: ["Q1"], explanation: "The customer wants a voucher rather than a refund to the card, so nothing is paid." };
+  assert.equal(A.refusedForWish(no, rules), true); assert.equal(A.refusedForWish({ ...no, explanation: "The cut-off has passed; skip the following week instead." }, rules), false); assert.equal(A.refusedForWish({ ...no, explanation: "They prefer a refund, but it is outside the 7-day window." }, rules), false);
+  const pays = { outcome: "refund", rules: ["Q1"], money: [{ kind: "refund", amount_cents: 4750 }], explanation: "the rule gives a refund" };
+  for (const [name, answers, status, paid] of [["again", [no, pays, pays], "solved", 1], ["twice", [no, no], "open", 0], ["alone", [no, pays, no, no], "open", 0]]) {
+    let k = 0; const w = oneCase(`wish${name}`, { ticket: "The whole order never came, a voucher please.", rules, facts, read: () => ({ ticket_kind: "missing_item" }), decision: () => answers[Math.min(k++, answers.length - 1)] });
+    await w.send("K-99"); assert.equal(w.of("helpdesk_set_status").at(-1).status, status, name); assert.equal(w.of("payments_refund").length, paid, name);
+  }
+});

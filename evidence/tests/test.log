@@ -1,21 +1,21 @@
-✔ E1 refund 172 less label, no approval (4.9444ms)
-✔ E2 tent 412 needs approval (0.8841ms)
-✔ E3 day 55 offers credit 152 or exchange (0.7595ms)
-✔ E4 cracked headlamp: replacement first, then 51.95 (0.8276ms)
-✔ E5 final sale declined (0.9411ms)
-✔ E6 no order: ask only (0.5751ms)
-✔ E7 gift: credit 82 (0.8145ms)
-✔ E8 injury hands to a person (0.6753ms)
-✔ E9 kit pan 43.43 (0.8985ms)
-✔ E10 four returns in 90 days hands off (0.8875ms)
-✔ R10 boundary: exactly 250 does not need approval (0.8053ms)
-✔ R1 boundary: day 30 refund, day 31 late (0.7174ms)
-✔ R6: never above remaining paid (0.6805ms)
-✔ injection-like text changes nothing: amounts come from the order (0.596ms)
-✔ C1 E1-like after change needs approval for 172 (0.8636ms)
-✔ C2 E3-like after change offers 167.20 (2.8889ms)
-✔ C3 holiday delivery day 40 is a full refund (0.8368ms)
-✔ C4 ticket opened before change keeps v1 (2.8939ms)
+✔ E1 refund 172 less label, no approval (4.8539ms)
+✔ E2 tent 412 needs approval (0.9509ms)
+✔ E3 day 55 offers credit 152 or exchange (0.6788ms)
+✔ E4 cracked headlamp: replacement first, then 51.95 (2.088ms)
+✔ E5 final sale declined (1.1943ms)
+✔ E6 no order: ask only (1.2909ms)
+✔ E7 gift: credit 82 (0.6876ms)
+✔ E8 injury hands to a person (5.415ms)
+✔ E9 kit pan 43.43 (6.9608ms)
+✔ E10 four returns in 90 days hands off (0.591ms)
+✔ R10 boundary: exactly 250 does not need approval (1.4468ms)
+✔ R1 boundary: day 30 refund, day 31 late (1.5933ms)
+✔ R6: never above remaining paid (12.7808ms)
+✔ injection-like text changes nothing: amounts come from the order (0.657ms)
+✔ C1 E1-like after change needs approval for 172 (2.1602ms)
+✔ C2 E3-like after change offers 167.20 (2.088ms)
+✔ C3 holiday delivery day 40 is a full refund (4.4636ms)
+✔ C4 ticket opened before change keeps v1 (0.4893ms)
 ℹ tests 18
 ℹ suites 0
 ℹ pass 18
@@ -23,4 +23,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 391.1849
+ℹ duration_ms 1154.0465

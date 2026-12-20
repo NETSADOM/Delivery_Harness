@@ -80,8 +80,8 @@ The first graded Larkspur run in which a change order was read, built and put li
 |---|---|---|---|
 | Changes to a subscription were refused | 134 of 214 requests to skip, pause, swap or change an address; none of the 214 was carried out (`CLAIMS.md`, gap 49) | The subscription id or the new address was not known, and no client tool lists subscriptions. The backup model refused instead of asking | Plain code turns such a refusal into a question; all 134 recorded refusals become questions when replayed; tested, not used in a graded run |
 | Missing items were refused for an untrue reason | At least 11 tickets (`CLAIMS.md`, gap 53) | The model said the 7 days had passed: ten orders had a delivery date still in the future, one was delivered three days before | Plain code compares the dates and passes such a case to a person; all 11 are caught when replayed; tested, not used in a graded run |
-| A customer was refused instead of asked for a photo | LK-3 (`CLAIMS.md`, gap 54) | The backup model's explanation says the customer is asked, its decision says decline | Not fixed |
-| A customer due store credit got nothing | LK-17, 2.50 (`CLAIMS.md`, gap 55) | The customer preferred cash; the backup model refused that and did not give the credit | Not fixed |
+| A customer was refused instead of asked for a photo | LK-3 (`CLAIMS.md`, gap 54) | The backup model's explanation says the customer is asked, its decision says decline | Plain code asks when the rule says to; tested, not used in a graded run |
+| A customer due store credit got nothing | LK-17, 2.50 (`CLAIMS.md`, gap 55) | The customer preferred cash; the backup model refused that and did not give the credit | The model is asked again, otherwise a person gets the case; tested, not used in a graded run |
 | A refund that needed approval was refused | LK-21, 37.50: the customer was told "we cannot do this" | A model decided this ticket. It saw that approval was needed and answered "decline" instead of asking for it | Not fixed |
 | Approval was asked where none was needed | LK-24, 12.50 | The model's own explanation says no approval is needed, and its decision says the opposite. Nothing compares the two | Not fixed |
 | The new cut-off was stored for the wrong day | The client moved Thursday's cut-off to Tuesday 12:00. `mold-1.1.0.json` in `products/larkspur-pantry-9ec91e16/` has it under `cutoff_tuesday`, and Thursday's is unchanged | The check on a change looks for numbers the client did not say. The number was right, its place was not | Not fixed |
@@ -234,4 +234,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 20 December, after the last graded run and the fixes of gaps 44, 45, 48, 49, 50 and 53, all passing with models switched off: 18 policy tests, 101 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 20 December, after the last graded run and the fixes of gaps 44, 45, 48, 49, 50, 53, 54 and 55, all passing with models switched off: 18 policy tests, 103 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
