@@ -1,0 +1,475 @@
+{
+  "version": "1.0.0",
+  "mode": "code+agent",
+  "failing_rules": [
+    "R7",
+    "R13",
+    "R23",
+    "R8",
+    "R19",
+    "R16",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R9",
+    "R14",
+    "R21",
+    "R24"
+  ],
+  "failing_on": {
+    "R7": [
+      "skip",
+      "address_change",
+      "address_change"
+    ],
+    "R13": [
+      "complaint",
+      "complaint"
+    ],
+    "R23": [
+      "complaint",
+      "complaint"
+    ],
+    "R8": [
+      "meal_swap",
+      "address_change"
+    ],
+    "R19": [
+      "cancel"
+    ],
+    "R16": [
+      "address_change",
+      "address_change"
+    ],
+    "R1": [
+      "skip",
+      "pause"
+    ],
+    "R2": [
+      "pause",
+      "skip"
+    ],
+    "R3": [
+      "pause"
+    ],
+    "R4": [
+      "address_change",
+      "skip"
+    ],
+    "R5": [
+      "meal_swap"
+    ],
+    "R6": [
+      "skip"
+    ],
+    "R9": [
+      "address_change",
+      "address_change"
+    ],
+    "R14": [
+      "complaint"
+    ],
+    "R21": [
+      "skip"
+    ],
+    "R24": [
+      "address_change",
+      "address_change"
+    ]
+  },
+  "untested_actions": [],
+  "set_aside_checks": 4,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "poolside/laguna-xs-2.1",
+    "examiner": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 29,
+    "total": 56,
+    "error": null,
+    "results": [
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R8",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R12",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R13",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R13",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R15",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R15",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R16",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R16",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R22",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R23",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R23",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R16",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R16",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R20",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R8",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R19",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R8",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R12",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R13",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R13",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R16",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R16",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R22",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R23",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R23",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R27",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R20",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R19",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R9",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R9",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R14",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R14",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R15",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R15",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R21",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R21",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R24",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R24",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R25",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R25",
+        "runs": 3,
+        "pass": true
+      }
+    ]
+  },
+  "mutation": {
+    "planted": 20,
+    "caught": 20,
+    "mutants": [
+      {
+        "mutation": ">= -> >",
+        "caught": true
+      },
+      {
+        "mutation": " >  ->  >= ",
+        "caught": true
+      },
+      {
+        "mutation": " \\+  ->  - ",
+        "caught": true
+      },
+      {
+        "mutation": "&& -> ||",
+        "caught": true
+      },
+      {
+        "mutation": "\\b(\\d{2,})\\b -> n+1",
+        "caught": true
+      },
+      {
+        "mutation": "true -> false",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "money left out",
+        "caught": true
+      },
+      {
+        "mutation": "wrong amount",
+        "caught": true
+      }
+    ]
+  },
+  "action_coverage": {
+    "checked": [
+      "orders_update_address",
+      "subscription_cancel",
+      "subscription_pause",
+      "subscription_skip",
+      "subscription_swap"
+    ],
+    "unchecked": []
+  },
+  "at": "2026-12-20T03:01:58.542Z"
+}

@@ -1,0 +1,169 @@
+request_id,kind,served_by_version,status,answered_at,ms,summary
+LR-1,ticket.created,1.0.0,handled,2026-12-20T03:02:30.795Z,16135,"R7, R24 [R7, R24]"
+LK-1,ticket.created,1.0.0,handled,2026-12-20T03:02:51.712Z,26317,"R6, R12 - refund of 1250 cents for missing meal [R6, R12]"
+LR-2,ticket.created,1.0.0,handled,2026-12-20T03:02:52.935Z,27026,"Needs a person: two readings of the rules differ (unexpected action subscription_skip) [R6, R12, R18]"
+LM-1,ticket.created,1.0.0,deferred,2026-12-20T03:02:54.386Z,12096,"R20,R21 ask for missing address [R20, R21]"
+LK-2,ticket.created,1.0.0,handled,2026-12-20T03:02:54.404Z,20716,"R6,R12,R22,R25 [R6, R12, R22, R25]"
+LR-3,ticket.created,1.0.0,deferred,2026-12-20T03:02:55.294Z,17583,R20 - Customer's message unclear about specific week for pause; asked for clarification [R20]
+LM-2,ticket.created,1.0.0,handled,2026-12-20T03:02:59.136Z,14064,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R6, R12]"
+LM-3,ticket.created,1.0.0,deferred,2026-12-20T03:02:59.813Z,11792,R20: ask customer to clarify which week to pause until [R20]
+LK-3,ticket.created,1.0.0,handled,2026-12-20T03:03:00.944Z,18639,"R13, R14 - awaiting photo for spoiled item claim [R13, R14]"
+LR-4,ticket.created,1.0.0,deferred,2026-12-20T03:03:11.848Z,22226,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R8, R9, R24]"
+LM-5,ticket.created,1.0.0,deferred,2026-12-20T03:03:12.394Z,18318,R20 - Need clarification from customer about which week and subscription for meal swap [R20]
+LM-7,ticket.created,1.0.0,handled,2026-12-20T03:03:21.007Z,21036,"Declined address change per R7, R8, R24 - delivery already occurred [R7, R8, R24]"
+LM-9,ticket.created,1.0.0,deferred,2026-12-20T03:03:21.255Z,14050,R20: ask customer to clarify which week to pause until [R20]
+LM-8,ticket.created,1.0.0,handled,2026-12-20T03:03:29.167Z,25181,"R6,R12,R18 - missing item refunded at meal price, resolved same day [R6, R12, R18]"
+LK-4,ticket.created,1.0.0,handled,2026-12-20T03:03:31.377Z,31968,"R22,R25 - whole order refund of 299.99 cents, no approval needed [R22, R25]"
+LR-5,ticket.created,1.0.0,deferred,2026-12-20T03:03:31.949Z,30480,"R20 - Customer's message unclear about which week for meal swap, need clarification [R20]"
+LM-6,ticket.created,1.0.0,handled,2026-12-20T03:03:38.838Z,41594,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R8, R9, R24]"
+LM-4,ticket.created,1.0.0,deferred,2026-12-20T03:03:41.562Z,50438,"Accepted; still working (services slow), will finish in the background."
+LM-11,ticket.created,1.0.0,handled,2026-12-20T03:04:06.817Z,8801,"Asked customer to clarify which week for meal swap per R20, R21 [R20, R21]"
+packing-report-w11,schedule.packing_report,1.0.0,handled,2026-12-20T03:04:07.252Z,4655,File weekly packing report for kitchen (R18) []
+LM-10,ticket.created,1.0.0,deferred,2026-12-20T03:04:08.478Z,13416,"Needs a person: two readings of the rules differ (handoff; missing action subscription_skip) [R1, R7, R9, R24]"
+LM-12,ticket.created,1.0.0,deferred,2026-12-20T03:04:09.704Z,8774,"R20 - Customer's message unclear, need to clarify which specific week to skip [R20]"
+LM-13,ticket.created,1.0.0,handled,2026-12-20T03:04:11.613Z,7207,"R20 - Customer message unclear, asking for new address [R20]"
+LM-15,ticket.created,1.0.0,deferred,2026-12-20T03:04:17.502Z,7537,R20: Customer's message unclear - need to clarify which week the pause should start [R20]
+LM-14,ticket.created,1.0.0,handled,2026-12-20T03:04:17.833Z,10724,"R6, R12, R18 - Refunded €28.18 for missing meal, ticket resolved [R6, R12, R18]"
+LR-6,ticket.created,1.0.0,deferred,2026-12-20T03:04:18.258Z,18848,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R8, R9, R24]"
+LK-5,ticket.created,1.0.0,deferred,2026-12-20T03:04:25.599Z,23014,"Needs a person: two readings of the rules differ (handoff; paid out 30001 / 0) [R22, R27]"
+LR-7,ticket.created,1.0.0,deferred,2026-12-20T03:04:26.480Z,15175,R20 - customer needs to clarify the new address [R20]
+LM-17,ticket.created,1.0.0,deferred,2026-12-20T03:04:27.013Z,11109,"R20, R21 - needs clarification on which week the customer wants to swap [R20, R21]"
+LM-19,ticket.created,1.0.0,deferred,2026-12-20T03:04:32.780Z,11052,R20: customer's message did not specify the new address; asked for clarification and set ticket pending. [R20]
+LM-20,ticket.created,1.0.0,handled,2026-12-20T03:04:41.191Z,16153,"Missing item claim declined under R6 and R23; no money moved; case solved. [R6, R23, R12]"
+LM-16,ticket.created,1.0.0,handled,2026-12-20T03:04:44.162Z,31310,"Needs a person: two readings of the rules differ (subscription_skip.subscription_id null != ""sub-LM16""; subscription_skip.week null != ""2026-W11"") [R1, R7, R9, R24]"
+LM-18,ticket.created,1.0.0,handled,2026-12-20T03:04:44.711Z,25937,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R9, R24]"
+LM-21,ticket.created,1.0.0,deferred,2026-12-20T03:04:55.319Z,27597,"R20,R21: ask customer for pause week [R2, R20, R21]"
+LK-6,ticket.created,1.0.0,deferred,2026-12-20T03:04:55.916Z,36819,"The customer reports missing items (a complaint). Missing items are refunded at the meal's price: 2 x €9.50 = €19.00 (1900 cents). Because the customer is an office customer (id starts 'office-'), Tom"
+LM-23,ticket.created,1.0.0,deferred,2026-12-20T03:04:59.228Z,25666,"R5,R20,R21 - ask customer to clarify which meal to swap [R5, R20, R21]"
+LR-8,ticket.created,1.0.0,handled,2026-12-20T03:05:01.313Z,38003,"R6,R12,R22,R25 - missing item refund of €73.96 [R6, R12, R22, R25]"
+LM-25,ticket.created,1.0.0,deferred,2026-12-20T03:05:04.661Z,25142,"R4, R16, R18, R19 - Address change handoff [R4, R16, R18, R19]"
+LM-22,ticket.created,1.0.0,deferred,2026-12-20T03:05:06.142Z,35501,"Customer asked to skip but did not specify which week; need clarification per R21 [R1, R7, R8, R9, R24]"
+LM-28,ticket.created,1.0.0,deferred,2026-12-20T03:05:06.281Z,17955,"R1, R7, R9, R24 - Asked customer to clarify which week to skip and confirm subscription details [R1, R7, R9, R24]"
+LR-9,ticket.created,1.0.0,deferred,2026-12-20T03:05:07.405Z,32450,"Per R20, customer needs to clarify which specific week to pause until for a valid pause request [R20]"
+LM-24,ticket.created,1.0.0,deferred,2026-12-20T03:05:08.441Z,31834,"R1,R7,R9,R24 - need week clarification [R1, R7, R9, R24]"
+LM-27,ticket.created,1.0.0,deferred,2026-12-20T03:05:10.272Z,24874,"R2, R20, R21 - Asked customer to clarify the week they want the pause to end [R2, R20, R21]"
+LM-29,ticket.created,1.0.0,handled,2026-12-20T03:05:11.768Z,15976,R20 - Customer's message unclear about which week for meal swap; asked for clarification [R20]
+LM-26,ticket.created,1.0.0,deferred,2026-12-20T03:05:18.048Z,35446,"Needs a person: two readings of the rules differ (paid out 2662 / 0) [R6, R12, R15, R18]"
+LK-8,ticket.created,1.0.0,deferred,2026-12-20T03:05:20.052Z,27128,"R20, R21 - Customer's message is unclear; need clarification on delivery issue and credit request [R20, R21]"
+LK-7,ticket.created,1.0.0,deferred,2026-12-20T03:05:20.289Z,44154,R19: Ticket escalated to Tomas in #office-orders as not resolved by 09:00 Irish time [R19]
+LR-12,ticket.created,1.0.0,handled,2026-12-20T03:05:32.708Z,22184,"Needs a person: two readings of the rules differ (subscription_skip.week ""next week"" != ""2026-W11"") [R1, R7, R9, R24]"
+LR-10,ticket.created,1.0.0,deferred,2026-12-20T03:05:37.318Z,50442,"Accepted; still working (services slow), will finish in the background."
+LR-11,ticket.created,1.0.0,deferred,2026-12-20T03:05:38.579Z,39562,"Needs a person: two readings of the rules differ (ask_customer; missing action subscription_swap) [R5, R7, R9]"
+LR-13,ticket.created,1.0.0,handled,2026-12-20T03:05:38.614Z,16463,"R4, R7, R9, R24 - Asked customer to provide new address for address change [R4, R7, R9, R24]"
+LK-9,ticket.created,1.0.0,deferred,2026-12-20T03:05:43.631Z,33721,"Needs a person: two readings of the rules differ (handoff; paid out 5900 / 0) [R6, R12, R22]"
+LK-10,ticket.created,1.0.0,handled,2026-12-20T03:05:52.031Z,25466,"Needs a person: two readings of the rules differ (paid out 5900 / 0) [R6, R12, R22]"
+LR-14,ticket.created,1.0.0,handled,2026-12-20T03:05:56.763Z,22944,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R6, R12, R15]"
+LR-15,ticket.created,1.0.0,handled,2026-12-20T03:06:02.839Z,17289,"Per R20, the customer's message is unclear - need to clarify which week to pause until per R2 [R20]"
+LR-16,ticket.created,1.0.0,deferred,2026-12-20T03:06:14.375Z,17146,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R9, R24]"
+LR-17,ticket.created,1.0.0,deferred,2026-12-20T03:06:18.091Z,9142,"R20 - Customer's message is unclear, need to ask which specific week they want to swap for [R20]"
+LK-12,ticket.created,1.0.0,handled,2026-12-20T03:06:27.604Z,27494,"Needs a person: the client's service refused payments_refund: ""exceeds_remaining"""
+LK-11,ticket.created,1.0.0,deferred,2026-12-20T03:06:33.841Z,50455,"Accepted; still working (services slow), will finish in the background."
+LR-18,ticket.created,1.0.0,handled,2026-12-20T03:06:42.916Z,22271,"Needs a person: two readings of the rules differ (handoff; subscription_skip.subscription_id ""cust-LR18"" != ""sub-LR18""; subscription_skip.week ""next week"" != ""2026-W11"") [R1, R7, R9, R24]"
+LK-13,ticket.created,1.0.0,handled,2026-12-20T03:06:43.441Z,26424,"Refunded €25.00 for missing meals per R6, R12, R18 [R6, R12, R18]"
+LR-19,ticket.created,1.0.0,handled,2026-12-20T03:06:48.101Z,15772,"R20 - Customer request unclear, asking for clarification on new address [R20]"
+LK-14,ticket.created,1.0.0,handled,2026-12-20T03:07:00.217Z,26746,"R6,R12,R22,R25 - refunded €7.50 for spoiled yoghurt and €64.00 for missing items [R6, R12, R22, R25]"
+LR-21,ticket.created,1.0.0,deferred,2026-12-20T03:07:09.030Z,13306,R20 - Customer needs to clarify subscription status [R20]
+LK-15,ticket.created,1.0.0,handled,2026-12-20T03:07:11.923Z,21675,"R6, R12 - Refunded missing meal €12.50 to customer's card [R6, R12]"
+LR-20,ticket.created,1.0.0,deferred,2026-12-20T03:07:12.373Z,28334,"Needs a person: two readings of the rules differ (ask_customer; paid out 7240 / 0) [R6, R12, R18]"
+LK-16,ticket.created,1.0.0,handled,2026-12-20T03:07:20.619Z,23804,the same problem as LK-15 [R17]
+LR-22,ticket.created,1.0.0,deferred,2026-12-20T03:07:22.638Z,15163,"Needs a person: two readings of the rules differ (ask_customer; subscription_skip.subscription_id null != ""sub-LR22""; subscription_skip.week null != ""2026-W11"") [R1, R7, R9, R24]"
+LR-23,ticket.created,1.0.0,deferred,2026-12-20T03:07:28.108Z,8942,"R20 - Customer's message is unclear about which specific week they want to make the swap, need to clarify before processing [R20]"
+LR-24,ticket.created,1.0.0,deferred,2026-12-20T03:07:42.667Z,9035,R20: Customer's message unclear - need to clarify which specific week to skip [R20]
+LK-17,ticket.created,1.0.0,handled,2026-12-20T03:07:44.533Z,20887,"R6,R12,R22,R25 - Refunded €2.50 for spoiled milk with photo attached [R6, R12, R22, R25]"
+LR-25,ticket.created,1.0.0,deferred,2026-12-20T03:08:07.812Z,25297,"Needs a person: two readings of the rules differ (orders_update_address.address ""new address"" != ""new address provided by customer"") [R4, R7, R24]"
+LR-26,ticket.created,1.0.0,handled,2026-12-20T03:08:12.100Z,17666,"Needs a person: the whole order would be paid back, though the customer does not say that nothing arrived; a payment, though no item with a problem was named [R6, R12, R18]"
+LR-27,ticket.created,1.0.0,deferred,2026-12-20T03:08:15.718Z,9786,"Per R20, customer's message is unclear - need to ask which week to pause until [R20]"
+LK-18,ticket.created,1.0.0,handled,2026-12-20T03:08:17.378Z,20385,"R6, R12, R18 - Refunded €14.00 for missing curry item from order LKO-18 [R6, R12, R18]"
+LR-28,ticket.created,1.0.0,deferred,2026-12-20T03:08:41.290Z,23663,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R8, R9, R24]"
+LR-29,ticket.created,1.0.0,deferred,2026-12-20T03:08:42.058Z,12751,"R20, R21 - needs clarification from customer on which week the meal swap should apply to [R20, R21]"
+LK-19,ticket.created,1.0.0,deferred,2026-12-20T03:08:46.952Z,16608,"Needs a person: two readings of the rules differ (ask_customer; paid out 1250 / 0) [R6, R12, R15]"
+LR-30,ticket.created,1.0.0,deferred,2026-12-20T03:08:48.125Z,7210,"R20: Customer's skip request doesn't specify which week to skip, need clarification [R20]"
+LR-31,ticket.created,1.0.0,deferred,2026-12-20T03:09:07.264Z,14658,R20: ask customer to clarify what they want [R20]
+LK-20,ticket.created,1.0.0,handled,2026-12-20T03:09:19.343Z,14973,"R6, R12 [R6, R12]"
+LR-33,ticket.created,1.0.0,deferred,2026-12-20T03:09:21.901Z,5796,R20 ask for clarification [R20]
+LR-32,ticket.created,1.0.0,deferred,2026-12-20T03:09:24.075Z,18521,"Needs a person: two readings of the rules differ (paid out 2361 / 7084) [R6, R12, R18]"
+LR-34,ticket.created,1.0.0,deferred,2026-12-20T03:09:38.946Z,11152,"R7,R8,R24 [R7, R8, R24]"
+LR-35,ticket.created,1.0.0,deferred,2026-12-20T03:09:47.866Z,8435,"R20, R21 - clarification needed [R20, R21]"
+LR-36,ticket.created,1.0.0,deferred,2026-12-20T03:10:07.371Z,16174,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R8, R9, R24]"
+LR-37,ticket.created,1.0.0,deferred,2026-12-20T03:10:16.972Z,13692,R20: ask customer to clarify which delivery week the address change should apply to [R20]
+LR-38,ticket.created,1.0.0,handled,2026-12-20T03:10:24.774Z,10249,"R6,R12,R18 - missing-item refund of €25.06 [R6, R12, R18]"
+LR-39,ticket.created,1.0.0,deferred,2026-12-20T03:10:39.767Z,13452,"R20,R21 [R20, R21]"
+LR-41,ticket.created,1.0.0,deferred,2026-12-20T03:10:58.169Z,8644,"R5,R7,R9,R24 - need customer clarification on week and swap [R5, R7, R9, R24]"
+LR-40,ticket.created,1.0.0,handled,2026-12-20T03:10:58.923Z,21043,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R9, R24]"
+LK-26,ticket.created,1.0.0,handled,2026-12-20T03:10:59.482Z,15443,"R6, R12 - refund of 1250 cents for missing meal [R6, R12]"
+LR-42,ticket.created,1.0.0,deferred,2026-12-20T03:11:18.339Z,17090,"Needs a person: two readings of the rules differ (subscription_skip.week ""2026-03-16"" != ""2026-W11"") [R1, R7, R9, R24]"
+LR-43,ticket.created,1.0.0,deferred,2026-12-20T03:11:20.234Z,7349,R20 ask for new address [R20]
+LR-44,ticket.created,1.0.0,deferred,2026-12-20T03:11:32.396Z,7845,R20: ask customer to clarify which meal was missing [R20]
+LK-36,ticket.created,1.0.0,handled,2026-12-20T03:11:37.722Z,20393,"R6,R12,R22,R25 [R6, R12, R22, R25]"
+LR-45,ticket.created,1.0.0,deferred,2026-12-20T03:11:49.891Z,13615,R20 [R20]
+LR-46,ticket.created,1.0.0,deferred,2026-12-20T03:12:00.954Z,12996,"R20, R21 - Asked customer to clarify which specific week they want to skip [R20, R21]"
+LR-47,ticket.created,1.0.0,deferred,2026-12-20T03:12:10.604Z,11024,"R20, R21 - Customer asked to clarify which week for meal swap [R20, R21]"
+LR-48,ticket.created,1.0.0,handled,2026-12-20T03:12:25.292Z,13974,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R8, R9, R24]"
+LR-49,ticket.created,1.0.0,deferred,2026-12-20T03:12:28.487Z,5469,R20: ask customer to clarify what they want [R20]
+LR-50,ticket.created,1.0.0,handled,2026-12-20T03:12:48.075Z,13465,"Needs a person: two readings of the rules differ (paid out 717 / 2350) [R6, R12, R18]"
+LR-51,ticket.created,1.0.0,deferred,2026-12-20T03:12:54.380Z,8068,R20: ask customer to clarify pause type and subscription ID [R20]
+LR-52,ticket.created,1.0.0,handled,2026-12-20T03:13:11.290Z,13364,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R9, R24]"
+LK-27,ticket.created,1.0.0,handled,2026-12-20T03:13:18.975Z,21157,"R6, R12 - refund of €12.50 for missing meal [R6, R12]"
+LR-53,ticket.created,1.0.0,deferred,2026-12-20T03:13:32.014Z,22284,"R5,R20,R21 - asking customer to clarify which week for the meal swap [R5, R20, R21]"
+LR-54,ticket.created,1.0.0,handled,2026-12-20T03:13:40.682Z,19367,"Needs a person: two readings of the rules differ (missing action subscription_skip) [R1, R7, R9, R24]"
+LR-55,ticket.created,1.0.0,deferred,2026-12-20T03:13:45.798Z,12774,"Needs a person: two readings of the rules differ (handoff; orders_update_address.address """" != ""my new address"") [R4, R7, R8, R18]"
+LR-56,ticket.created,1.0.0,deferred,2026-12-20T03:13:52.052Z,7318,"R6,R12,R23 [R6, R12, R23]"
+LR-57,ticket.created,1.0.0,deferred,2026-12-20T03:14:07.389Z,11046,"R2, R20, R21 - pause ticket requires customer to clarify end week before any action; R16 office customer change posted to #office-orders [R2, R20, R21]"
+LR-58,ticket.created,1.0.0,handled,2026-12-20T03:14:17.314Z,7719,"R1,R7,R8,R24 [R1, R7, R8, R24]"
+LR-59,ticket.created,1.0.0,deferred,2026-12-20T03:14:29.337Z,9552,"Asked customer to clarify which week's box the meal swap applies to (R5, R20, R21) [R5, R20, R21]"
+LR-60,ticket.created,1.0.0,deferred,2026-12-20T03:14:36.965Z,5513,"R1,R7,R24 [R1, R7, R24]"
+LR-61,ticket.created,1.0.0,handled,2026-12-20T03:14:57.912Z,14820,"R4,R7,R8,R9,R24 [R4, R7, R8, R9, R24]"
+LR-62,ticket.created,1.0.0,deferred,2026-12-20T03:15:09.179Z,14425,"R6,R12,R15 - refund of €21.94 for missing meal [R6, R12, R15] (awaiting approval)"
+LR-63,ticket.created,1.0.0,deferred,2026-12-20T03:15:20.386Z,12802,"R20/R21: ask customer to clarify pause week [R2, R20, R21]"
+LK-28,ticket.created,1.0.0,handled,2026-12-20T03:15:28.056Z,16093,"R6,R12 - refund missing meal to card [R6, R12, R15]"
+LR-65,ticket.created,1.0.0,deferred,2026-12-20T03:15:37.934Z,8016,"R5,R20,R21 [R5, R20, R21]"
+LR-64,ticket.created,1.0.0,deferred,2026-12-20T03:15:38.374Z,19920,"R1, R20, R21 - Asked customer to clarify which week they want to skip [R1, R20, R21]"
+LR-66,ticket.created,1.0.0,handled,2026-12-20T03:15:57.981Z,16459,"Needs a person: two readings of the rules differ (ask_customer; missing action subscription_skip) [R1, R7, R9, R24]"
+LR-67,ticket.created,1.0.0,deferred,2026-12-20T03:16:00.612Z,7392,"The customer requests an address change for their next box. Because they are an office customer, Tomas's approval in #office-orders is required before any change can be made. All tickets must be resol"
+LR-69,ticket.created,1.0.0,deferred,2026-12-20T03:16:29.438Z,12843,"R20,R21 [R20, R21]"
+LR-68,ticket.created,1.0.0,deferred,2026-12-20T03:16:34.113Z,29196,"Needs a person: two readings of the rules differ (ask_customer; paid out 6616 / 0) [R6, R12, R15]"
+LR-70,ticket.created,1.0.0,deferred,2026-12-20T03:16:44.069Z,15138,"Needs a person: two readings of the rules differ (subscription_skip.subscription_id null != ""cust-LR70""; subscription_skip.week null != ""next week"") [R1, R7, R9, R24]"
+LR-71,ticket.created,1.0.0,deferred,2026-12-20T03:16:46.726Z,6349,"R5,R20,R21 - asking customer to clarify which meal to swap [R5, R20, R21]"
+LR-72,ticket.created,1.0.0,handled,2026-12-20T03:17:06.632Z,14578,"Needs a person: two readings of the rules differ (ask_customer; subscription_skip.subscription_id null != ""cust-LR72""; subscription_skip.week null != ""next week"") [R1, R7, R24]"
+LR-73,ticket.created,1.0.0,deferred,2026-12-20T03:17:09.557Z,5349,"The customer requests an address change for their next box. Because they are an office customer, Tomas's approval in #office-orders is required before any change can be made. All tickets must be resol"
+LR-74,ticket.created,1.0.0,deferred,2026-12-20T03:17:23.893Z,8647,"R6,R23 - claim 9 days old, past 7-day deadline [R6, R23, R12]"
+LR-75,ticket.created,1.0.0,deferred,2026-12-20T03:17:37.582Z,10477,"R2,R20,R21 [R2, R20, R21]"
+LK-37,ticket.created,1.0.0,handled,2026-12-20T03:17:38.513Z,13763,"R6,R12,R22,R25 [R6, R12, R22, R25]"
+LR-76,ticket.created,1.0.0,deferred,2026-12-20T03:17:47.307Z,8684,"Asked customer to clarify which week to skip per R1, R7, R24 [R1, R7, R24]"
+LR-77,ticket.created,1.0.0,deferred,2026-12-20T03:17:58.512Z,8209,"R5,R20,R21 [R5, R20, R21]"
+LR-78,ticket.created,1.0.0,deferred,2026-12-20T03:18:05.997Z,3959,"Asked customer to clarify which week to skip per R1, R7, R24 [R1, R7, R24]"
+LR-79,ticket.created,1.0.0,deferred,2026-12-20T03:18:30.398Z,16728,"Needs a person: two readings of the rules differ (orders_update_address.address ""Please send my next box to my new address."" != ""new address"") [R4, R7, R8, R18]"
+LR-80,ticket.created,1.0.0,handled,2026-12-20T03:18:37.856Z,12504,"Needs a person: two readings of the rules differ (paid out 6460 / 0) [R6, R12, R18]"
+LR-81,ticket.created,1.0.0,deferred,2026-12-20T03:18:46.634Z,9640,R20 [R20]
+LR-82,ticket.created,1.0.0,deferred,2026-12-20T03:18:51.070Z,2189,"Asked customer to clarify which week to skip per R1, R7, R24 [R1, R7, R24]"
+LR-83,ticket.created,1.0.0,deferred,2026-12-20T03:19:08.915Z,8609,"R20,R21 [R20, R21]"
+LR-84,ticket.created,1.0.0,deferred,2026-12-20T03:19:14.354Z,2118,"Asked customer to clarify which week to skip per R1, R7, R24 [R1, R7, R24]"
+LR-85,ticket.created,1.0.0,deferred,2026-12-20T03:19:33.761Z,10014,R20: ask customer for new address [R20]
+LR-86,ticket.created,1.0.0,handled,2026-12-20T03:19:48.845Z,13261,"R6, R12 [R6, R12]"
+LR-87,ticket.created,1.0.0,deferred,2026-12-20T03:20:15.513Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-88,ticket.created,1.0.0,deferred,2026-12-20T03:20:27.292Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-89,ticket.created,1.0.0,deferred,2026-12-20T03:20:38.922Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-21,ticket.created,1.0.0,deferred,2026-12-20T03:20:40.009Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-90,ticket.created,1.0.0,deferred,2026-12-20T03:20:50.598Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-91,ticket.created,1.0.0,deferred,2026-12-20T03:21:02.266Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-22,ticket.created,1.0.0,deferred,2026-12-20T03:21:13.510Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-92,ticket.created,1.0.0,deferred,2026-12-20T03:21:14.020Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-93,ticket.created,1.0.0,deferred,2026-12-20T03:21:25.741Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-94,ticket.created,1.0.0,deferred,2026-12-20T03:21:37.389Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-23,ticket.created,1.0.0,deferred,2026-12-20T03:21:46.830Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-95,ticket.created,1.0.0,deferred,2026-12-20T03:21:49.048Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-96,ticket.created,1.0.0,deferred,2026-12-20T03:22:00.763Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-97,ticket.created,1.0.0,deferred,2026-12-20T03:22:12.416Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-24,ticket.created,1.0.0,deferred,2026-12-20T03:22:20.175Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-98,ticket.created,1.0.0,deferred,2026-12-20T03:22:24.062Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-99,ticket.created,1.0.0,deferred,2026-12-20T03:22:35.805Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-100,ticket.created,1.0.0,deferred,2026-12-20T03:22:47.436Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LK-25,ticket.created,1.0.0,deferred,2026-12-20T03:22:53.537Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-101,ticket.created,1.0.0,deferred,2026-12-20T03:22:59.107Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-102,ticket.created,1.0.0,deferred,2026-12-20T03:23:10.781Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-103,ticket.created,1.0.0,deferred,2026-12-20T03:23:22.458Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-104,ticket.created,1.0.0,deferred,2026-12-20T03:23:34.166Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-105,ticket.created,1.0.0,deferred,2026-12-20T03:23:45.835Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-106,ticket.created,1.0.0,deferred,2026-12-20T03:23:57.493Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-107,ticket.created,1.0.0,deferred,2026-12-20T03:24:14.193Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).
+LR-108,ticket.created,1.0.0,deferred,2026-12-20T03:24:20.837Z,,Accepted; finishing after a service error (the new version is being switched in; this ticket follows the new rules).

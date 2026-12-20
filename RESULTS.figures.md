@@ -325,3 +325,119 @@ Live steps with a model (one stage of one delivery): 760. Steps where at least o
 | qwen/qwen4-35b-a3b | error TimeoutError | 306 |
 | qwen/qwen4-35b-a3b | ok | 3 |
 | qwen/qwen4-35b-a3b | http 502 | 3 |
+
+## friday-run4 (data/archive-01a2915e-6492-7199-9010-cc76834b4695-1797737503792.sqlite)
+
+### Per stage
+
+| Stage | Calls | Tokens in | Tokens out | Cost | Time |
+|---|---|---|---|---|---|
+| analyse | 2 | 0 | 0 | $0.000000 | 292.1 s |
+| analyse.clarify | 3 | 4580 | 659 | $0.001443 | 11.7 s |
+| analyse.facts_audit | 8 | 8562 | 2719 | $0.003300 | 27.9 s |
+| analyse.mold | 6 | 12531 | 10269 | $0.005361 | 131.8 s |
+| analyse.notices | 15 | 5767 | 5053 | $0.004320 | 53.8 s |
+| analyse.plan_questions | 13 | 19550 | 4737 | $0.007544 | 71.7 s |
+| analyse.rules_audit | 4 | 7346 | 2150 | $0.003189 | 22.5 s |
+| app.act | 171 | 395155 | 26281 | $0.043426 | 443.6 s |
+| app.decide_agent | 131 | 265627 | 18744 | $0.043574 | 416.0 s |
+| app.gather | 11 | 11748 | 741 | $0.000899 | 18.7 s |
+| app.read | 64 | 123022 | 24908 | $0.021606 | 341.1 s |
+| app.second_opinion | 58 | 120200 | 10082 | $0.032106 | 190.0 s |
+| app.third_opinion | 66 | 94451 | 11282 | $0.006528 | 152.9 s |
+| evaluate.adjudicate | 11 | 43986 | 5551 | $0.013238 | 64.7 s |
+| evaluate.examine | 17 | 64061 | 52579 | $0.051088 | 480.1 s |
+| evaluate.gate | 11 | 0 | 0 | $0.000000 | 0.0 s |
+| evaluate.mutation | 3 | 0 | 0 | $0.000000 | 0.0 s |
+| implement | 11 | 50933 | 22938 | $0.014268 | 379.9 s |
+| plan.change | 10 | 2232 | 604 | $0.000666 | 49.2 s |
+| release | 2 | 0 | 0 | $0.000000 | 670.7 s |
+
+### Per accepted change
+
+| Change order | Ledger rows | Cost | Model time | Wall time (first to last trace) |
+|---|---|---|---|---|
+| larkspur-change-1 | 38 | $0.040571 | 523.0 s | 624.7 s |
+
+### Per delivery
+
+168 deliveries; model cost $0.146942 in total, $0.000875 per delivery; answer time median 15.4 s, max 50.5 s. Per-delivery rows: deliveries/friday-run4-*.csv.
+
+### Per stage and model (routing)
+
+| Stage | Model | Calls | Answered | Cost | Cost per answer | Average time |
+|---|---|---|---|---|---|---|
+| analyse.clarify | nvidia/nemotron-3.5-super-vl-120b-a12b | 3 | 3 | $0.001443 | $0.000481 | 3.9 s |
+| analyse.facts_audit | nvidia/nemotron-3.5-super-vl-120b-a12b | 4 | 3 | $0.003125 | $0.001042 | 3.1 s |
+| analyse.facts_audit | qwen/qwen4-35b-a3b | 1 | 0 | $0.000000 |  |  |
+| analyse.facts_audit | nvidia/nemotron-3.5-lightning-30b-a3b | 1 | 1 | $0.000176 | $0.000176 | 3.7 s |
+| analyse.facts_audit | gemini-3.5-flash-lite | 1 | 0 | $0.000000 |  |  |
+| analyse.facts_audit | gemini-3.1-flash-lite | 1 | 0 | $0.000000 |  |  |
+| analyse.mold | poolside/laguna-xs-2.1 | 4 | 4 | $0.005361 | $0.001340 | 31.2 s |
+| analyse.mold | gemini-3.7-flash | 1 | 0 | $0.000000 |  |  |
+| analyse.mold | gemini-3-flash-preview | 1 | 0 | $0.000000 |  |  |
+| analyse.notices | nvidia/nemotron-3.5-super-vl-120b-a12b | 7 | 4 | $0.004077 | $0.001019 | 4.8 s |
+| analyse.notices | qwen/qwen4-35b-a3b | 3 | 0 | $0.000000 |  |  |
+| analyse.notices | nvidia/nemotron-3.5-lightning-30b-a3b | 3 | 3 | $0.000243 | $0.000081 | 3.6 s |
+| analyse.notices | gemini-3.5-flash-lite | 1 | 0 | $0.000000 |  |  |
+| analyse.notices | gemini-3.1-flash-lite | 1 | 0 | $0.000000 |  |  |
+| analyse.plan_questions | nvidia/nemotron-3.5-super-vl-120b-a12b | 8 | 7 | $0.007388 | $0.001055 | 9.3 s |
+| analyse.plan_questions | poolside/laguna-xs-2.1 | 1 | 1 | $0.000156 | $0.000156 | 1.1 s |
+| analyse.plan_questions | gemini-3.6-flash | 1 | 0 | $0.000000 |  |  |
+| analyse.plan_questions | gemini-3.5-flash | 1 | 0 | $0.000000 |  |  |
+| analyse.plan_questions | gemini-3-flash-preview | 1 | 0 | $0.000000 |  |  |
+| analyse.plan_questions | anthropic/claude-sonnet-5.5 | 1 | 0 | $0.000000 |  |  |
+| analyse.rules_audit | nvidia/nemotron-3.5-super-vl-120b-a12b | 4 | 4 | $0.003189 | $0.000797 | 5.6 s |
+| app.act | nvidia/nemotron-3.5-lightning-30b-a3b | 90 | 82 | $0.012486 | $0.000152 | 2.0 s |
+| app.act | poolside/laguna-xs-2.1 | 59 | 59 | $0.017473 | $0.000296 | 3.2 s |
+| app.act | nvidia/nemotron-3.5-super-vl-120b-a12b | 18 | 12 | $0.013467 | $0.001122 | 3.4 s |
+| app.act | qwen/qwen4-35b-a3b | 4 | 0 | $0.000000 |  |  |
+| app.decide_agent | poolside/laguna-xs-2.1 | 94 | 93 | $0.024547 | $0.000264 | 3.4 s |
+| app.decide_agent | nvidia/nemotron-3.5-super-vl-120b-a12b | 36 | 36 | $0.019026 | $0.000529 | 2.5 s |
+| app.decide_agent | qwen/qwen4-35b-a3b | 1 | 0 | $0.000000 |  |  |
+| app.gather | nvidia/nemotron-3.5-lightning-30b-a3b | 8 | 8 | $0.000518 | $0.000065 | 2.0 s |
+| app.gather | poolside/laguna-xs-2.1 | 3 | 3 | $0.000380 | $0.000127 | 0.9 s |
+| app.read | poolside/laguna-xs-2.1 | 31 | 31 | $0.011014 | $0.000355 | 6.7 s |
+| app.read | nvidia/nemotron-3.5-lightning-30b-a3b | 22 | 21 | $0.003508 | $0.000167 | 4.3 s |
+| app.read | nvidia/nemotron-3.5-super-vl-120b-a12b | 11 | 11 | $0.007084 | $0.000644 | 3.6 s |
+| app.second_opinion | nvidia/nemotron-3.5-super-vl-120b-a12b | 58 | 57 | $0.032106 | $0.000563 | 3.1 s |
+| app.third_opinion | nvidia/nemotron-3.5-lightning-30b-a3b | 46 | 40 | $0.006528 | $0.000163 | 3.1 s |
+| app.third_opinion | qwen/qwen4-35b-a3b | 20 | 0 | $0.000000 |  |  |
+| evaluate.adjudicate | nvidia/nemotron-3.5-super-vl-120b-a12b | 11 | 11 | $0.013238 | $0.001203 | 5.9 s |
+| evaluate.examine | nvidia/nemotron-3.5-super-vl-120b-a12b | 15 | 14 | $0.050085 | $0.003578 | 29.9 s |
+| evaluate.examine | qwen/qwen4-35b-a3b | 1 | 0 | $0.000000 |  |  |
+| evaluate.examine | nvidia/nemotron-3.5-lightning-30b-a3b | 1 | 0 | $0.001002 |  |  |
+| implement | poolside/laguna-xs-2.1 | 11 | 11 | $0.014268 | $0.001297 | 34.5 s |
+| plan.change | poolside/laguna-xs-2.1 | 3 | 2 | $0.000263 | $0.000132 | 4.1 s |
+| plan.change | qwen/qwen4-35b-a3b | 1 | 0 | $0.000000 |  |  |
+| plan.change | nvidia/nemotron-3.5-super-vl-120b-a12b | 1 | 1 | $0.000403 | $0.000403 | 4.3 s |
+| plan.change | gemini-3.7-flash | 1 | 0 | $0.000000 |  |  |
+| plan.change | gemini-3.6-flash | 1 | 0 | $0.000000 |  |  |
+| plan.change | gemini-3.5-flash | 1 | 0 | $0.000000 |  |  |
+| plan.change | gemini-3-flash-preview | 1 | 0 | $0.000000 |  |  |
+| plan.change | anthropic/claude-sonnet-5.5 | 1 | 0 | $0.000000 |  |  |
+
+Live steps with a model (one stage of one delivery): 426. Steps where at least one call failed: 34. Of those, steps that still got an answer from a retry or the next model: 33.
+
+### Model calls by outcome (routing evidence)
+
+| Model | Outcome | Calls |
+|---|---|---|
+| anthropic/claude-sonnet-5.5 | http 403 | 2 |
+| gemini-3-flash-preview | http 429 | 2 |
+| gemini-3-flash-preview | error TypeError | 1 |
+| gemini-3.1-flash-lite | http 429 | 2 |
+| gemini-3.5-flash | http 429 | 2 |
+| gemini-3.5-flash-lite | http 429 | 2 |
+| gemini-3.6-flash | http 429 | 2 |
+| gemini-3.7-flash | http 429 | 2 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | ok | 155 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | unparseable | 15 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | error TimeoutError | 1 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | ok | 163 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | unparseable | 12 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | error TimeoutError | 1 |
+| poolside/laguna-xs-2.1 | ok | 204 |
+| poolside/laguna-xs-2.1 | error TypeError | 1 |
+| poolside/laguna-xs-2.1 | error TimeoutError | 1 |
+| qwen/qwen4-35b-a3b | http 429 | 31 |

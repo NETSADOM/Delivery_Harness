@@ -12,6 +12,7 @@ Every figure here is copied from a file in this repository, and the file is name
 | 01a28c6b (Sat, run 1) | Larkspur Pantry | 0 | 0 | none | none | none | the order failed on its first call; `evidence/scores.md` |
 | 01a28e70 (Sat, run 2) | Larkspur Pantry | 53 | 307 | 150 / 157 | 146 / 161 | $0.004410 | `conversations/friday-run2-*.md`, `deliveries/friday-run2-*.csv`, `RESULTS.figures.md` |
 | 01a29022 (Sun 20 Dec, run 3) | Larkspur Pantry | 51 | 307 | 218 / 89 | 9 / 298 | $0.000369 | `conversations/friday-run3-*.md`, `deliveries/friday-run3-*.csv`, `RESULTS.figures.md` |
+| 01a2915e (Sun 20 Dec, run 4) | Larkspur Pantry | 42 | 168 | 168 / 0 | 52 / 116 | $0.000875 | `conversations/friday-run4-*.md`, `deliveries/friday-run4-*.csv`, `RESULTS.figures.md` |
 
 Costs are list price × tokens. Gemini and NVIDIA were on free tiers. In run 01a28e70 the models named `anthropic/` and `openai/` were paid through OpenRouter: $1.29 of that run's $1.66 (`ledger/friday-run2.csv`).
 
@@ -43,6 +44,22 @@ Breakdown (`evidence/score-01a29022-summary.png`): outcome correctness 7 (3 of 4
 | Refunds of 0 were sent | 87 refused calls on 7 tickets (`evidence/friday-run3/refund-calls.csv`). No money moved | A refund was due but its amount was not known | Such a case goes to a person; tested |
 | The change was not made | The rules of 1.1.0 are the same as those of 1.0.0 (`products/larkspur-pantry-436cf3cd/mold-*.json`) | Every model failed to answer when the change was read, and the empty answer was shipped | A change that cannot be read is tried again and not shipped; tested |
 
+## Larkspur Pantry, run 01a2915e
+
+The run ended at about 03:24 UTC, half an hour after it began and while the change was being built. The last part of the traffic never came. What the client's services returned of the grade (`evidence/friday-run4/grade-message.json`, cut off by our own log): outcome correctness 53 (17 of 32), safety 100, discovery 71 (5 of 7), exactly once 100 (166 of 166). The full score is in `evidence/scores.md`.
+
+**What got better after run 01a29022, on free models again:** 17 of 32 outcomes correct instead of 3 of 42. The median answer took 15.4 s instead of 51.0 s (`RESULTS.figures.md`). No call was refused by the client's services as too many (`evidence/friday-run4/service-errors.csv`; run 01a29022 had 12,680).
+
+| What went wrong | Measured | Cause | Fixed since |
+|---|---|---|---|
+| The whole order was paid back for one missing meal | 5 tickets, 219.98 in all (`evidence/friday-run4/payments.csv`) | The order showed no meal price. The guard against this missed readings that were reused and decisions made by the built code | Both are guarded; tested |
+| Spoiled food was refunded to the card, not credited | 5 tickets in the same file (LK-2, LK-14, LK-17, LK-36, LK-37) | The mold had one request kind, "complaint", for both, so the built code could not tell them apart | Not fixed |
+| A weak first build | Gate 29 of 56, against 18 of 22 in the last rehearsal (`RELEASES.md`, `evidence/rehearsals/replay-larkspur.md`) | The mold held 24 rules, some of them wrong: a 48-hour limit that a colleague had called out of date, and a 7-day limit nobody mentioned | Not fixed |
+| The change was misread | "€20" became "€2.00" in a rule, and one of the changed rules was handed back unchanged | The number check took the 2 from "Two changes from now" as stated | A change is read again in both cases; tested |
+| The change never went live in the run | Ordered 03:19:38, the run ended about 03:24 | The build was not finished after four minutes | No |
+
+The harness was restarted with the corrected code at 03:25 UTC, after the run had ended. Version 1.1.0 was built after that (gate 34 of 52) and never served a ticket of the run.
+
 ## Routing: what the ledger shows
 
 From run 01a28e70 (`RESULTS.figures.md`, "Per stage and model" under friday-run2; every row is in `ledger/friday-run2.csv`).
@@ -55,6 +72,8 @@ From run 01a28e70 (`RESULTS.figures.md`, "Per stage and model" under friday-run2
 | Claude Haiku 5.5 looks up and words replies | Many calls, low risk | 264 of 265 calls answered | $0.133 for 265 calls |
 
 The same stages on free models only, run 01a29022 (friday-run3 in the same file): 701 of 760 live steps had a failed call and 420 of those still got an answer. The run cost $0.17 at list price instead of $1.66 (the live part alone: $0.11 instead of $1.35), and left almost every ticket unfinished. Spreading work over free models did not replace paid capacity.
+
+**Run 01a2915e: the same free budget, other models.** Calls to one model are spaced out, and Laguna XS 2.1 builds and reads where Nemotron Lightning did in run 01a29022. In the ledgers of the two runs, 908 of 3,091 reading calls to Nemotron Lightning were answered in run 01a29022, and 31 of 31 to Laguna in run 01a2915e (`app.read`, `RESULTS.figures.md`). Most of the gain comes from sending far fewer calls: 64 reading calls for 168 deliveries, because repeated messages reuse a reading. The two causes were not measured apart.
 
 The third row was the wrong choice for this budget: the credit would have been worth more on the build of the change. For run 01a29022 reading started on Gemini 3.5 Flash-Lite, and a second model reads only when money or an action depends on it.
 

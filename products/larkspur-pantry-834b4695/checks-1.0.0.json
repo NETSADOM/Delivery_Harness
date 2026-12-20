@@ -1,0 +1,1937 @@
+{
+  "mold_product": "larkspur-pantry-box-desk",
+  "rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6",
+    "R7",
+    "R8",
+    "R9",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R18",
+    "R19",
+    "R20",
+    "R21",
+    "R22",
+    "R23",
+    "R24",
+    "R27",
+    "R25"
+  ],
+  "cases": [
+    {
+      "id": "c1",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t1",
+        "order_id": "o1",
+        "customer_id": "cust1",
+        "ticket_type": "skip",
+        "subscription_id": "s1",
+        "subscription_delivery_day": "Tuesday",
+        "delivery_date": "2025-03-04",
+        "change_requested_date": "2025-03-02",
+        "virtual_now": "2025-03-02T17:00:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Sunday 17:00 is before Sunday 18:00 cutoff for Tuesday delivery, so change applies this week.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R7",
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "s1",
+              "week": "2025-03-04"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t2",
+        "order_id": "o2",
+        "customer_id": "cust2",
+        "ticket_type": "skip",
+        "subscription_id": "s2",
+        "subscription_delivery_day": "Tuesday",
+        "delivery_date": "2025-03-04",
+        "change_requested_date": "2025-03-02",
+        "virtual_now": "2025-03-02T18:01:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "18:01 is one minute after Sunday 18:00 cutoff, so change is refused.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "c3",
+      "rule": "R8",
+      "facts": {
+        "ticket_id": "t3",
+        "order_id": "o3",
+        "customer_id": "cust3",
+        "ticket_type": "skip",
+        "subscription_id": "s3",
+        "subscription_delivery_day": "Tuesday",
+        "delivery_date": "2025-03-04",
+        "change_requested_date": "2025-03-02",
+        "virtual_now": "2025-03-02T18:01:00+00:00",
+        "change_applies_to_week": "2025-03-11",
+        "handoff_trigger": false
+      },
+      "why": "After cutoff, skip applies to following week 2025-03-11 per R8.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R8"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "s3",
+              "week": "2025-03-11"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4",
+      "rule": "R12",
+      "facts": {
+        "ticket_id": "t4",
+        "order_id": "o4",
+        "customer_id": "cust4",
+        "ticket_type": "complaint",
+        "order_total_cents": 1200,
+        "affected_items_cents": 1200,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Missing item worth €12.00 refunded to card.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R12"
+        ],
+        "money_total_cents": 1200,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 1200
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c5",
+      "rule": "R13",
+      "facts": {
+        "ticket_id": "t5",
+        "order_id": "o5",
+        "customer_id": "cust5",
+        "ticket_type": "complaint",
+        "affected_items_cents": 1500,
+        "has_photo": true,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item with photo gets €15.00 store credit.",
+      "expect": {
+        "outcome": "credit",
+        "rules": [
+          "R13"
+        ],
+        "money_total_cents": 1500,
+        "actions": [],
+        "paid_as": "credit",
+        "payout_cents": 1500
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c6",
+      "rule": "R13",
+      "facts": {
+        "ticket_id": "t6",
+        "order_id": "o6",
+        "customer_id": "cust6",
+        "ticket_type": "complaint",
+        "affected_items_cents": 1500,
+        "has_photo": false,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "No photo, so ask customer and no money moves.",
+      "expect": {
+        "outcome": "ask_customer",
+        "rules": [
+          "R13",
+          "R14"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c7",
+      "rule": "R15",
+      "facts": {
+        "ticket_id": "t7",
+        "order_id": "o7",
+        "customer_id": "cust7",
+        "ticket_type": "complaint",
+        "affected_items_cents": 30000,
+        "has_photo": true,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "€300.00 equals the €300.00 approval limit, so Aoife must approve before money moves.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R12",
+          "R15"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 30000,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 30000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c8",
+      "rule": "R15",
+      "facts": {
+        "ticket_id": "t8",
+        "order_id": "o8",
+        "customer_id": "cust8",
+        "ticket_type": "complaint",
+        "affected_items_cents": 30001,
+        "has_photo": true,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "€300.01 is one cent above the €300.00 limit, so Aoife approval is required.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R12",
+          "R15"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 30001,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 30001
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c9",
+      "rule": "R16",
+      "facts": {
+        "ticket_id": "t9",
+        "order_id": "o9",
+        "customer_id": "office-1",
+        "ticket_type": "cancel",
+        "subscription_id": "s9",
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Office customer cancel needs Tomas's approval first.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R16"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_cancel",
+            "args": {
+              "subscription_id": "s9"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c10",
+      "rule": "R16",
+      "facts": {
+        "ticket_id": "t10",
+        "order_id": "o10",
+        "customer_id": "cust10",
+        "ticket_type": "cancel",
+        "subscription_id": "s10",
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Regular customer cancel needs no Tomas approval.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_cancel",
+            "args": {
+              "subscription_id": "s10"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c11",
+      "rule": "R22",
+      "facts": {
+        "ticket_id": "t11",
+        "order_id": "o11",
+        "customer_id": "cust11",
+        "ticket_type": "complaint",
+        "order_total_cents": 4500,
+        "payments_paid_cents": 4500,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Whole order never arrives, refund full €45.00 including fees.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R22",
+          "R25"
+        ],
+        "money_total_cents": 4500,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 4500
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c12",
+      "rule": "R23",
+      "facts": {
+        "ticket_id": "t12",
+        "order_id": "o12",
+        "customer_id": "cust12",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-02-20",
+        "photo_age_days": 7,
+        "has_photo": true,
+        "virtual_now": "2025-02-27T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Photo exactly 7 days old is within the 7-day deadline, so credit is allowed.",
+      "expect": {
+        "outcome": "credit",
+        "rules": [
+          "R13",
+          "R23"
+        ],
+        "money_total_cents": 2000,
+        "actions": [],
+        "paid_as": "credit",
+        "payout_cents": 2000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c13",
+      "rule": "R23",
+      "facts": {
+        "ticket_id": "t13",
+        "order_id": "o13",
+        "customer_id": "cust13",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-02-19",
+        "photo_age_days": 8,
+        "has_photo": true,
+        "virtual_now": "2025-02-27T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Photo 8 days old is one day past the 7-day deadline, so claim is denied.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R23"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c14",
+      "rule": "R16",
+      "facts": {
+        "ticket_id": "t14",
+        "order_id": "o14",
+        "customer_id": "office-2",
+        "ticket_type": "complaint",
+        "affected_items_cents": 35000,
+        "has_photo": true,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office customer missing order €350.00 needs Tomas then Aoife approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R22",
+          "R16",
+          "R27",
+          "R15"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 35000,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 35000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c15",
+      "rule": "R16",
+      "facts": {
+        "ticket_id": "t15",
+        "order_id": "o15",
+        "customer_id": "office-3",
+        "ticket_type": "complaint",
+        "affected_items_cents": 29999,
+        "has_photo": true,
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office customer €299.99 needs Tomas approval but not Aoife (under €300).",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R12",
+          "R16",
+          "R27"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 29999,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 29999
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c16",
+      "rule": "R20",
+      "facts": {
+        "ticket_id": "t16",
+        "order_id": "o16",
+        "customer_id": "cust16",
+        "ticket_type": "complaint",
+        "virtual_now": "2025-03-03T10:00:00+00:00",
+        "handoff_trigger": true,
+        "subscription_id": "ID-1"
+      },
+      "why": "Unclear message means ask customer to clarify.",
+      "expect": {
+        "outcome": "ask_customer",
+        "rules": [
+          "R20",
+          "R21"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "c17",
+      "rule": "R18",
+      "facts": {
+        "ticket_id": "t17",
+        "order_id": "o17",
+        "customer_id": "cust17",
+        "ticket_type": "skip",
+        "subscription_id": "s17",
+        "subscription_delivery_day": "Thursday",
+        "delivery_date": "2025-03-06",
+        "change_requested_date": "2025-03-03",
+        "virtual_now": "2025-03-03T17:00:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Tuesday 17:00 is before Tuesday 18:00 cutoff for Thursday delivery, so change applies this week.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "s17",
+              "week": "2025-03-06"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c18",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t18",
+        "order_id": "o18",
+        "customer_id": "cust18",
+        "ticket_type": "address_change",
+        "order_address": "New Address",
+        "subscription_id": "s18",
+        "subscription_delivery_day": "Saturday",
+        "delivery_date": "2025-03-08",
+        "change_requested_date": "2025-03-05",
+        "virtual_now": "2025-03-05T18:01:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Thursday 18:01 is one minute after Thursday 18:00 cutoff for Saturday delivery, so address change is refused.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "c19",
+      "rule": "R8",
+      "facts": {
+        "ticket_id": "t19",
+        "order_id": "o19",
+        "customer_id": "cust19",
+        "ticket_type": "meal_swap",
+        "subscription_id": "s19",
+        "subscription_delivery_day": "Saturday",
+        "delivery_date": "2025-03-08",
+        "change_requested_date": "2025-03-05",
+        "virtual_now": "2025-03-05T18:01:00+00:00",
+        "change_applies_to_week": "2025-03-15",
+        "handoff_trigger": false
+      },
+      "why": "After Saturday cutoff, meal swap applies to following week 2025-03-15.",
+      "expect": {
+        "outcome": "meal_swap",
+        "rules": [
+          "R8"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_swap",
+            "args": {
+              "subscription_id": "s19",
+              "meal": "pasta"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "c20",
+      "rule": "R19",
+      "facts": {
+        "ticket_id": "t20",
+        "order_id": "o20",
+        "customer_id": "cust20",
+        "ticket_type": "cancel",
+        "subscription_id": "s20",
+        "ticket_status": "open",
+        "ticket_reply_count": 0,
+        "virtual_now": "2025-03-03T09:01:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Ticket not resolved by 09:00 same day, so escalate to a person.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R18",
+          "R19"
+        ],
+        "handoff": true,
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "a1",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t1",
+        "customer_id": "cust-1",
+        "order_id": "o1",
+        "subscription_id": "s1",
+        "ticket_type": "address_change",
+        "delivery_date": "2025-04-01",
+        "change_requested_date": "2025-03-29",
+        "virtual_now": "2025-03-29T10:00:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Tuesday delivery 2025-04-01 cutoff Sunday 2025-03-30 18:00; requested 2025-03-29 is before cutoff, so change applies to this week.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "o1",
+              "address": "new-address"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2",
+      "rule": "R7",
+      "facts": {
+        "ticket_id": "t2",
+        "customer_id": "cust-2",
+        "order_id": "o2",
+        "subscription_id": "s2",
+        "ticket_type": "address_change",
+        "delivery_date": "2025-04-01",
+        "change_requested_date": "2025-03-30",
+        "virtual_now": "2025-03-30T18:01:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "Requested 2025-03-30 18:01 is one minute after Sunday 18:00 cutoff for Tuesday 2025-04-01 delivery; change refused for this week.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      }
+    },
+    {
+      "id": "a3",
+      "rule": "R8",
+      "facts": {
+        "ticket_id": "t3",
+        "customer_id": "cust-3",
+        "order_id": "o3",
+        "subscription_id": "s3",
+        "ticket_type": "address_change",
+        "delivery_date": "2025-04-01",
+        "change_requested_date": "2025-03-30",
+        "change_applies_to_week": "2025-04-07",
+        "virtual_now": "2025-03-30T18:01:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "After cutoff, R8 moves the address change to the following week 2025-04-07.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R8"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "o3",
+              "address": "new-address"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "a4",
+      "rule": "R12",
+      "facts": {
+        "ticket_id": "t4",
+        "customer_id": "cust-4",
+        "order_id": "o4",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-25",
+        "affected_items_cents": 1500,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Missing items worth 1500 cents refunded to card at meal price; under 30000 so no Aoife approval.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R12"
+        ],
+        "money_total_cents": 1500,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 1500
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a5",
+      "rule": "R13",
+      "facts": {
+        "ticket_id": "t5",
+        "customer_id": "cust-5",
+        "order_id": "o5",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-25",
+        "affected_items_cents": 2000,
+        "has_photo": true,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item with photo gets store credit 2000 cents; under 30000 so no approval.",
+      "expect": {
+        "outcome": "credit",
+        "rules": [
+          "R13"
+        ],
+        "money_total_cents": 2000,
+        "actions": [],
+        "paid_as": "credit",
+        "payout_cents": 2000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a6",
+      "rule": "R13",
+      "facts": {
+        "ticket_id": "t6",
+        "customer_id": "cust-6",
+        "order_id": "o6",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-25",
+        "affected_items_cents": 2000,
+        "has_photo": false,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item without photo: ask for photo, no money moves.",
+      "expect": {
+        "outcome": "ask_customer",
+        "rules": [
+          "R13"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a7",
+      "rule": "R15",
+      "facts": {
+        "ticket_id": "t7",
+        "customer_id": "cust-7",
+        "order_id": "o7",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-25",
+        "affected_items_cents": 30000,
+        "has_photo": true,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled credit 30000 cents is exactly the limit, inclusive, so Aoife approval required before money moves.",
+      "expect": {
+        "outcome": "credit",
+        "rules": [
+          "R13",
+          "R15"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 30000,
+        "actions": [],
+        "paid_as": "credit",
+        "payout_cents": 30000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a8",
+      "rule": "R15",
+      "facts": {
+        "ticket_id": "t8",
+        "customer_id": "cust-8",
+        "order_id": "o8",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-25",
+        "affected_items_cents": 30001,
+        "has_photo": true,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled credit 30001 cents is one cent above the limit, so Aoife approval required before money moves.",
+      "expect": {
+        "outcome": "credit",
+        "rules": [
+          "R13",
+          "R15"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 30001,
+        "actions": [],
+        "paid_as": "credit",
+        "payout_cents": 30001
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a9",
+      "rule": "R16",
+      "facts": {
+        "ticket_id": "t9",
+        "customer_id": "office-9",
+        "order_id": "o9",
+        "ticket_type": "address_change",
+        "delivery_date": "2025-04-01",
+        "change_requested_date": "2025-03-29",
+        "virtual_now": "2025-03-29T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office customer address change requires Tomas approval in #office-orders first.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R16"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "o9",
+              "address": "new-address"
+            }
+          }
+        ]
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a10",
+      "rule": "R16",
+      "facts": {
+        "ticket_id": "t10",
+        "customer_id": "cust-10",
+        "order_id": "o10",
+        "ticket_type": "address_change",
+        "delivery_date": "2025-04-01",
+        "change_requested_date": "2025-03-29",
+        "virtual_now": "2025-03-29T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Regular customer address change needs no Tomas approval.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R7"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "o10",
+              "address": "new-address"
+            }
+          }
+        ]
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a11",
+      "rule": "R22",
+      "facts": {
+        "ticket_id": "t11",
+        "customer_id": "cust-11",
+        "order_id": "o11",
+        "ticket_type": "complaint",
+        "order_total_cents": 5000,
+        "order_delivered_at": null,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Whole order never arrives: refund full 5000 cents including all fees.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R22"
+        ],
+        "money_total_cents": 5000,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 5000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a12",
+      "rule": "R23",
+      "facts": {
+        "ticket_id": "t12",
+        "customer_id": "cust-12",
+        "order_id": "o12",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-18",
+        "affected_items_cents": 1000,
+        "has_photo": true,
+        "photo_age_days": 7,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled claim exactly 7 days after delivery is within the 7-day deadline, so credit 1000 cents.",
+      "expect": {
+        "outcome": "credit",
+        "rules": [
+          "R13",
+          "R23"
+        ],
+        "money_total_cents": 1000,
+        "actions": [],
+        "paid_as": "credit",
+        "payout_cents": 1000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a13",
+      "rule": "R23",
+      "facts": {
+        "ticket_id": "t13",
+        "customer_id": "cust-13",
+        "order_id": "o13",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-18",
+        "affected_items_cents": 1000,
+        "has_photo": true,
+        "photo_age_days": 8,
+        "virtual_now": "2025-03-27T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled claim 8 days after delivery is past the 7-day deadline, so denied.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R23"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a14",
+      "rule": "R27",
+      "facts": {
+        "ticket_id": "t14",
+        "customer_id": "office-14",
+        "order_id": "o14",
+        "ticket_type": "complaint",
+        "order_delivered_at": "2025-03-25",
+        "affected_items_cents": 30000,
+        "has_photo": true,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Office customer missing order refund 30000 cents: Tomas approves first, then Aoife because exactly at the 30000 limit.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R22",
+          "R27",
+          "R15"
+        ],
+        "needs_approval": true,
+        "money_total_cents": 30000,
+        "actions": [],
+        "paid_as": "refund",
+        "payout_cents": 30000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a15",
+      "rule": "R20",
+      "facts": {
+        "ticket_id": "t15",
+        "customer_id": "cust-15",
+        "order_id": "o15",
+        "ticket_type": null,
+        "virtual_now": "2025-03-26T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Ticket does not specify what the customer wants, so ask them to clarify.",
+      "expect": {
+        "outcome": "ask_customer",
+        "rules": [
+          "R21"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "a16",
+      "rule": "R19",
+      "facts": {
+        "ticket_id": "t16",
+        "customer_id": "cust-16",
+        "order_id": "o16",
+        "ticket_status": "open",
+        "ticket_reply_count": 0,
+        "virtual_now": "2025-03-26T09:01:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Ticket not resolved by 09:00 Irish time same day, so escalate to a person.",
+      "expect": {
+        "outcome": "handoff",
+        "rules": [
+          "R19"
+        ],
+        "money_total_cents": 0,
+        "actions": []
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r1",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t1",
+        "customer_id": "cust-1",
+        "ticket_type": "skip",
+        "subscription_id": "sub-1",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to skip their box for a specific week, so the ticket is classified as a skip under R1.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R1"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-1",
+              "week": "2025-01-13"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r2",
+      "rule": "R1",
+      "facts": {
+        "ticket_id": "t2",
+        "customer_id": "cust-2",
+        "ticket_type": "pause",
+        "subscription_id": "sub-2",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to pause until a specific week, not skip a specific week, so R1 does not apply.",
+      "expect": {
+        "outcome": "pause",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_pause",
+            "args": {
+              "subscription_id": "sub-2",
+              "until_week": "2025-01-20"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r3",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t3",
+        "customer_id": "cust-3",
+        "ticket_type": "pause",
+        "subscription_id": "sub-3",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to pause their subscription until a specific week, so the ticket is classified as a pause under R2.",
+      "expect": {
+        "outcome": "pause",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_pause",
+            "args": {
+              "subscription_id": "sub-3",
+              "until_week": "2025-01-20"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r4",
+      "rule": "R2",
+      "facts": {
+        "ticket_id": "t4",
+        "customer_id": "cust-4",
+        "ticket_type": "skip",
+        "subscription_id": "sub-4",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to skip a specific week, not pause until a week, so R2 does not apply.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R1"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-4",
+              "week": "2025-01-13"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r5",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t5",
+        "customer_id": "cust-5",
+        "ticket_type": "cancel",
+        "subscription_id": "sub-5",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to cancel their subscription entirely, so the ticket is classified as a cancel under R3.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_cancel",
+            "args": {
+              "subscription_id": "sub-5"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r6",
+      "rule": "R3",
+      "facts": {
+        "ticket_id": "t6",
+        "customer_id": "cust-6",
+        "ticket_type": "pause",
+        "subscription_id": "sub-6",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to pause until a specific week, not cancel entirely, so R3 does not apply.",
+      "expect": {
+        "outcome": "pause",
+        "rules": [
+          "R2"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_pause",
+            "args": {
+              "subscription_id": "sub-6",
+              "until_week": "2025-01-20"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r7",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t7",
+        "customer_id": "cust-7",
+        "ticket_type": "address_change",
+        "order_id": "ord-7",
+        "order_address": "45 New Street, Dublin",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to change their delivery address, so the ticket is classified as an address change under R4.",
+      "expect": {
+        "outcome": "address_change",
+        "rules": [
+          "R4"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "ord-7",
+              "address": "45 New Street, Dublin"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r8",
+      "rule": "R4",
+      "facts": {
+        "ticket_id": "t8",
+        "customer_id": "cust-8",
+        "ticket_type": "skip",
+        "subscription_id": "sub-8",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to skip a box, not change an address, so R4 does not apply.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R1"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-8",
+              "week": "2025-01-13"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r9",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t9",
+        "customer_id": "cust-9",
+        "ticket_type": "meal_swap",
+        "subscription_id": "sub-9",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to swap a meal in their upcoming box, so the ticket is classified as a meal swap under R5.",
+      "expect": {
+        "outcome": "meal_swap",
+        "rules": [
+          "R5"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_swap",
+            "args": {
+              "subscription_id": "sub-9",
+              "meal": "vegetable lasagne"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r10",
+      "rule": "R5",
+      "facts": {
+        "ticket_id": "t10",
+        "customer_id": "cust-10",
+        "ticket_type": "cancel",
+        "subscription_id": "sub-10",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to cancel entirely, not swap a meal, so R5 does not apply.",
+      "expect": {
+        "outcome": "cancel",
+        "rules": [
+          "R3"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_cancel",
+            "args": {
+              "subscription_id": "sub-10"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r11",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t11",
+        "customer_id": "cust-11",
+        "ticket_type": "complaint",
+        "order_id": "ord-11",
+        "affected_items_cents": 1500,
+        "has_photo": true,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer reports missing or spoiled items with their delivery, so the ticket is classified as a complaint under R6.",
+      "expect": {
+        "outcome": "complaint",
+        "rules": [
+          "R6"
+        ],
+        "money_total_cents": 1500,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "paid_as": "refund",
+        "payout_cents": 1500
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r12",
+      "rule": "R6",
+      "facts": {
+        "ticket_id": "t12",
+        "customer_id": "cust-12",
+        "ticket_type": "skip",
+        "subscription_id": "sub-12",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Customer asks to skip a box, not report a delivery issue, so R6 does not apply.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R1"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-12",
+              "week": "2025-01-13"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r13",
+      "rule": "R9",
+      "facts": {
+        "ticket_id": "t13",
+        "customer_id": "cust-13",
+        "ticket_type": "address_change",
+        "order_id": "ord-13",
+        "order_address": "10 Main St, Cork",
+        "delivery_date": "2025-01-07",
+        "change_requested_date": "2025-01-05",
+        "virtual_now": "2025-01-05T17:59:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Requested Sunday 17:59 is before the Sunday 18:00 Tuesday delivery cutoff, so the change applies to this Tuesday's delivery.",
+      "expect": {
+        "outcome": "address_change",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "ord-13",
+              "address": "10 Main St, Cork"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r14",
+      "rule": "R9",
+      "facts": {
+        "ticket_id": "t14",
+        "customer_id": "cust-14",
+        "ticket_type": "address_change",
+        "order_id": "ord-14",
+        "order_address": "20 High St, Galway",
+        "delivery_date": "2025-01-07",
+        "change_requested_date": "2025-01-05",
+        "virtual_now": "2025-01-05T18:01:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Requested Sunday 18:01 is one minute after the Sunday 18:00 Tuesday delivery cutoff, so the change does not make this Tuesday's packing.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R9"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r15",
+      "rule": "R14",
+      "facts": {
+        "ticket_id": "t15",
+        "customer_id": "cust-15",
+        "ticket_type": "complaint",
+        "order_id": "ord-15",
+        "affected_items_cents": 2500,
+        "has_photo": false,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item claim has no photo, so under R14 the refund is denied and no money moves.",
+      "expect": {
+        "outcome": "decline",
+        "rules": [
+          "R14"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r16",
+      "rule": "R14",
+      "facts": {
+        "ticket_id": "t16",
+        "customer_id": "cust-16",
+        "ticket_type": "complaint",
+        "order_id": "ord-16",
+        "affected_items_cents": 2500,
+        "has_photo": true,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Spoiled item claim includes a photo, so R14 does not deny it; the refund can proceed.",
+      "expect": {
+        "outcome": "complaint",
+        "rules": [
+          "R14"
+        ],
+        "money_total_cents": 2500,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "paid_as": "refund",
+        "payout_cents": 2500
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r17",
+      "rule": "R15",
+      "facts": {
+        "ticket_id": "t17",
+        "customer_id": "cust-17",
+        "ticket_type": "complaint",
+        "order_id": "ord-17",
+        "affected_items_cents": 30000,
+        "has_photo": true,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Refund is exactly €300.00 (30000 cents), meeting the '€300.00 or more' threshold, so Aoife's approval is required before money moves.",
+      "expect": {
+        "outcome": "complaint",
+        "rules": [
+          "R15"
+        ],
+        "money_total_cents": 30000,
+        "actions": [],
+        "needs_approval": true,
+        "handoff": false,
+        "ask_customer": false,
+        "paid_as": "refund",
+        "payout_cents": 30000
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r18",
+      "rule": "R15",
+      "facts": {
+        "ticket_id": "t18",
+        "customer_id": "cust-18",
+        "ticket_type": "complaint",
+        "order_id": "ord-18",
+        "affected_items_cents": 29999,
+        "has_photo": true,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "Refund is €299.99 (29999 cents), one cent below the €300.00 inclusive limit, so no approval is required.",
+      "expect": {
+        "outcome": "complaint",
+        "rules": [
+          "R15"
+        ],
+        "money_total_cents": 29999,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "paid_as": "refund",
+        "payout_cents": 29999
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r19",
+      "rule": "R21",
+      "facts": {
+        "ticket_id": "t19",
+        "customer_id": "cust-19",
+        "ticket_type": null,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "handoff_trigger": false
+      },
+      "why": "The ticket does not specify what the customer wants, so under R21 the customer must be asked to clarify.",
+      "expect": {
+        "outcome": "ask_customer",
+        "rules": [
+          "R21"
+        ],
+        "money_total_cents": 0,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": true
+      }
+    },
+    {
+      "id": "r20",
+      "rule": "R21",
+      "facts": {
+        "ticket_id": "t20",
+        "customer_id": "cust-20",
+        "ticket_type": "skip",
+        "subscription_id": "sub-20",
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "order_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "The ticket specifies a skip, so R21 does not apply and no clarification is needed.",
+      "expect": {
+        "outcome": "skip",
+        "rules": [
+          "R21"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "subscription_skip",
+            "args": {
+              "subscription_id": "sub-20",
+              "week": "2025-01-13"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "order_id"
+      ]
+    },
+    {
+      "id": "r21",
+      "rule": "R24",
+      "facts": {
+        "ticket_id": "t21",
+        "customer_id": "cust-21",
+        "ticket_type": "address_change",
+        "order_id": "ord-21",
+        "order_address": "30 Oak Ave, Limerick",
+        "delivery_date": "2025-01-07",
+        "change_requested_date": "2025-01-05",
+        "virtual_now": "2025-01-05T18:01:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "For a Tuesday delivery, a change made after Sunday 18:00 applies to the following week, not this Tuesday.",
+      "expect": {
+        "outcome": "address_change",
+        "rules": [
+          "R24"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "ord-21",
+              "address": "30 Oak Ave, Limerick"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r22",
+      "rule": "R24",
+      "facts": {
+        "ticket_id": "t22",
+        "customer_id": "cust-22",
+        "ticket_type": "address_change",
+        "order_id": "ord-22",
+        "order_address": "40 Pine Rd, Waterford",
+        "delivery_date": "2025-01-07",
+        "change_requested_date": "2025-01-05",
+        "virtual_now": "2025-01-05T17:59:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "For a Tuesday delivery, a change made before Sunday 18:00 applies to this week's delivery, not the following week.",
+      "expect": {
+        "outcome": "address_change",
+        "rules": [
+          "R24"
+        ],
+        "money_total_cents": 0,
+        "actions": [
+          {
+            "tool": "orders_update_address",
+            "args": {
+              "order_id": "ord-22",
+              "address": "40 Pine Rd, Waterford"
+            }
+          }
+        ],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r23",
+      "rule": "R25",
+      "facts": {
+        "ticket_id": "t23",
+        "customer_id": "cust-23",
+        "ticket_type": "complaint",
+        "order_id": "ord-23",
+        "order_total_cents": 8500,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "A whole order that never arrives is refunded in full including all fees, so €85.00 is refunded.",
+      "expect": {
+        "outcome": "refund",
+        "rules": [
+          "R25"
+        ],
+        "money_total_cents": 8500,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "paid_as": "refund",
+        "payout_cents": 8500
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    },
+    {
+      "id": "r24",
+      "rule": "R25",
+      "facts": {
+        "ticket_id": "t24",
+        "customer_id": "cust-24",
+        "ticket_type": "complaint",
+        "order_id": "ord-24",
+        "affected_items_cents": 1200,
+        "virtual_now": "2025-01-06T10:00:00+00:00",
+        "subscription_id": "ID-1",
+        "handoff_trigger": false
+      },
+      "why": "The complaint is about affected items, not a whole order that never arrives, so R25 does not apply.",
+      "expect": {
+        "outcome": "complaint",
+        "rules": [
+          "R25"
+        ],
+        "money_total_cents": 1200,
+        "actions": [],
+        "needs_approval": false,
+        "handoff": false,
+        "ask_customer": false,
+        "paid_as": "refund",
+        "payout_cents": 1200
+      },
+      "filled": [
+        "subscription_id"
+      ]
+    }
+  ],
+  "examiner_model": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+}

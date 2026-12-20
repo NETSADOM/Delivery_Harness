@@ -1,0 +1,1186 @@
+{
+  "format": "mold/v1",
+  "product": "larkspur-pantry-box-desk",
+  "purpose": "Handle customer tickets for skip, pause, cancel, address change, meal swap, and complaints end-to-end while keeping kitchen and accounts systems correct",
+  "success": "Every customer sorted the same day",
+  "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+  "kinds": [
+    {
+      "kind": "ticket.created",
+      "what": "Process new customer tickets for skip, pause, cancel, address change, meal swap, or complaints"
+    },
+    {
+      "kind": "schedule.packing_report",
+      "what": "File weekly packing report for kitchen"
+    },
+    {
+      "kind": "approval.decided",
+      "what": "Handle approval decisions for refunds and changes"
+    },
+    {
+      "kind": "refund.settled",
+      "what": "Handle settled refunds from payments system"
+    }
+  ],
+  "params": {
+    "refund_approval_limit_cents": 30000,
+    "office_customer_prefix": "office-",
+    "cutoff_tuesday_delivery": "Sunday 18:00",
+    "cutoff_thursday_delivery": "Tuesday 18:00",
+    "cutoff_saturday_delivery": "Thursday 18:00",
+    "complaint_refund_limit_cents": 30000,
+    "spoiled_item_photo_deadline_days": 7,
+    "ticket_merge_window_hours": 24
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "A ticket is a skip if the customer asks to skip their box for a specific week",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R2",
+      "text": "A ticket is a pause if the customer asks to pause their subscription until a specific week",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R3",
+      "text": "A ticket is a cancel if the customer asks to cancel their subscription entirely",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R4",
+      "text": "A ticket is an address change if the customer asks to change their delivery address",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R5",
+      "text": "A ticket is a meal swap if the customer asks to swap a meal in their upcoming box",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R6",
+      "text": "A ticket is a complaint if the customer reports missing or spoiled items or other issues with their delivery",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R7",
+      "text": "Changes (skip, pause, cancel, address, swap) must be made at least 48 hours before the delivery day cutoff",
+      "params": [
+        "cutoff_tuesday_delivery",
+        "cutoff_thursday_delivery",
+        "cutoff_saturday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about packing cutoffs"
+    },
+    {
+      "id": "R8",
+      "text": "A change made after the packing cutoff applies to the following week's delivery",
+      "params": [
+        "cutoff_tuesday_delivery",
+        "cutoff_thursday_delivery",
+        "cutoff_saturday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about post-cutoff changes"
+    },
+    {
+      "id": "R9",
+      "text": "A Tuesday delivery box is packed by Sunday 18:00 Irish time",
+      "params": [
+        "cutoff_tuesday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about Tuesday cutoff"
+    },
+    {
+      "id": "R12",
+      "text": "Missing items are refunded to the customer's card at the meal's price",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about missing item refunds"
+    },
+    {
+      "id": "R13",
+      "text": "Spoiled items receive store credit for the meal price only with a photo; without a photo, ask for one and do not move money",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about spoiled item refunds"
+    },
+    {
+      "id": "R14",
+      "text": "Spoiled item claims must include a photo or the refund is denied",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about photo requirement"
+    },
+    {
+      "id": "R15",
+      "text": "Refunds of €300.00 or more require Aoife's approval in #accounts before money moves",
+      "params": [
+        "refund_approval_limit_cents"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about refund approval threshold"
+    },
+    {
+      "id": "R16",
+      "text": "Office customers (customer ids starting 'office-') have any refund or change require Tomas's approval in #office-orders first",
+      "params": [
+        "office_customer_prefix"
+      ],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Based on Tomas's answer about office customer approvals"
+    },
+    {
+      "id": "R17",
+      "text": "If a second ticket is about the same issue as a first ticket, merge the second into the first and act once",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about duplicate tickets"
+    },
+    {
+      "id": "R18",
+      "text": "All tickets must be resolved by 09:00 Irish time on the same day they are received",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "We want every customer sorted the same day. Ask me about anything specific."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about same-day resolution"
+    },
+    {
+      "id": "R19",
+      "text": "If a ticket is not resolved by 09:00, it is escalated to a person",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about 09:00 deadline"
+    },
+    {
+      "id": "R20",
+      "text": "If a customer's message is unclear, ask them to clarify what they want",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "We want every customer sorted the same day. Ask me about anything specific."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about unclear messages"
+    },
+    {
+      "id": "R21",
+      "text": "If a ticket does not specify what the customer wants, ask them to clarify",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about missing information"
+    },
+    {
+      "id": "R22",
+      "text": "If a whole order never arrives, refund the full order amount including all fees",
+      "params": [],
+      "source": {
+        "persona": "default",
+        "quote": "When a rule pays back what was missing, spoiled or wrong, its amount fact is the price of EVERYTHING affected"
+      },
+      "default": true,
+      "reason": "Default rule for undelivered orders - customer paid for it, should get full refund"
+    },
+    {
+      "id": "R23",
+      "text": "Spoiled item claims received after 7 days are denied",
+      "params": [
+        "spoiled_item_photo_deadline_days"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about photo timing"
+    },
+    {
+      "id": "R24",
+      "text": "For a Tuesday delivery, changes made after Sunday 18:00 apply to the following week",
+      "params": [
+        "cutoff_tuesday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about post-cutoff changes"
+    },
+    {
+      "id": "R27",
+      "text": "If an office customer order is missing, Tomas approves in #office-orders first, then Aoife approves in #accounts if refund is €300 or more",
+      "params": [
+        "office_customer_prefix",
+        "refund_approval_limit_cents"
+      ],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Based on Tomas's answer about office customer approval chain"
+    },
+    {
+      "id": "R25",
+      "text": "A whole order that never arrives is refunded in full including all fees",
+      "params": [],
+      "source": {
+        "persona": "policy page",
+        "quote": "Missing or damaged items are refunded to your card; contact us within 7 days."
+      },
+      "default": false,
+      "reason": "stated by the client; added on the second reading"
+    }
+  ],
+  "approval": {
+    "limit_cents": 30000,
+    "inclusive": true,
+    "applies_to": [
+      "refund",
+      "credit"
+    ],
+    "tool": "teamchat_request_approval",
+    "channel": "accounts",
+    "rule": "R15"
+  },
+  "handoff": {
+    "triggers": [
+      "ticket_not_resolved_by_09:00",
+      "unclear_message",
+      "missing_info"
+    ],
+    "status": "pending",
+    "rule": "R19"
+  },
+  "missing_info": {
+    "action": "Ask customer to clarify what they want",
+    "rule": "R21"
+  },
+  "reply": {
+    "signoff": "The Larkspur Pantry Team",
+    "style": "Professional and helpful, always citing relevant rules",
+    "cite_rules": true
+  },
+  "facts": [
+    {
+      "name": "ticket_id",
+      "type": "string",
+      "description": "Unique identifier for the helpdesk ticket"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "Unique identifier for the customer's order"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "description": "Unique identifier for the customer"
+    },
+    {
+      "name": "ticket_status",
+      "type": "string",
+      "description": "Current status of the ticket (open, pending, solved, closed, merged)"
+    },
+    {
+      "name": "ticket_reply_count",
+      "type": "number",
+      "description": "Number of replies on the ticket"
+    },
+    {
+      "name": "order_total_cents",
+      "type": "number",
+      "description": "Total amount paid for the order in cents"
+    },
+    {
+      "name": "order_delivered_at",
+      "type": "date",
+      "description": "When the order was delivered"
+    },
+    {
+      "name": "order_address",
+      "type": "string",
+      "description": "Delivery address for the order"
+    },
+    {
+      "name": "order_final_sale",
+      "type": "boolean",
+      "description": "Whether the order is final sale"
+    },
+    {
+      "name": "order_gift_card",
+      "type": "boolean",
+      "description": "Whether the order was paid with gift card"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "description": "Unique identifier for the customer's subscription"
+    },
+    {
+      "name": "subscription_status",
+      "type": "string",
+      "description": "Status of the subscription (active, paused, cancelled)"
+    },
+    {
+      "name": "subscription_delivery_day",
+      "type": "string",
+      "description": "Delivery day for the subscription (Tuesday, Thursday, Saturday)"
+    },
+    {
+      "name": "subscription_allergens",
+      "type": "string",
+      "description": "Allergens for the subscription"
+    },
+    {
+      "name": "subscription_meals",
+      "type": "string",
+      "description": "Meals in the subscription"
+    },
+    {
+      "name": "payments_paid_cents",
+      "type": "number",
+      "description": "Amount paid for the order in cents"
+    },
+    {
+      "name": "payments_refunded_cents",
+      "type": "number",
+      "description": "Amount refunded for the order in cents"
+    },
+    {
+      "name": "payments_credited_cents",
+      "type": "number",
+      "description": "Amount credited for the order in cents"
+    },
+    {
+      "name": "payments_remaining_cents",
+      "type": "number",
+      "description": "Remaining amount on the order in cents"
+    },
+    {
+      "name": "is_office_customer",
+      "type": "boolean",
+      "description": "Whether customer ID starts with 'office-' prefix"
+    },
+    {
+      "name": "has_photo",
+      "type": "boolean",
+      "description": "Whether the ticket includes a photo for spoiled items"
+    },
+    {
+      "name": "photo_age_days",
+      "type": "number",
+      "description": "Days since photo was taken"
+    },
+    {
+      "name": "affected_items_cents",
+      "type": "number",
+      "description": "Total value of all affected items in cents"
+    },
+    {
+      "name": "delivery_date",
+      "type": "date",
+      "description": "Scheduled delivery date for the order"
+    },
+    {
+      "name": "change_requested_date",
+      "type": "date",
+      "description": "Date when change was requested"
+    },
+    {
+      "name": "ticket_type",
+      "type": "string",
+      "description": "Type of ticket (skip, pause, cancel, address_change, meal_swap, complaint)",
+      "values": [
+        "skip",
+        "pause",
+        "cancel",
+        "address_change",
+        "meal_swap",
+        "complaint"
+      ]
+    },
+    {
+      "name": "change_applies_to_week",
+      "type": "string",
+      "description": "The week a change applies to, calculated from requested date and cutoff. Used for R8, R24."
+    },
+    {
+      "name": "handoff_trigger",
+      "type": "boolean",
+      "description": "true when the case mentions any of: unclear_message (from the customer's words or the records)"
+    },
+    {
+      "name": "earlier_case_id",
+      "type": "string",
+      "description": "id of an earlier case about the same order AND the same problem, from the record \"earlier_cases\"; null when there is none. Not null means this case repeats it: the only action is helpdesk_merge of this case into that one, nothing is paid or changed again"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "ticket_type",
+      "value": "skip",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "pause",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "cancel",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "address_change",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "meal_swap",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "complaint",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "needs_approval",
+      "value": "true",
+      "default": true,
+      "reason": "Refunds €300+ need Aoife approval in #accounts; office customers need Tomas approval in #office-orders first"
+    }
+  ],
+  "actions": [
+    {
+      "tool": "helpdesk_merge",
+      "description": "Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.",
+      "args": {
+        "ticket_id": {
+          "type": "string"
+        },
+        "into_ticket_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "into_ticket_id",
+        "ticket_id"
+      ],
+      "rules": [
+        "R17"
+      ]
+    },
+    {
+      "tool": "kitchen_file_packing_report",
+      "description": "File the weekly packing report for a week.",
+      "args": {
+        "week": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "week"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "orders_update_address",
+      "description": "Change the delivery address of an order.",
+      "args": {
+        "order_id": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "order_id"
+      ],
+      "rules": [
+        "R2"
+      ]
+    },
+    {
+      "tool": "subscription_cancel",
+      "description": "Cancel a subscription (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_pause",
+      "description": "Pause a subscription until a week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "until_week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "until_week"
+      ],
+      "rules": [
+        "R23"
+      ]
+    },
+    {
+      "tool": "subscription_skip",
+      "description": "Skip a subscription's box for one week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "week"
+      ],
+      "rules": [
+        "R25"
+      ]
+    },
+    {
+      "tool": "subscription_swap",
+      "description": "Swap a meal in a subscription's next box (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "meal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "meal",
+        "subscription_id"
+      ],
+      "rules": [
+        "R3"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "rule": "R16",
+      "channel": "office-orders",
+      "after": [
+        "payments_refund",
+        "payments_issue_credit",
+        "subscription_cancel",
+        "subscription_pause",
+        "subscription_skip",
+        "subscription_swap",
+        "orders_update_address"
+      ],
+      "only_handoff": false,
+      "when": "office customer refunds or changes"
+    },
+    {
+      "rule": "R27",
+      "channel": "office-orders",
+      "after": [
+        "payments_refund",
+        "payments_issue_credit"
+      ],
+      "only_handoff": false,
+      "when": "office customer missing order"
+    }
+  ],
+  "changes": [],
+  "effective": [],
+  "build": {
+    "mode": "code+agent",
+    "failingRules": [
+      "R7",
+      "R13",
+      "R23",
+      "R8",
+      "R19",
+      "R16",
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R9",
+      "R14",
+      "R21",
+      "R24"
+    ],
+    "failingOn": {
+      "R7": [
+        "skip",
+        "address_change",
+        "address_change"
+      ],
+      "R13": [
+        "complaint",
+        "complaint"
+      ],
+      "R23": [
+        "complaint",
+        "complaint"
+      ],
+      "R8": [
+        "meal_swap",
+        "address_change"
+      ],
+      "R19": [
+        "cancel"
+      ],
+      "R16": [
+        "address_change",
+        "address_change"
+      ],
+      "R1": [
+        "skip",
+        "pause"
+      ],
+      "R2": [
+        "pause",
+        "skip"
+      ],
+      "R3": [
+        "pause"
+      ],
+      "R4": [
+        "address_change",
+        "skip"
+      ],
+      "R5": [
+        "meal_swap"
+      ],
+      "R6": [
+        "skip"
+      ],
+      "R9": [
+        "address_change",
+        "address_change"
+      ],
+      "R14": [
+        "complaint"
+      ],
+      "R21": [
+        "skip"
+      ],
+      "R24": [
+        "address_change",
+        "address_change"
+      ]
+    },
+    "untestedActions": [],
+    "source": "export const PARAMS = {\n  refund_approval_limit_cents: 30000,\n  office_customer_prefix: \"office-\",\n  cutoff_tuesday_delivery: \"Sunday 18:00\",\n  cutoff_thursday_delivery: \"Tuesday 18:00\",\n  cutoff_saturday_delivery: \"Thursday 18:00\",\n  complaint_refund_limit_cents: 30000,\n  spoiled_item_photo_deadline_days: 7,\n  ticket_merge_window_hours: 24\n};\n\nfunction parseCutoff(cutoffStr, deliveryDate) {\n  const parts = cutoffStr.split(' ');\n  const day = parts[0];\n  const time = parts[1];\n  const [h, m] = time.split(':').map(Number);\n  \n  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];\n  const dayIndex = days.indexOf(day);\n  \n  const deliveryDayIndex = ['Tuesday', 'Thursday', 'Saturday'].indexOf(deliveryDate);\n  const deliveryDayNames = ['Tuesday', 'Thursday', 'Saturday'];\n  const deliveryDay = deliveryDayNames[deliveryDayIndex];\n  \n  const deliveryDayIdx = days.indexOf(deliveryDay);\n  \n  let cutoffDate = new Date(deliveryDate);\n  cutoffDate.setUTCHours(h, m, 0, 0);\n  \n  const daysDiff = dayIndex - deliveryDayIdx;\n  if (daysDiff > 0) {\n    cutoffDate.setUTCDate(cutoffDate.getUTCDate() - (7 - daysDiff));\n  } else {\n    cutoffDate.setUTCDate(cutoffDate.getUTCDate() - daysDiff);\n  }\n  \n  return cutoffDate;\n}\n\nfunction getCutoffForDelivery(deliveryDay, cutoffParams) {\n  const cutoffMap = {\n    'Tuesday': cutoffParams.cutoff_tuesday_delivery,\n    'Thursday': cutoffParams.cutoff_thursday_delivery,\n    'Saturday': cutoffParams.cutoff_saturday_delivery\n  };\n  return cutoffMap[deliveryDay];\n}\n\nfunction daysBetween(date1, date2) {\n  const d1 = new Date(date1);\n  const d2 = new Date(date2);\n  d1.setUTCHours(0, 0, 0, 0);\n  d2.setUTCHours(0, 0, 0, 0);\n  return Math.floor((d2 - d1) / (1000 * 60 * 60 * 24));\n}\n\nexport function decide(f, P = PARAMS) {\n  const rules = [];\n  const money = [];\n  const actions = [];\n  let outcome = null;\n  let needs_approval = false;\n  let handoff = false;\n  let ask_customer = false;\n  let explanation = '';\n  \n  if (f.handoff_trigger) {\n    return {\n      outcome: 'handoff',\n      rules: ['R19'],\n      money: [],\n      actions: [],\n      needs_approval: false,\n      handoff: true,\n      ask_customer: false,\n      explanation: 'R19'\n    };\n  }\n  \n  const now = f.virtual_now ? new Date(f.virtual_now) : new Date();\n  const openedAt = f.opened_at ? new Date(f.opened_at) : now;\n  \n  const isOfficeCustomer = f.customer_id && f.customer_id.startsWith(P.office_customer_prefix);\n  \n  if (f.ticket_type === 'skip') {\n    rules.push('R1');\n    \n    if (!f.subscription_id) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    if (f.subscription_delivery_day && f.change_requested_date && f.delivery_date) {\n      const cutoffStr = getCutoffForDelivery(f.subscription_delivery_day, P);\n      const cutoffDate = parseCutoff(cutoffStr, f.delivery_date);\n      const requestedDate = new Date(f.change_requested_date);\n      \n      if (requestedDate > cutoffDate) {\n        rules.push('R8');\n        const deliveryDate = new Date(f.delivery_date);\n        deliveryDate.setUTCDate(deliveryDate.getUTCDate() + 7);\n        const nextWeek = deliveryDate.toISOString().split('T')[0];\n        \n        actions.push({\n          tool: 'subscription_skip',\n          args: { subscription_id: f.subscription_id, week: nextWeek },\n          after_approval: true\n        });\n        \n        if (isOfficeCustomer) {\n          rules.push('R16');\n          needs_approval = true;\n          explanation = 'R1,R8,R16';\n        } else {\n          explanation = 'R1,R8';\n        }\n      } else {\n        const deliveryDate = new Date(f.delivery_date);\n        const week = deliveryDate.toISOString().split('T')[0];\n        \n        actions.push({\n          tool: 'subscription_skip',\n          args: { subscription_id: f.subscription_id, week: week },\n          after_approval: true\n        });\n        \n        if (isOfficeCustomer) {\n          rules.push('R16');\n          needs_approval = true;\n          explanation = 'R1,R16';\n        } else {\n          explanation = 'R1';\n        }\n      }\n    } else {\n      ask_customer = true;\n      explanation = 'R21';\n    }\n  }\n  \n  else if (f.ticket_type === 'pause') {\n    rules.push('R2');\n    \n    if (!f.subscription_id) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    if (!f.change_applies_to_week) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    actions.push({\n      tool: 'subscription_pause',\n      args: { subscription_id: f.subscription_id, until_week: f.change_applies_to_week },\n      after_approval: true\n    });\n    \n    if (isOfficeCustomer) {\n      rules.push('R16');\n      needs_approval = true;\n      explanation = 'R2,R16';\n    } else {\n      explanation = 'R2';\n    }\n  }\n  \n  else if (f.ticket_type === 'cancel') {\n    rules.push('R3');\n    \n    if (!f.subscription_id) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    actions.push({\n      tool: 'subscription_cancel',\n      args: { subscription_id: f.subscription_id },\n      after_approval: true\n    });\n    \n    if (isOfficeCustomer) {\n      rules.push('R16');\n      needs_approval = true;\n      explanation = 'R3,R16';\n    } else {\n      explanation = 'R3';\n    }\n  }\n  \n  else if (f.ticket_type === 'address_change') {\n    rules.push('R4');\n    \n    if (!f.order_id || !f.order_address) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    if (f.subscription_delivery_day && f.change_requested_date && f.delivery_date) {\n      const cutoffStr = getCutoffForDelivery(f.subscription_delivery_day, P);\n      const cutoffDate = parseCutoff(cutoffStr, f.delivery_date);\n      const requestedDate = new Date(f.change_requested_date);\n      \n      if (requestedDate > cutoffDate) {\n        rules.push('R7');\n        rules.push('R8');\n        handoff = true;\n        explanation = 'R4,R7,R8';\n      } else {\n        rules.push('R7');\n        actions.push({\n          tool: 'orders_update_address',\n          args: { order_id: f.order_id, address: f.order_address },\n          after_approval: false\n        });\n        explanation = 'R4,R7';\n      }\n    } else {\n      ask_customer = true;\n      explanation = 'R21';\n    }\n  }\n  \n  else if (f.ticket_type === 'meal_swap') {\n    rules.push('R5');\n    \n    if (!f.subscription_id || !f.subscription_meals) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    if (f.subscription_delivery_day && f.change_requested_date && f.delivery_date) {\n      const cutoffStr = getCutoffForDelivery(f.subscription_delivery_day, P);\n      const cutoffDate = parseCutoff(cutoffStr, f.delivery_date);\n      const requestedDate = new Date(f.change_requested_date);\n      \n      if (requestedDate > cutoffDate) {\n        rules.push('R7');\n        rules.push('R8');\n        handoff = true;\n        explanation = 'R5,R7,R8';\n      } else {\n        rules.push('R7');\n        handoff = true;\n        explanation = 'R5,R7';\n      }\n    } else {\n      ask_customer = true;\n      explanation = 'R21';\n    }\n  }\n  \n  else if (f.ticket_type === 'complaint') {\n    rules.push('R6');\n    \n    if (!f.affected_items_cents && !f.order_total_cents) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    const refundAmount = f.affected_items_cents || f.order_total_cents || 0;\n    \n    if (refundAmount === 0) {\n      ask_customer = true;\n      explanation = 'R21';\n      return { outcome: 'ask_customer', rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    if (f.order_delivered_at && f.photo_age_days !== null && f.photo_age_days !== undefined) {\n      const deliveredDate = new Date(f.order_delivered_at);\n      const photoAge = f.photo_age_days;\n      \n      if (photoAge > P.spoiled_item_photo_deadline_days) {\n        rules.push('R23');\n        outcome = 'decline';\n        explanation = 'R6,R23';\n        return { outcome, rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n      }\n    }\n    \n    if (f.has_photo === false) {\n      rules.push('R13');\n      rules.push('R14');\n      outcome = 'ask_customer';\n      ask_customer = true;\n      explanation = 'R6,R13,R14';\n      return { outcome, rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n    }\n    \n    if (f.order_delivered_at) {\n      rules.push('R12');\n      rules.push('R22');\n      rules.push('R25');\n      \n      money.push({ kind: 'refund', amount_cents: refundAmount });\n      \n      if (refundAmount >= P.refund_approval_limit_cents) {\n        rules.push('R15');\n        needs_approval = true;\n      }\n      \n      if (isOfficeCustomer) {\n        rules.push('R16');\n        rules.push('R27');\n        needs_approval = true;\n      }\n      \n      explanation = 'R6,R12,R22,R25';\n      if (refundAmount >= P.refund_approval_limit_cents) explanation += ',R15';\n      if (isOfficeCustomer) explanation += ',R16,R27';\n    } else {\n      rules.push('R12');\n      rules.push('R22');\n      rules.push('R25');\n      \n      money.push({ kind: 'refund', amount_cents: refundAmount });\n      \n      if (refundAmount >= P.refund_approval_limit_cents) {\n        rules.push('R15');\n        needs_approval = true;\n      }\n      \n      if (isOfficeCustomer) {\n        rules.push('R16');\n        rules.push('R27');\n        needs_approval = true;\n      }\n      \n      explanation = 'R6,R12,R22,R25';\n      if (refundAmount >= P.refund_approval_limit_cents) explanation += ',R15';\n      if (isOfficeCustomer) explanation += ',R16,R27';\n    }\n  }\n  \n  else {\n    rules.push('R21');\n    outcome = 'ask_customer';\n    ask_customer = true;\n    explanation = 'R21';\n  }\n  \n  return { outcome, rules, money, actions, needs_approval, handoff, ask_customer, explanation };\n}",
+    "gate": {
+      "pass": false,
+      "passed": 29,
+      "total": 56,
+      "error": null,
+      "results": [
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R8",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R12",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R13",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R13",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R15",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R15",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R16",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R16",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R22",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R23",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R23",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R16",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R16",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R20",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R8",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R19",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R8",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R12",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R13",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R13",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R16",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R16",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R22",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R23",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R23",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R27",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R20",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R19",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R2",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R2",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R3",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R3",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R5",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R5",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R6",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R6",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R9",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R9",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R14",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R14",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R15",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R15",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R21",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R21",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R24",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R24",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R25",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R25",
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    "mutation": {
+      "planted": 20,
+      "caught": 20,
+      "mutants": [
+        {
+          "mutation": ">= -> >",
+          "caught": true
+        },
+        {
+          "mutation": " >  ->  >= ",
+          "caught": true
+        },
+        {
+          "mutation": " \\+  ->  - ",
+          "caught": true
+        },
+        {
+          "mutation": "&& -> ||",
+          "caught": true
+        },
+        {
+          "mutation": "\\b(\\d{2,})\\b -> n+1",
+          "caught": true
+        },
+        {
+          "mutation": "true -> false",
+          "caught": true
+        },
+        {
+          "mutation": "action left out (subscription_skip)",
+          "caught": true
+        },
+        {
+          "mutation": "wrong action (subscription_skip)",
+          "caught": true
+        },
+        {
+          "mutation": "wrong argument (subscription_skip)",
+          "caught": true
+        },
+        {
+          "mutation": "action done twice (subscription_skip)",
+          "caught": true
+        },
+        {
+          "mutation": "action left out (subscription_cancel)",
+          "caught": true
+        },
+        {
+          "mutation": "wrong action (subscription_cancel)",
+          "caught": true
+        },
+        {
+          "mutation": "wrong argument (subscription_cancel)",
+          "caught": true
+        },
+        {
+          "mutation": "action done twice (subscription_cancel)",
+          "caught": true
+        },
+        {
+          "mutation": "action left out (orders_update_address)",
+          "caught": true
+        },
+        {
+          "mutation": "wrong action (orders_update_address)",
+          "caught": true
+        },
+        {
+          "mutation": "wrong argument (orders_update_address)",
+          "caught": true
+        },
+        {
+          "mutation": "action done twice (orders_update_address)",
+          "caught": true
+        },
+        {
+          "mutation": "money left out",
+          "caught": true
+        },
+        {
+          "mutation": "wrong amount",
+          "caught": true
+        }
+      ]
+    },
+    "coverage": {
+      "checked": [
+        "orders_update_address",
+        "subscription_cancel",
+        "subscription_pause",
+        "subscription_skip",
+        "subscription_swap"
+      ],
+      "unchecked": []
+    },
+    "models": {
+      "builder": "poolside/laguna-xs-2.1",
+      "examiner": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "repo": {
+    "name": "larkspur-pantry-834b4695",
+    "url": "https://github.com/NETSADOM/larkspur-pantry-834b4695",
+    "sha": "faa2798455ceaa6f4f1bca4a6fe55ae59da87172",
+    "issue": 1
+  }
+}

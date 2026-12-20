@@ -1,0 +1,26 @@
+[
+  {
+    "number": 1,
+    "title": "Build larkspur-pantry-box-desk 1.0.0 from the discovery mold",
+    "body": "Order larkspur-order-1, run 01a2915e-6492-7199-9010-cc76834b4695. Rules: R1, R2, R3, R4, R5, R6, R7, R8, R9, R12, R13, R14, R15, R16, R17, R18, R19, R20, R21, R22, R23, R24, R27, R25.",
+    "state": "OPEN",
+    "created_at": "2026-12-20T02:57:46Z",
+    "opened_by": "NETSADOM"
+  },
+  {
+    "number": 2,
+    "title": "Change order larkspur-change-1",
+    "body": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+    "state": "OPEN",
+    "created_at": "2026-12-20T03:20:12Z",
+    "opened_by": "NETSADOM"
+  },
+  {
+    "number": 3,
+    "title": "Change order larkspur-change-1",
+    "body": "Two changes from now: refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before), and spoiled items with a photo are refunded to the card instead of credited. Thursday's packing cutoff moves to Tuesday 12:00.",
+    "state": "OPEN",
+    "created_at": "2026-12-20T03:26:29Z",
+    "opened_by": "NETSADOM"
+  }
+]

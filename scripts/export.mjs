@@ -41,7 +41,7 @@ for (const { label, path } of sources) {
   // Deliveries: request id, the version that served it, status, when it was answered, how long it took.
   const starts = Object.fromEntries(db.prepare("SELECT corr, MIN(at) at FROM trace WHERE event='deliver.start' GROUP BY corr").all().map(r => [r.corr, r.at]));
   const runOf = Object.fromEntries(orders.filter(o => o.kind !== "change").map(o => [o.product_id ?? o.order_id, o.run_id]));
-  const dels = db.prepare("SELECT product_id, request_id, kind, response, version, created FROM deliveries ORDER BY created").all().filter(d => !/^check-/.test(d.request_id));
+  const dels = db.prepare("SELECT product_id, request_id, kind, response, version, created FROM deliveries ORDER BY created").all().filter(d => !/^check-/.test(d.request_id) && !/^check-/.test(d.product_id)); // the contract check is not a client
   const byRun = {};
   for (const d of dels) {
     const r = JSON.parse(d.response);

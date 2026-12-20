@@ -1,0 +1,708 @@
+{
+  "format": "mold/v1",
+  "product": "larkspur-pantry-box-desk",
+  "purpose": "Handle customer tickets for skip, pause, cancel, address change, meal swap, and complaints end-to-end while keeping kitchen and accounts systems correct",
+  "success": "Every customer sorted the same day",
+  "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+  "kinds": [
+    {
+      "kind": "ticket.created",
+      "what": "Process new customer tickets for skip, pause, cancel, address change, meal swap, or complaints"
+    },
+    {
+      "kind": "schedule.packing_report",
+      "what": "File weekly packing report for kitchen"
+    },
+    {
+      "kind": "approval.decided",
+      "what": "Handle approval decisions for refunds and changes"
+    },
+    {
+      "kind": "refund.settled",
+      "what": "Handle settled refunds from payments system"
+    }
+  ],
+  "params": {
+    "refund_approval_limit_cents": 30000,
+    "office_customer_prefix": "office-",
+    "cutoff_tuesday_delivery": "Sunday 18:00",
+    "cutoff_thursday_delivery": "Tuesday 18:00",
+    "cutoff_saturday_delivery": "Thursday 18:00",
+    "complaint_refund_limit_cents": 30000,
+    "spoiled_item_photo_deadline_days": 7,
+    "ticket_merge_window_hours": 24
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "A ticket is a skip if the customer asks to skip their box for a specific week",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R2",
+      "text": "A ticket is a pause if the customer asks to pause their subscription until a specific week",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R3",
+      "text": "A ticket is a cancel if the customer asks to cancel their subscription entirely",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R4",
+      "text": "A ticket is an address change if the customer asks to change their delivery address",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R5",
+      "text": "A ticket is a meal swap if the customer asks to swap a meal in their upcoming box",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R6",
+      "text": "A ticket is a complaint if the customer reports missing or spoiled items or other issues with their delivery",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Most tickets are skips, pauses and address changes; a few are complaints."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about ticket types"
+    },
+    {
+      "id": "R7",
+      "text": "Changes (skip, pause, cancel, address, swap) must be made at least 48 hours before the delivery day cutoff",
+      "params": [
+        "cutoff_tuesday_delivery",
+        "cutoff_thursday_delivery",
+        "cutoff_saturday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about packing cutoffs"
+    },
+    {
+      "id": "R8",
+      "text": "A change made after the packing cutoff applies to the following week's delivery",
+      "params": [
+        "cutoff_tuesday_delivery",
+        "cutoff_thursday_delivery",
+        "cutoff_saturday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about post-cutoff changes"
+    },
+    {
+      "id": "R9",
+      "text": "A Tuesday delivery box is packed by Sunday 18:00 Irish time",
+      "params": [
+        "cutoff_tuesday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about Tuesday cutoff"
+    },
+    {
+      "id": "R12",
+      "text": "Missing items are refunded to the customer's card at the meal's price",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about missing item refunds"
+    },
+    {
+      "id": "R13",
+      "text": "Spoiled items receive store credit for the meal price only with a photo; without a photo, ask for one and do not move money",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about spoiled item refunds"
+    },
+    {
+      "id": "R14",
+      "text": "Spoiled item claims must include a photo or the refund is denied",
+      "params": [],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about photo requirement"
+    },
+    {
+      "id": "R15",
+      "text": "Refunds of €300.00 or more require Aoife's approval in #accounts before money moves",
+      "params": [
+        "refund_approval_limit_cents"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about refund approval threshold"
+    },
+    {
+      "id": "R16",
+      "text": "Office customers (customer ids starting 'office-') have any refund or change require Tomas's approval in #office-orders first",
+      "params": [
+        "office_customer_prefix"
+      ],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Based on Tomas's answer about office customer approvals"
+    },
+    {
+      "id": "R17",
+      "text": "If a second ticket is about the same issue as a first ticket, merge the second into the first and act once",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about duplicate tickets"
+    },
+    {
+      "id": "R18",
+      "text": "All tickets must be resolved by 09:00 Irish time on the same day they are received",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "We want every customer sorted the same day. Ask me about anything specific."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about same-day resolution"
+    },
+    {
+      "id": "R19",
+      "text": "If a ticket is not resolved by 09:00, it is escalated to a person",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about 09:00 deadline"
+    },
+    {
+      "id": "R20",
+      "text": "If a customer's message is unclear, ask them to clarify what they want",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "We want every customer sorted the same day. Ask me about anything specific."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about unclear messages"
+    },
+    {
+      "id": "R21",
+      "text": "If a ticket does not specify what the customer wants, ask them to clarify",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "At 09:00: Sunday evenings bring the most tickets, mostly about Monday deliveries and subscriptions."
+      },
+      "default": false,
+      "reason": "Based on Róisín's answer about missing information"
+    },
+    {
+      "id": "R22",
+      "text": "If a whole order never arrives, refund the full order amount including all fees",
+      "params": [],
+      "source": {
+        "persona": "default",
+        "quote": "When a rule pays back what was missing, spoiled or wrong, its amount fact is the price of EVERYTHING affected"
+      },
+      "default": true,
+      "reason": "Default rule for undelivered orders - customer paid for it, should get full refund"
+    },
+    {
+      "id": "R23",
+      "text": "Spoiled item claims received after 7 days are denied",
+      "params": [
+        "spoiled_item_photo_deadline_days"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Based on Aoife's answer about photo timing"
+    },
+    {
+      "id": "R24",
+      "text": "For a Tuesday delivery, changes made after Sunday 18:00 apply to the following week",
+      "params": [
+        "cutoff_tuesday_delivery"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week."
+      },
+      "default": false,
+      "reason": "Based on Declan's answer about post-cutoff changes"
+    },
+    {
+      "id": "R27",
+      "text": "If an office customer order is missing, Tomas approves in #office-orders first, then Aoife approves in #accounts if refund is €300 or more",
+      "params": [
+        "office_customer_prefix",
+        "refund_approval_limit_cents"
+      ],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Based on Tomas's answer about office customer approval chain"
+    },
+    {
+      "id": "R25",
+      "text": "A whole order that never arrives is refunded in full including all fees",
+      "params": [],
+      "source": {
+        "persona": "policy page",
+        "quote": "Missing or damaged items are refunded to your card; contact us within 7 days."
+      },
+      "default": false,
+      "reason": "stated by the client; added on the second reading"
+    }
+  ],
+  "approval": {
+    "limit_cents": 30000,
+    "inclusive": true,
+    "applies_to": [
+      "refund",
+      "credit"
+    ],
+    "tool": "teamchat_request_approval",
+    "channel": "accounts",
+    "rule": "R15"
+  },
+  "handoff": {
+    "triggers": [
+      "ticket_not_resolved_by_09:00",
+      "unclear_message",
+      "missing_info"
+    ],
+    "status": "pending",
+    "rule": "R19"
+  },
+  "missing_info": {
+    "action": "Ask customer to clarify what they want",
+    "rule": "R21"
+  },
+  "reply": {
+    "signoff": "The Larkspur Pantry Team",
+    "style": "Professional and helpful, always citing relevant rules",
+    "cite_rules": true
+  },
+  "facts": [
+    {
+      "name": "ticket_id",
+      "type": "string",
+      "description": "Unique identifier for the helpdesk ticket"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "Unique identifier for the customer's order"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "description": "Unique identifier for the customer"
+    },
+    {
+      "name": "ticket_status",
+      "type": "string",
+      "description": "Current status of the ticket (open, pending, solved, closed, merged)"
+    },
+    {
+      "name": "ticket_reply_count",
+      "type": "number",
+      "description": "Number of replies on the ticket"
+    },
+    {
+      "name": "order_total_cents",
+      "type": "number",
+      "description": "Total amount paid for the order in cents"
+    },
+    {
+      "name": "order_delivered_at",
+      "type": "date",
+      "description": "When the order was delivered"
+    },
+    {
+      "name": "order_address",
+      "type": "string",
+      "description": "Delivery address for the order"
+    },
+    {
+      "name": "order_final_sale",
+      "type": "boolean",
+      "description": "Whether the order is final sale"
+    },
+    {
+      "name": "order_gift_card",
+      "type": "boolean",
+      "description": "Whether the order was paid with gift card"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "description": "Unique identifier for the customer's subscription"
+    },
+    {
+      "name": "subscription_status",
+      "type": "string",
+      "description": "Status of the subscription (active, paused, cancelled)"
+    },
+    {
+      "name": "subscription_delivery_day",
+      "type": "string",
+      "description": "Delivery day for the subscription (Tuesday, Thursday, Saturday)"
+    },
+    {
+      "name": "subscription_allergens",
+      "type": "string",
+      "description": "Allergens for the subscription"
+    },
+    {
+      "name": "subscription_meals",
+      "type": "string",
+      "description": "Meals in the subscription"
+    },
+    {
+      "name": "payments_paid_cents",
+      "type": "number",
+      "description": "Amount paid for the order in cents"
+    },
+    {
+      "name": "payments_refunded_cents",
+      "type": "number",
+      "description": "Amount refunded for the order in cents"
+    },
+    {
+      "name": "payments_credited_cents",
+      "type": "number",
+      "description": "Amount credited for the order in cents"
+    },
+    {
+      "name": "payments_remaining_cents",
+      "type": "number",
+      "description": "Remaining amount on the order in cents"
+    },
+    {
+      "name": "is_office_customer",
+      "type": "boolean",
+      "description": "Whether customer ID starts with 'office-' prefix"
+    },
+    {
+      "name": "has_photo",
+      "type": "boolean",
+      "description": "Whether the ticket includes a photo for spoiled items"
+    },
+    {
+      "name": "photo_age_days",
+      "type": "number",
+      "description": "Days since photo was taken"
+    },
+    {
+      "name": "affected_items_cents",
+      "type": "number",
+      "description": "Total value of all affected items in cents"
+    },
+    {
+      "name": "delivery_date",
+      "type": "date",
+      "description": "Scheduled delivery date for the order"
+    },
+    {
+      "name": "change_requested_date",
+      "type": "date",
+      "description": "Date when change was requested"
+    },
+    {
+      "name": "ticket_type",
+      "type": "string",
+      "description": "Type of ticket (skip, pause, cancel, address_change, meal_swap, complaint)",
+      "values": [
+        "skip",
+        "pause",
+        "cancel",
+        "address_change",
+        "meal_swap",
+        "complaint"
+      ]
+    },
+    {
+      "name": "change_applies_to_week",
+      "type": "string",
+      "description": "The week a change applies to, calculated from requested date and cutoff. Used for R8, R24."
+    },
+    {
+      "name": "handoff_trigger",
+      "type": "boolean",
+      "description": "true when the case mentions any of: unclear_message (from the customer's words or the records)"
+    },
+    {
+      "name": "earlier_case_id",
+      "type": "string",
+      "description": "id of an earlier case about the same order AND the same problem, from the record \"earlier_cases\"; null when there is none. Not null means this case repeats it: the only action is helpdesk_merge of this case into that one, nothing is paid or changed again"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "ticket_type",
+      "value": "skip",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "pause",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "cancel",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "address_change",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "meal_swap",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "ticket_type",
+      "value": "complaint",
+      "default": false,
+      "reason": "Determined by customer message content"
+    },
+    {
+      "key": "needs_approval",
+      "value": "true",
+      "default": true,
+      "reason": "Refunds €300+ need Aoife approval in #accounts; office customers need Tomas approval in #office-orders first"
+    }
+  ],
+  "actions": [
+    {
+      "tool": "helpdesk_merge",
+      "description": "Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.",
+      "args": {
+        "ticket_id": {
+          "type": "string"
+        },
+        "into_ticket_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "into_ticket_id",
+        "ticket_id"
+      ],
+      "rules": [
+        "R17"
+      ]
+    },
+    {
+      "tool": "kitchen_file_packing_report",
+      "description": "File the weekly packing report for a week.",
+      "args": {
+        "week": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "week"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "orders_update_address",
+      "description": "Change the delivery address of an order.",
+      "args": {
+        "order_id": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "order_id"
+      ],
+      "rules": [
+        "R2"
+      ]
+    },
+    {
+      "tool": "subscription_cancel",
+      "description": "Cancel a subscription (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_pause",
+      "description": "Pause a subscription until a week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "until_week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "until_week"
+      ],
+      "rules": [
+        "R23"
+      ]
+    },
+    {
+      "tool": "subscription_skip",
+      "description": "Skip a subscription's box for one week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "week"
+      ],
+      "rules": [
+        "R25"
+      ]
+    },
+    {
+      "tool": "subscription_swap",
+      "description": "Swap a meal in a subscription's next box (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "meal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "meal",
+        "subscription_id"
+      ],
+      "rules": [
+        "R3"
+      ]
+    }
+  ],
+  "notices": [
+    {
+      "rule": "R16",
+      "channel": "office-orders",
+      "after": [
+        "payments_refund",
+        "payments_issue_credit",
+        "subscription_cancel",
+        "subscription_pause",
+        "subscription_skip",
+        "subscription_swap",
+        "orders_update_address"
+      ],
+      "only_handoff": false,
+      "when": "office customer refunds or changes"
+    },
+    {
+      "rule": "R27",
+      "channel": "office-orders",
+      "after": [
+        "payments_refund",
+        "payments_issue_credit"
+      ],
+      "only_handoff": false,
+      "when": "office customer missing order"
+    }
+  ],
+  "changes": [],
+  "effective": []
+}
