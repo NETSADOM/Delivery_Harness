@@ -54,7 +54,7 @@ From run 01a28e70 (`RESULTS.figures.md`, "Per stage and model" under friday-run2
 | Claude Sonnet 5.5 reads the tickets | Wrong facts make right code wrong | Not shown: we have no score per ticket. 133 of 134 calls answered | $0.89 of the run's $1.66, about $0.0067 per reading, against about $0.0008 with Gemini 3.1 Flash-Lite. It used up the credit before the change order |
 | Claude Haiku 5.5 looks up and words replies | Many calls, low risk | 264 of 265 calls answered | $0.133 for 265 calls |
 
-The same stages on free models only, run 01a29022 (friday-run3 in the same file): 701 of 760 live steps had a failed call and 420 of those still got an answer. The run cost $0.11 at list price instead of $1.66, and left almost every ticket unfinished. Spreading work over free models did not replace paid capacity.
+The same stages on free models only, run 01a29022 (friday-run3 in the same file): 701 of 760 live steps had a failed call and 420 of those still got an answer. The run cost $0.17 at list price instead of $1.66 (the live part alone: $0.11 instead of $1.35), and left almost every ticket unfinished. Spreading work over free models did not replace paid capacity.
 
 The third row was the wrong choice for this budget: the credit would have been worth more on the build of the change. For run 01a29022 reading started on Gemini 3.5 Flash-Lite, and a second model reads only when money or an action depends on it.
 

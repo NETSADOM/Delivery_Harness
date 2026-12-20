@@ -46,6 +46,7 @@ npm run e2e:generic           # generic path, real models: an unseen client (tes
 npm run e2e:clinic            # generic path, real models: a client with no money at all (tests/fake-clinic.mjs, a vet's appointment desk)
 npm run e2e:boxes             # generic path, real models: an invented meal-box client (tests/fake-boxes.mjs): cut-off hours, two requests in one message, teams to tell
 node tests/container-e2e.mjs  # the Docker image: signed calls and webhooks over HTTPS
+node scripts/check-figures.mjs # recomputes the main figures in RESULTS.md from the ledger, the deliveries and the logs
 npm run trace -- <id>         # follow one delivery or order through every step
 ```
 
