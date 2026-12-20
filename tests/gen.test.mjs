@@ -684,3 +684,9 @@ test("'everything in it was spoiled' is the whole box; 'the whole box, a meal wa
   const whole = m => A.proven({ quote: m, whole_order: true, items: [] }, m).whole_order;
   assert.equal(whole("The whole box on the 15th arrived warm, everything in it was spoiled."), true); assert.equal(whole("Refund the whole box B-10, 59.00, a meal was missing."), false);
 });
+test("a staff message belongs to its own rule: no invented channel, no approval request, tied to the tool whose only rule asks for it", () => {
+  const mold = { approval: { channel: "credit-approvals" }, rules: [{ id: "R5", text: "A credit above $30 needs approval in credit-approvals." }, { id: "R6", text: "Illness: to a person, post it in food-safety." }, { id: "R11", text: "Change of address: save it and post it in the channel dispatch." }, { id: "R12", text: "An order that never arrives is credited in full." }],
+    actions: [{ tool: "members_update_address", rules: ["R11"] }, { tool: "boxes_swap", rules: ["R2", "R8"] }] };
+  const out = M.tieNotices([{ rule: "R5", channel: "credit-approvals", after: [] }, { rule: "R6", channel: "food-safety", after: [], only_handoff: true }, { rule: "R11", channel: "dispatch", after: [] }, { rule: "R12", channel: "dispatch", after: [] }], mold);
+  assert.deepEqual(out.map(n => [n.rule, n.after]), [["R6", []], ["R11", ["members_update_address"]]]);
+});

@@ -142,6 +142,18 @@ export function approvalRoutes(mold) {
 /** Tools that tell a team something: a write with a channel and words, which is not an approval request. */
 export const isPost = t => { const p = t?.inputSchema?.properties ?? {}; return isWriteTool(t) && !isActionTool(t) && !/approv/i.test(t.name) && !!p.channel && Object.keys(p).some(k => /text|message|body/i.test(k)); };
 /**
+ * Plain code over the model's list: the channel has to stand in that rule's own words, a request for approval is no notice, and when one tool's only rule
+ * asks for the post, the post belongs to that tool ("save the new address and post it in dispatch").
+ */
+export function tieNotices(notices, mold) {
+  const all = flat(mold.rules.map(x => x.text).join(" ")), sign = flat(mold.approval?.channel ?? "");
+  return notices.filter(n => { if (!n?.channel) return false; const c = flat(n.channel), r = mold.rules.find(x => x.id === n.rule);
+    return (r ? flat(r.text) : all).includes(c) && !(sign && c === sign && (!r || /approv/i.test(r.text))); })
+    .map(n => { if (n.only_handoff || n.after?.length) return n;
+      const own = (mold.actions ?? []).filter(a => a.rules?.length === 1 && a.rules[0] === n.rule).map(a => a.tool); return own.length ? { ...n, after: own } : n; });
+}
+
+/**
  * Which team must be told what, read once from the rules: plain code then makes sure the post is sent when the action was done, and only then.
  * null when there is nobody to tell that way, or the model is away: the app then leaves posts to the planner.
  */
@@ -155,8 +167,7 @@ Leave after empty when the rule ties it to the kind of case instead (an injury, 
 Approval requests and scheduled summaries are not notices. Never invent a channel. {"notices": []} when no rule asks for a post.`,
     `Rules:\n${mold.rules.map(x => `${x.id}: ${x.text}`).join("\n")}\n\nTools that do something:\n${deeds.join("\n")}`, { ref: orderId, stage: "analyse.notices", budgetMs: 45000, prefer: "strong" });
   if (!Array.isArray(r?.notices)) return null;
-  const text = flat(mold.rules.map(x => x.text).join(" "));
-  const out = r.notices.filter(n => n?.channel && text.includes(flat(n.channel))).map(n => ({ rule: String(n.rule ?? ""), channel: String(n.channel).replace(/^#/, ""), after: n.only_handoff ? [] : (Array.isArray(n.after) ? n.after : []).filter(t => deeds.includes(t)), only_handoff: !!n.only_handoff, when: String(n.when ?? ""), tied: !n.only_handoff && !!n.after?.length }))
+  const out = tieNotices(r.notices, mold).map(n => ({ rule: String(n.rule ?? ""), channel: String(n.channel).replace(/^#/, ""), after: n.only_handoff ? [] : (Array.isArray(n.after) ? n.after : []).filter(t => deeds.includes(t)), only_handoff: !!n.only_handoff, when: String(n.when ?? ""), tied: !n.only_handoff && !!n.after?.length }))
     .filter(n => n.after.length || !n.tied).map(({ tied, ...n }) => n); // tied to a tool that does not exist: not a notice
   trace(corr, "mold.notices", { notices: out });
   return out;
@@ -183,7 +194,7 @@ const REDIRECT = /\b(?:tell you about|ask me about|help (?:you )?with|talk (?:to
  * swaps, pauses"): each of those that has no real answer yet is worth one question to that person.
  */
 export function openTopics(transcript) {
-  const out = [], stem = w => w.toLowerCase().slice(0, 5), keys = t => flat(t).split(" ").filter(w => w.length > 3 && !/^(what|when|goes|about|with|from|that|this|they|them|your|anything|something|which|there|person)$/.test(w));
+  const out = [], stem = w => w.toLowerCase().slice(0, 5), keys = t => flat(t).split(" ").filter(w => w.length > 3 && !/^(what|specific|else|when|goes|about|with|from|that|this|they|them|your|anything|something|which|there|person)$/.test(w));
   for (const id of new Set(transcript.map(t => t.persona))) {
     const mine = transcript.filter(t => t.persona === id && t.answer), real = mine.filter(t => !REDIRECT.test(t.answer)), offers = mine.filter(t => REDIRECT.test(t.answer)).map(t => REDIRECT.exec(t.answer)[1]);
     const topics = [...new Set(offers.flatMap(o => o.split(/,|;|\bor\b/i)).map(t => t.replace(/^\s*(and|the)\s+/i, "").trim()).filter(t => t.length > 2 && t.length < 80))];

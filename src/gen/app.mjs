@@ -398,10 +398,12 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
   function teamPosts(g, d, tools, pid) {
     const post = Object.values(tools).find(isPost); if (!mold.notices || !post) return;
     const ch = x => norm(x.args?.channel ?? ""), key = Object.keys(post.inputSchema.properties).find(k => /text|message|body/i.test(k));
+    // "Illness goes to food-safety" is no reason to tell them about a late claim: the case has to rest on a rule that names the channel.
+    const on = [...(d.rules ?? []), ...(d.due ?? [])], cited = n => !on.length || n.only_handoff && d.handoff && !d.refused || on.includes(n.rule) || String(d.explanation ?? "").includes(n.rule) || mold.rules.some(r => on.includes(r.id) && norm(r.text).includes(norm(n.channel)));
     for (const phase of ["now", "later", "onReject"]) {
       const did = t => g[phase].filter(x => x.tool === t), fired = n => n.after.some(t => did(t).length);
       g[phase] = g[phase].filter(x => { if (!isPost(tools[x.tool] ?? {})) return true;
-        const ok = mold.notices.some(n => norm(n.channel) === ch(x) && (n.after.length ? fired(n) : !n.only_handoff || d.handoff));
+        const ok = mold.notices.some(n => norm(n.channel) === ch(x) && (n.after.length ? fired(n) : (!n.only_handoff || d.handoff) && cited(n)));
         if (!ok) g.dropped.push({ x, why: "no rule asks for this post" }); return ok; });
       for (const n of mold.notices.filter(fired)) {
         const acts = n.after.flatMap(did), ids = [...new Set(acts.flatMap(x => Object.entries(x.args ?? {}).filter(([k, v]) => isId(k) && v).map(([, v]) => String(v))))];
@@ -645,8 +647,8 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
       if (g.mismatch) {
         // Planning again fixes a slip in the amounts. Wanting to pay when the decision pays nothing is a disagreement about the rules.
         trace(corr, "app.money_mismatch", g.mismatch);
-        // Code that passed every check knows better than the planner that nothing is due; a decision by the agent does not.
-        if (g.mismatch.allowed || d.already || by === "code" && build?.mode === "code") { p = await plan(a, d, ctx, corr, tools, [`your money calls add up to ${g.mismatch.wanted} cents; decision.money pays out ${g.mismatch.allowed ? `exactly ${g.mismatch.allowed}` : "nothing: plan no money call, and tell the customer kindly why the rules do not allow it"}`]); g = guard(p, d, tools, { schedule }); if (checkAgainstRecords(p, ctx, tools).length) g.mismatch ??= { wanted: "more than the record holds", allowed: paidOut(d) }; }
+        // Code whose rules passed their checks (else the agent decides) knows better than the planner that nothing is due; a decision by the agent does not.
+        if (g.mismatch.allowed || d.already || by === "code") { p = await plan(a, d, ctx, corr, tools, [`your money calls add up to ${g.mismatch.wanted} cents; decision.money pays out ${g.mismatch.allowed ? `exactly ${g.mismatch.allowed}` : "nothing: plan no money call, and tell the customer kindly why the rules do not allow it"}`]); g = guard(p, d, tools, { schedule }); if (checkAgainstRecords(p, ctx, tools).length) g.mismatch ??= { wanted: "more than the record holds", allowed: paidOut(d) }; }
         if (g.mismatch) {
           d = { ...d, outcome: "handoff", actions: [], money: [], needs_approval: false, handoff: true, refused: true, ask_customer: false, explanation: `Needs a person: it is not clear what is due (${g.mismatch.wanted} or ${g.mismatch.allowed} cents)` };
           trace(corr, "app.decision_refused", { bad: ["money mismatch"], decision: d });
