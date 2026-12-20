@@ -1,0 +1,434 @@
+{
+  "format": "mold/v1",
+  "product": "larkspur-pantry-box-desk",
+  "purpose": "Handle customer tickets for skips, pauses, cancellations, address changes, meal swaps, and complaints about missing or spoiled items end-to-end",
+  "success": "Every customer sorted the same day",
+  "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+  "kinds": [
+    {
+      "kind": "ticket.created",
+      "what": "Process new customer tickets for skips, pauses, cancellations, address changes, meal swaps, and complaints"
+    },
+    {
+      "kind": "schedule.packing_report",
+      "what": "File weekly packing report for the kitchen"
+    }
+  ],
+  "params": {
+    "cutoff_tuesday": "Sunday 18:00 Irish time",
+    "cutoff_thursday": "Tuesday 18:00 Irish time",
+    "cutoff_saturday": "Thursday 18:00 Irish time",
+    "refund_approval_limit_cents": 30000,
+    "missing_item_window_days": 7,
+    "spoiled_item_requires_photo": true
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "A skip, pause, or address change applies to the delivery day if requested before the packing cutoff for that day, otherwise it applies to the following week",
+      "params": [
+        "cutoff_tuesday",
+        "cutoff_thursday",
+        "cutoff_saturday"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week."
+      },
+      "default": false,
+      "reason": "Cutoffs determine which week a change affects"
+    },
+    {
+      "id": "R2",
+      "text": "Refunds of €300.00 or more need approval in #accounts before money moves",
+      "params": [
+        "refund_approval_limit_cents"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+      },
+      "default": false,
+      "reason": "Financial approval threshold"
+    },
+    {
+      "id": "R3",
+      "text": "Office customer refunds or changes need approval in #office-orders",
+      "params": [],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Special handling for office customers"
+    },
+    {
+      "id": "R4",
+      "text": "Never swap a meal into one that contains an allergen the subscription declares; if the only swap would, refuse the swap and tell the customer",
+      "params": [],
+      "source": {
+        "persona": "declan",
+        "quote": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer."
+      },
+      "default": false,
+      "reason": "Allergen safety rule"
+    },
+    {
+      "id": "R5",
+      "text": "Missing items are refunded to the card at the meal's price; spoiled items get store credit only with a photo, otherwise ask for one and move no money",
+      "params": [
+        "spoiled_item_requires_photo"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Different handling for missing vs spoiled items"
+    },
+    {
+      "id": "R6",
+      "text": "Missing item complaints must be made within 7 days of delivery to be refunded",
+      "params": [
+        "missing_item_window_days"
+      ],
+      "source": {
+        "persona": "policy page",
+        "quote": "Missing or damaged items are refunded to your card; contact us within 7 days."
+      },
+      "default": false,
+      "reason": "Time limit for missing item claims"
+    },
+    {
+      "id": "R7",
+      "text": "When a whole order never arrives, refund everything paid for it including fees",
+      "params": [],
+      "source": {
+        "persona": "default",
+        "quote": "When a rule pays back what was missing, spoiled or wrong, its amount fact is the price of EVERYTHING affected"
+      },
+      "default": true,
+      "reason": "Default for complete order non-delivery"
+    },
+    {
+      "id": "R8",
+      "text": "Merge duplicate tickets for the same order into the original and close the duplicate without replying",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+      },
+      "default": false,
+      "reason": "Avoid duplicate processing"
+    }
+  ],
+  "approval": {
+    "limit_cents": 30000,
+    "inclusive": true,
+    "applies_to": [
+      "refund"
+    ],
+    "tool": "teamchat_request_approval",
+    "channel": "accounts",
+    "rule": "R2"
+  },
+  "handoff": {
+    "triggers": [
+      "high_value_refund",
+      "allergen_swap_refused"
+    ],
+    "status": "pending"
+  },
+  "missing_info": {
+    "action": "Ask customer for photo of spoiled item before processing",
+    "rule": "R5"
+  },
+  "reply": {
+    "signoff": "Thanks for reaching out to Larkspur Pantry!",
+    "style": "Friendly and helpful, cite rules when relevant",
+    "cite_rules": true
+  },
+  "facts": [
+    {
+      "name": "ticket_kind",
+      "type": "string",
+      "description": "Type of ticket: skip, pause, cancel, address_change, meal_swap, missing_item, spoiled_item, complaint",
+      "values": [
+        "skip",
+        "pause",
+        "cancel",
+        "address_change",
+        "meal_swap",
+        "missing_item",
+        "spoiled_item",
+        "complaint"
+      ]
+    },
+    {
+      "name": "ticket_id",
+      "type": "string",
+      "description": "Unique identifier for the ticket"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "Order ID associated with the ticket"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "description": "Customer ID, may start with 'office-' for office customers"
+    },
+    {
+      "name": "ticket_status",
+      "type": "string",
+      "description": "Current status: open, pending, solved, closed, merged"
+    },
+    {
+      "name": "reply_count",
+      "type": "number",
+      "description": "Number of replies on the ticket"
+    },
+    {
+      "name": "order_total_cents",
+      "type": "number",
+      "description": "Total amount paid for the order in cents"
+    },
+    {
+      "name": "order_delivered_at",
+      "type": "date",
+      "description": "When the order was delivered"
+    },
+    {
+      "name": "order_address",
+      "type": "string",
+      "description": "Delivery address for the order"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "description": "Subscription ID for the customer"
+    },
+    {
+      "name": "subscription_status",
+      "type": "string",
+      "description": "Status: active, paused, cancelled"
+    },
+    {
+      "name": "subscription_delivery_day",
+      "type": "string",
+      "description": "Delivery day: Tuesday, Thursday, Saturday"
+    },
+    {
+      "name": "subscription_allergens",
+      "type": "list",
+      "description": "List of allergens the subscription declares"
+    },
+    {
+      "name": "requested_change_week",
+      "type": "string",
+      "description": "Week the customer wants to change (format: YYYY-WW)"
+    },
+    {
+      "name": "requested_new_address",
+      "type": "string",
+      "description": "New address for address change requests"
+    },
+    {
+      "name": "requested_meal_swap",
+      "type": "string",
+      "description": "Meal to swap to for meal swap requests"
+    },
+    {
+      "name": "missing_item_delivery_date",
+      "type": "date",
+      "description": "Date the order was delivered for missing item claims"
+    },
+    {
+      "name": "spoiled_item_photo_provided",
+      "type": "boolean",
+      "description": "Whether customer provided photo of spoiled item"
+    },
+    {
+      "name": "swap_contains_allergen",
+      "type": "boolean",
+      "description": "True if the meal to swap to contains a declared allergen"
+    },
+    {
+      "name": "refund_needs_approval",
+      "type": "boolean",
+      "description": "True if refund amount is >= €300.00"
+    },
+    {
+      "name": "affected_items_cents",
+      "type": "number",
+      "description": "Total value of all affected items in cents (for full order refunds)"
+    },
+    {
+      "name": "handoff_trigger",
+      "type": "boolean",
+      "description": "true when the case mentions any of: high_value_refund; allergen_swap_refused (from the customer's words or the records)"
+    },
+    {
+      "name": "earlier_case_id",
+      "type": "string",
+      "description": "id of an earlier case about the same order AND the same problem, from the record \"earlier_cases\"; null when there is none. Not null means this case repeats it: the only action is helpdesk_merge of this case into that one, nothing is paid or changed again"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "process_duplicate",
+      "value": "merge",
+      "default": true,
+      "reason": "Merge duplicates to avoid double processing - R8"
+    },
+    {
+      "key": "refund_method_missing",
+      "value": "card",
+      "default": true,
+      "reason": "Missing items refunded to card - R5"
+    },
+    {
+      "key": "refund_method_spoiled",
+      "value": "credit",
+      "default": true,
+      "reason": "Spoiled items get store credit with photo - R5"
+    },
+    {
+      "key": "approval_required",
+      "value": "true",
+      "default": false,
+      "reason": "Refunds >= €300 need approval - R2"
+    }
+  ],
+  "actions": [
+    {
+      "tool": "helpdesk_merge",
+      "description": "Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.",
+      "args": {
+        "ticket_id": {
+          "type": "string"
+        },
+        "into_ticket_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "into_ticket_id",
+        "ticket_id"
+      ],
+      "rules": [
+        "R8"
+      ]
+    },
+    {
+      "tool": "kitchen_file_packing_report",
+      "description": "File the weekly packing report for a week.",
+      "args": {
+        "week": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "week"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "orders_update_address",
+      "description": "Change the delivery address of an order.",
+      "args": {
+        "order_id": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "order_id"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_cancel",
+      "description": "Cancel a subscription (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "subscription_pause",
+      "description": "Pause a subscription until a week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "until_week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "until_week"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_skip",
+      "description": "Skip a subscription's box for one week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "week"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_swap",
+      "description": "Swap a meal in a subscription's next box (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "meal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "meal",
+        "subscription_id"
+      ],
+      "rules": [
+        "R4"
+      ]
+    }
+  ],
+  "notices": [],
+  "changes": [],
+  "effective": []
+}

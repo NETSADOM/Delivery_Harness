@@ -26,7 +26,7 @@ function csv(file) {
 const cost = (rows, f = () => true) => rows.filter(f).reduce((s, x) => s + Number(x.cost_usd || 0), 0);
 
 // 1. The table of runs, from deliveries/
-for (const [run, id] of [["run1", "01a27c41"], ["run2", "01a27e91"], ["friday-run1", "01a28b87"], ["friday-run2", "01a28e70"], ["friday-run3", "01a29022"], ["friday-run4", "01a2915e"]]) {
+for (const [run, id] of [["run1", "01a27c41"], ["run2", "01a27e91"], ["friday-run1", "01a28b87"], ["friday-run2", "01a28e70"], ["friday-run3", "01a29022"], ["friday-run4", "01a2915e"], ["friday-run5", "01a29180"]]) {
   if (!existsSync(`ledger/${run}.csv`)) continue;
   const d = csv(`deliveries/${readdirSync("deliveries").find(f => f.startsWith(`${run}-`))}`), n = (k, v) => d.filter(x => x[k] === v).length, c = cells(rowOf(`| ${id}`));
   const versions = `${n("served_by_version", "1.0.0")} / ${n("served_by_version", "1.1.0")}`, states = `${n("status", "handled")} / ${n("status", "deferred")}`;
@@ -39,6 +39,9 @@ said("run 01a28e70, paid part and total", `$${cost(two, x => /^(anthropic|openai
 said("run 01a29022, total", `The run cost $${cost(three).toFixed(2)} at list price`);
 said("run 01a29022, NVIDIA refusals", `${three.filter(x => x.harness === "nvidia" && x.outcome === "http 429").length.toLocaleString("en-US")} calls as too many`);
 said("run 01a28e70, credit ran out", two.find(x => x.outcome === "http 402")?.at.slice(11, 19) ?? "never");
+
+const paid = csv("evidence/friday-run5/payments.csv").filter(x => x.result === "ok");
+said("run 01a29180, payments", `${paid.length} payments, ${(paid.reduce((s, x) => s + Number(x.amount_cents), 0) / 100).toFixed(2)} in all`);
 
 // 3. Rehearsal tables, from the logs
 for (const log of readdirSync("evidence/rehearsals").filter(f => /^(boxes|generic|clinic)-\d+\.log$/.test(f))) {

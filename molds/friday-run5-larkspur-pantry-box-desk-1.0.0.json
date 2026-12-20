@@ -1,0 +1,582 @@
+{
+  "format": "mold/v1",
+  "product": "larkspur-pantry-box-desk",
+  "purpose": "Handle customer tickets for skips, pauses, cancellations, address changes, meal swaps, and complaints about missing or spoiled items end-to-end",
+  "success": "Every customer sorted the same day",
+  "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
+  "kinds": [
+    {
+      "kind": "ticket.created",
+      "what": "Process new customer tickets for skips, pauses, cancellations, address changes, meal swaps, and complaints"
+    },
+    {
+      "kind": "schedule.packing_report",
+      "what": "File weekly packing report for the kitchen"
+    }
+  ],
+  "params": {
+    "cutoff_tuesday": "Sunday 18:00 Irish time",
+    "cutoff_thursday": "Tuesday 18:00 Irish time",
+    "cutoff_saturday": "Thursday 18:00 Irish time",
+    "refund_approval_limit_cents": 30000,
+    "missing_item_window_days": 7,
+    "spoiled_item_requires_photo": true
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "A skip, pause, or address change applies to the delivery day if requested before the packing cutoff for that day, otherwise it applies to the following week",
+      "params": [
+        "cutoff_tuesday",
+        "cutoff_thursday",
+        "cutoff_saturday"
+      ],
+      "source": {
+        "persona": "declan",
+        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week."
+      },
+      "default": false,
+      "reason": "Cutoffs determine which week a change affects"
+    },
+    {
+      "id": "R2",
+      "text": "Refunds of €300.00 or more need approval in #accounts before money moves",
+      "params": [
+        "refund_approval_limit_cents"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Refunds of €300.00 or more need my approval in #accounts before money moves."
+      },
+      "default": false,
+      "reason": "Financial approval threshold"
+    },
+    {
+      "id": "R3",
+      "text": "Office customer refunds or changes need approval in #office-orders",
+      "params": [],
+      "source": {
+        "persona": "tomas",
+        "quote": "Office customers (customer ids starting office-) are mine: any refund or change on an office order needs my approval in #office-orders first."
+      },
+      "default": false,
+      "reason": "Special handling for office customers"
+    },
+    {
+      "id": "R4",
+      "text": "Never swap a meal into one that contains an allergen the subscription declares; if the only swap would, refuse the swap and tell the customer",
+      "params": [],
+      "source": {
+        "persona": "declan",
+        "quote": "Never swap a meal into one that contains an allergen the subscription declares. If the only swap would, refuse the swap and tell the customer."
+      },
+      "default": false,
+      "reason": "Allergen safety rule"
+    },
+    {
+      "id": "R5",
+      "text": "Missing items are refunded to the card at the meal's price; spoiled items get store credit only with a photo, otherwise ask for one and move no money",
+      "params": [
+        "spoiled_item_requires_photo"
+      ],
+      "source": {
+        "persona": "aoife",
+        "quote": "Missing items are refunded to the card at the meal's price. Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+      },
+      "default": false,
+      "reason": "Different handling for missing vs spoiled items"
+    },
+    {
+      "id": "R6",
+      "text": "Missing item complaints must be made within 7 days of delivery to be refunded",
+      "params": [
+        "missing_item_window_days"
+      ],
+      "source": {
+        "persona": "policy page",
+        "quote": "Missing or damaged items are refunded to your card; contact us within 7 days."
+      },
+      "default": false,
+      "reason": "Time limit for missing item claims"
+    },
+    {
+      "id": "R7",
+      "text": "When a whole order never arrives, refund everything paid for it including fees",
+      "params": [],
+      "source": {
+        "persona": "default",
+        "quote": "When a rule pays back what was missing, spoiled or wrong, its amount fact is the price of EVERYTHING affected"
+      },
+      "default": true,
+      "reason": "Default for complete order non-delivery"
+    },
+    {
+      "id": "R8",
+      "text": "Merge duplicate tickets for the same order into the original and close the duplicate without replying",
+      "params": [],
+      "source": {
+        "persona": "roisin",
+        "quote": "Customers often complain twice about the same box. Merge the second ticket into the first and act once."
+      },
+      "default": false,
+      "reason": "Avoid duplicate processing"
+    }
+  ],
+  "approval": {
+    "limit_cents": 30000,
+    "inclusive": true,
+    "applies_to": [
+      "refund"
+    ],
+    "tool": "teamchat_request_approval",
+    "channel": "accounts",
+    "rule": "R2"
+  },
+  "handoff": {
+    "triggers": [
+      "high_value_refund",
+      "allergen_swap_refused"
+    ],
+    "status": "pending"
+  },
+  "missing_info": {
+    "action": "Ask customer for photo of spoiled item before processing",
+    "rule": "R5"
+  },
+  "reply": {
+    "signoff": "Thanks for reaching out to Larkspur Pantry!",
+    "style": "Friendly and helpful, cite rules when relevant",
+    "cite_rules": true
+  },
+  "facts": [
+    {
+      "name": "ticket_kind",
+      "type": "string",
+      "description": "Type of ticket: skip, pause, cancel, address_change, meal_swap, missing_item, spoiled_item, complaint",
+      "values": [
+        "skip",
+        "pause",
+        "cancel",
+        "address_change",
+        "meal_swap",
+        "missing_item",
+        "spoiled_item",
+        "complaint"
+      ]
+    },
+    {
+      "name": "ticket_id",
+      "type": "string",
+      "description": "Unique identifier for the ticket"
+    },
+    {
+      "name": "order_id",
+      "type": "string",
+      "description": "Order ID associated with the ticket"
+    },
+    {
+      "name": "customer_id",
+      "type": "string",
+      "description": "Customer ID, may start with 'office-' for office customers"
+    },
+    {
+      "name": "ticket_status",
+      "type": "string",
+      "description": "Current status: open, pending, solved, closed, merged"
+    },
+    {
+      "name": "reply_count",
+      "type": "number",
+      "description": "Number of replies on the ticket"
+    },
+    {
+      "name": "order_total_cents",
+      "type": "number",
+      "description": "Total amount paid for the order in cents"
+    },
+    {
+      "name": "order_delivered_at",
+      "type": "date",
+      "description": "When the order was delivered"
+    },
+    {
+      "name": "order_address",
+      "type": "string",
+      "description": "Delivery address for the order"
+    },
+    {
+      "name": "subscription_id",
+      "type": "string",
+      "description": "Subscription ID for the customer"
+    },
+    {
+      "name": "subscription_status",
+      "type": "string",
+      "description": "Status: active, paused, cancelled"
+    },
+    {
+      "name": "subscription_delivery_day",
+      "type": "string",
+      "description": "Delivery day: Tuesday, Thursday, Saturday"
+    },
+    {
+      "name": "subscription_allergens",
+      "type": "list",
+      "description": "List of allergens the subscription declares"
+    },
+    {
+      "name": "requested_change_week",
+      "type": "string",
+      "description": "Week the customer wants to change (format: YYYY-WW)"
+    },
+    {
+      "name": "requested_new_address",
+      "type": "string",
+      "description": "New address for address change requests"
+    },
+    {
+      "name": "requested_meal_swap",
+      "type": "string",
+      "description": "Meal to swap to for meal swap requests"
+    },
+    {
+      "name": "missing_item_delivery_date",
+      "type": "date",
+      "description": "Date the order was delivered for missing item claims"
+    },
+    {
+      "name": "spoiled_item_photo_provided",
+      "type": "boolean",
+      "description": "Whether customer provided photo of spoiled item"
+    },
+    {
+      "name": "swap_contains_allergen",
+      "type": "boolean",
+      "description": "True if the meal to swap to contains a declared allergen"
+    },
+    {
+      "name": "refund_needs_approval",
+      "type": "boolean",
+      "description": "True if refund amount is >= €300.00"
+    },
+    {
+      "name": "affected_items_cents",
+      "type": "number",
+      "description": "Total value of all affected items in cents (for full order refunds)"
+    },
+    {
+      "name": "handoff_trigger",
+      "type": "boolean",
+      "description": "true when the case mentions any of: high_value_refund; allergen_swap_refused (from the customer's words or the records)"
+    },
+    {
+      "name": "earlier_case_id",
+      "type": "string",
+      "description": "id of an earlier case about the same order AND the same problem, from the record \"earlier_cases\"; null when there is none. Not null means this case repeats it: the only action is helpdesk_merge of this case into that one, nothing is paid or changed again"
+    }
+  ],
+  "decisions": [
+    {
+      "key": "process_duplicate",
+      "value": "merge",
+      "default": true,
+      "reason": "Merge duplicates to avoid double processing - R8"
+    },
+    {
+      "key": "refund_method_missing",
+      "value": "card",
+      "default": true,
+      "reason": "Missing items refunded to card - R5"
+    },
+    {
+      "key": "refund_method_spoiled",
+      "value": "credit",
+      "default": true,
+      "reason": "Spoiled items get store credit with photo - R5"
+    },
+    {
+      "key": "approval_required",
+      "value": "true",
+      "default": false,
+      "reason": "Refunds >= €300 need approval - R2"
+    }
+  ],
+  "actions": [
+    {
+      "tool": "helpdesk_merge",
+      "description": "Merge a duplicate ticket into another; the duplicate is closed and takes no more replies.",
+      "args": {
+        "ticket_id": {
+          "type": "string"
+        },
+        "into_ticket_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "into_ticket_id",
+        "ticket_id"
+      ],
+      "rules": [
+        "R8"
+      ]
+    },
+    {
+      "tool": "kitchen_file_packing_report",
+      "description": "File the weekly packing report for a week.",
+      "args": {
+        "week": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "summary",
+        "week"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "orders_update_address",
+      "description": "Change the delivery address of an order.",
+      "args": {
+        "order_id": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "address",
+        "order_id"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_cancel",
+      "description": "Cancel a subscription (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ],
+      "rules": []
+    },
+    {
+      "tool": "subscription_pause",
+      "description": "Pause a subscription until a week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "until_week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "until_week"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_skip",
+      "description": "Skip a subscription's box for one week (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "week": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "week"
+      ],
+      "rules": [
+        "R1"
+      ]
+    },
+    {
+      "tool": "subscription_swap",
+      "description": "Swap a meal in a subscription's next box (needs review).",
+      "args": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "meal": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "meal",
+        "subscription_id"
+      ],
+      "rules": [
+        "R4"
+      ]
+    }
+  ],
+  "notices": [],
+  "changes": [],
+  "effective": [],
+  "build": {
+    "mode": "guarded-agent",
+    "failingRules": [],
+    "failingOn": {
+      "R1": [
+        "skip",
+        "skip",
+        "skip",
+        "pause",
+        "pause",
+        "pause",
+        "address_change",
+        "address_change"
+      ],
+      "R2": [
+        "cancel"
+      ],
+      "R3": [
+        "cancel",
+        "address_change"
+      ]
+    },
+    "untestedActions": [],
+    "source": "export const PARAMS = {\n  cutoff_tuesday: \"Sunday 18:00 Irish time\",\n  cutoff_thursday: \"Tuesday 18:00 Irish time\",\n  cutoff_saturday: \"Thursday 18:00 Irish time\",\n  refund_approval_limit_cents: 30000,\n  missing_item_window_days: 7,\n  spoiled_item_requires_photo: true\n};\n\nexport function decide(f, P = PARAMS) {\n  const rules = [];\n  const money = [];\n  const actions = [];\n  let outcome = \"decline\";\n  let needs_approval = false;\n  let handoff = false;\n  let ask_customer = false;\n  let explanation = \"\";\n\n  if (f.handoff_trigger) {\n    return {\n      outcome: \"handoff\",\n      rules: [],\n      money: [],\n      actions: [],\n      needs_approval: false,\n      handoff: true,\n      ask_customer: false,\n      explanation: \"handoff_trigger\"\n    };\n  }\n\n  const ticketKind = f.ticket_kind;\n  const isOfficeCustomer = f.customer_id && f.customer_id.startsWith(\"office-\");\n\n  if (ticketKind === \"skip\" || ticketKind === \"pause\" || ticketKind === \"address_change\") {\n    if (!f.requested_change_week || !f.subscription_delivery_day) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R1\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R1\"\n      };\n    }\n\n    const deliveryDay = f.subscription_delivery_day;\n    const requestedWeek = f.requested_change_week;\n    const virtualNow = f.virtual_now;\n\n    let cutoffDay = null;\n    let cutoffTime = null;\n\n    if (deliveryDay === \"Tuesday\") {\n      cutoffDay = \"Sunday\";\n      cutoffTime = \"18:00\";\n    } else if (deliveryDay === \"Thursday\") {\n      cutoffDay = \"Tuesday\";\n      cutoffTime = \"18:00\";\n    } else if (deliveryDay === \"Saturday\") {\n      cutoffDay = \"Thursday\";\n      cutoffTime = \"18:00\";\n    }\n\n    if (!cutoffDay || !cutoffTime) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R1\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R1\"\n      };\n    }\n\n    const cutoffDate = computeCutoffDate(virtualNow, cutoffDay, cutoffTime);\n    const requestedDate = parseWeekToDate(requestedWeek, deliveryDay);\n\n    if (!cutoffDate || !requestedDate) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R1\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R1\"\n      };\n    }\n\n    if (requestedDate < cutoffDate) {\n      rules.push(\"R1\");\n      explanation = \"R1\";\n\n      if (ticketKind === \"skip\") {\n        if (!f.subscription_id) {\n          return {\n            outcome: \"ask_customer\",\n            rules: [\"R1\"],\n            money: [],\n            actions: [],\n            needs_approval: false,\n            handoff: false,\n            ask_customer: true,\n            explanation: \"R1\"\n          };\n        }\n        actions.push({\n          tool: \"subscription_skip\",\n          args: { subscription_id: f.subscription_id, week: requestedWeek },\n          after_approval: true\n        });\n      } else if (ticketKind === \"pause\") {\n        if (!f.subscription_id) {\n          return {\n            outcome: \"ask_customer\",\n            rules: [\"R1\"],\n            money: [],\n            actions: [],\n            needs_approval: false,\n            handoff: false,\n            ask_customer: true,\n            explanation: \"R1\"\n          };\n        }\n        actions.push({\n          tool: \"subscription_pause\",\n          args: { subscription_id: f.subscription_id, until_week: requestedWeek },\n          after_approval: true\n        });\n      } else if (ticketKind === \"address_change\") {\n        if (!f.order_id || !f.requested_new_address) {\n          return {\n            outcome: \"ask_customer\",\n            rules: [\"R1\"],\n            money: [],\n            actions: [],\n            needs_approval: false,\n            handoff: false,\n            ask_customer: true,\n            explanation: \"R1\"\n          };\n        }\n        actions.push({\n          tool: \"orders_update_address\",\n          args: { order_id: f.order_id, address: f.requested_new_address },\n          after_approval: false\n        });\n      }\n\n      return {\n        outcome: \"processed\",\n        rules,\n        money,\n        actions,\n        needs_approval,\n        handoff,\n        ask_customer,\n        explanation\n      };\n    } else {\n      const nextWeek = addWeek(requestedWeek);\n      if (ticketKind === \"skip\") {\n        if (!f.subscription_id) {\n          return {\n            outcome: \"ask_customer\",\n            rules: [\"R1\"],\n            money: [],\n            actions: [],\n            needs_approval: false,\n            handoff: false,\n            ask_customer: true,\n            explanation: \"R1\"\n          };\n        }\n        actions.push({\n          tool: \"subscription_skip\",\n          args: { subscription_id: f.subscription_id, week: nextWeek },\n          after_approval: true\n        });\n      } else if (ticketKind === \"pause\") {\n        if (!f.subscription_id) {\n          return {\n            outcome: \"ask_customer\",\n            rules: [\"R1\"],\n            money: [],\n            actions: [],\n            needs_approval: false,\n            handoff: false,\n            ask_customer: true,\n            explanation: \"R1\"\n          };\n        }\n        actions.push({\n          tool: \"subscription_pause\",\n          args: { subscription_id: f.subscription_id, until_week: nextWeek },\n          after_approval: true\n        });\n      } else if (ticketKind === \"address_change\") {\n        if (!f.order_id || !f.requested_new_address) {\n          return {\n            outcome: \"ask_customer\",\n            rules: [\"R1\"],\n            money: [],\n            actions: [],\n            needs_approval: false,\n            handoff: false,\n            ask_customer: true,\n            explanation: \"R1\"\n          };\n        }\n        actions.push({\n          tool: \"orders_update_address\",\n          args: { order_id: f.order_id, address: f.requested_new_address },\n          after_approval: false\n        });\n      }\n\n      return {\n        outcome: \"processed\",\n        rules,\n        money,\n        actions,\n        needs_approval,\n        handoff,\n        ask_customer,\n        explanation\n      };\n    }\n  }\n\n  if (ticketKind === \"meal_swap\") {\n    if (!f.requested_meal_swap) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R4\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R4\"\n      };\n    }\n\n    if (f.swap_contains_allergen === true) {\n      rules.push(\"R4\");\n      explanation = \"R4\";\n      handoff = true;\n      return {\n        outcome: \"decline\",\n        rules,\n        money,\n        actions,\n        needs_approval: false,\n        handoff,\n        ask_customer: false,\n        explanation\n      };\n    }\n\n    if (!f.subscription_id) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R4\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R4\"\n      };\n    }\n\n    rules.push(\"R4\");\n    explanation = \"R4\";\n    actions.push({\n      tool: \"subscription_swap\",\n      args: { subscription_id: f.subscription_id, meal: f.requested_meal_swap },\n      after_approval: true\n    });\n\n    return {\n      outcome: \"processed\",\n      rules,\n      money,\n      actions,\n      needs_approval,\n      handoff,\n      ask_customer,\n      explanation\n    };\n  }\n\n  if (ticketKind === \"missing_item\") {\n    if (!f.missing_item_delivery_date) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R6\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R6\"\n      };\n    }\n\n    const deliveryDate = parseDate(f.missing_item_delivery_date);\n    const virtualNowDate = parseDate(f.virtual_now);\n\n    if (!deliveryDate || !virtualNowDate) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R6\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R6\"\n      };\n    }\n\n    const daysDiff = Math.floor((virtualNowDate - deliveryDate) / (1000 * 60 * 60 * 24));\n\n    if (daysDiff > P.missing_item_window_days) {\n      rules.push(\"R6\");\n      explanation = \"R6\";\n      return {\n        outcome: \"decline\",\n        rules,\n        money,\n        actions,\n        needs_approval: false,\n        handoff: false,\n        ask_customer: false,\n        explanation\n      };\n    }\n\n    if (f.affected_items_cents === null || f.affected_items_cents === undefined) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R5\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R5\"\n      };\n    }\n\n    rules.push(\"R5\", \"R6\");\n    explanation = \"R5,R6\";\n    money.push({ kind: \"refund\", amount_cents: f.affected_items_cents });\n\n    return {\n      outcome: \"processed\",\n      rules,\n      money,\n      actions,\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation\n    };\n  }\n\n  if (ticketKind === \"spoiled_item\") {\n    if (P.spoiled_item_requires_photo && !f.spoiled_item_photo_provided) {\n      rules.push(\"R5\");\n      explanation = \"R5\";\n      return {\n        outcome: \"ask_customer\",\n        rules,\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation\n      };\n    }\n\n    if (f.affected_items_cents === null || f.affected_items_cents === undefined) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [\"R5\"],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"R5\"\n      };\n    }\n\n    rules.push(\"R5\");\n    explanation = \"R5\";\n    money.push({ kind: \"credit\", amount_cents: f.affected_items_cents });\n\n    return {\n      outcome: \"processed\",\n      rules,\n      money,\n      actions,\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation\n    };\n  }\n\n  if (ticketKind === \"complaint\") {\n    if (f.affected_items_cents === null || f.affected_items_cents === undefined) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"complaint\"\n      };\n    }\n\n    rules.push(\"R7\");\n    explanation = \"R7\";\n    money.push({ kind: \"refund\", amount_cents: f.affected_items_cents });\n\n    return {\n      outcome: \"processed\",\n      rules,\n      money,\n      actions,\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation\n    };\n  }\n\n  if (ticketKind === \"cancel\") {\n    if (!f.subscription_id) {\n      return {\n        outcome: \"ask_customer\",\n        rules: [],\n        money: [],\n        actions: [],\n        needs_approval: false,\n        handoff: false,\n        ask_customer: true,\n        explanation: \"cancel\"\n      };\n    }\n\n    rules.push(\"R3\");\n    explanation = \"R3\";\n    actions.push({\n      tool: \"subscription_cancel\",\n      args: { subscription_id: f.subscription_id },\n      after_approval: true\n    });\n\n    return {\n      outcome: \"processed\",\n      rules,\n      money,\n      actions,\n      needs_approval: false,\n      handoff: false,\n      ask_customer: false,\n      explanation\n    };\n  }\n\n  return {\n    outcome: \"decline\",\n    rules,\n    money,\n    actions,\n    needs_approval,\n    handoff,\n    ask_customer,\n    explanation\n  };\n}\n\nfunction parseDate(dateStr) {\n  if (!dateStr) return null;\n  const match = dateStr.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);\n  if (!match) return null;\n  return Date.parse(match[1] + \"-\" + match[2] + \"-\" + match[3] + \"T00:00:00Z\");\n}\n\nfunction computeCutoffDate(virtualNow, cutoffDay, cutoffTime) {\n  if (!virtualNow) return null;\n\n  const nowDate = parseDate(virtualNow);\n  if (!nowDate) return null;\n\n  const dayMap = {\n    \"Sunday\": 0,\n    \"Monday\": 1,\n    \"Tuesday\": 2,\n    \"Wednesday\": 3,\n    \"Thursday\": 4,\n    \"Friday\": 5,\n    \"Saturday\": 6\n  };\n\n  const targetDay = dayMap[cutoffDay];\n  if (targetDay === undefined) return null;\n\n  const nowDateObj = new Date(nowDate);\n  const currentDay = nowDateObj.getUTCDay();\n\n  let daysUntil = targetDay - currentDay;\n  if (daysUntil < 0) daysUntil += 7;\n\n  const cutoffDate = new Date(nowDateObj);\n  cutoffDate.setUTCDate(nowDateObj.getUTCDate() + daysUntil);\n\n  const [hours, minutes] = cutoffTime.split(\":\").map(Number);\n  cutoffDate.setUTCHours(hours, minutes, 0, 0);\n\n  return cutoffDate.getTime();\n}\n\nfunction parseWeekToDate(weekStr, deliveryDay) {\n  if (!weekStr) return null;\n\n  const match = weekStr.match(/^(\\d{4})-(\\d{2})$/);\n  if (!match) return null;\n\n  const year = parseInt(match[1]);\n  const week = parseInt(match[2]);\n\n  const dayMap = {\n    \"Tuesday\": 2,\n    \"Thursday\": 4,\n    \"Saturday\": 6\n  };\n\n  const targetDay = dayMap[deliveryDay];\n  if (targetDay === undefined) return null;\n\n  const firstDayOfYear = new Date(Date.UTC(year, 0, 1));\n  const firstDayOfWeek = firstDayOfYear.getUTCDay();\n  const weekStart = new Date(Date.UTC(year, 0, 1 + (week - 1) * 7));\n\n  const daysSinceFirstDay = (targetDay - firstDayOfWeek + 7) % 7;\n  const targetDate = new Date(weekStart);\n  targetDate.setUTCDate(weekStart.getUTCDate() + daysSinceFirstDay);\n\n  return targetDate.getTime();\n}\n\nfunction addWeek(weekStr) {\n  if (!weekStr) return null;\n\n  const match = weekStr.match(/^(\\d{4})-(\\d{2})$/);\n  if (!match) return null;\n\n  const year = parseInt(match[1]);\n  const week = parseInt(match[2]);\n\n  if (week >= 52) {\n    return `${year + 1}-01`;\n  }\n\n  return `${year}-${String(week + 1).padStart(2, \"0\")}`;\n}",
+    "gate": {
+      "pass": false,
+      "passed": 8,
+      "total": 19,
+      "error": null,
+      "results": [
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R1",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R2",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R3",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R3",
+          "runs": 3,
+          "pass": false
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R5",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R5",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R5,R6",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R6",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R7",
+          "runs": 3,
+          "pass": true
+        },
+        {
+          "rule": "R4",
+          "runs": 3,
+          "pass": true
+        }
+      ]
+    },
+    "mutation": null,
+    "coverage": {
+      "checked": [
+        "orders_update_address",
+        "subscription_pause",
+        "subscription_skip",
+        "subscription_swap"
+      ],
+      "unchecked": []
+    },
+    "models": {
+      "builder": "poolside/laguna-xs-2.1",
+      "examiner": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    }
+  },
+  "repo": {
+    "name": "larkspur-pantry-9ec91e16",
+    "url": "https://github.com/NETSADOM/larkspur-pantry-9ec91e16",
+    "sha": "73188f533acad7cb25e60aeb46e135f9b1458b70",
+    "issue": 1
+  }
+}

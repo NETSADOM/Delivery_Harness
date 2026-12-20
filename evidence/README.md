@@ -3,7 +3,7 @@
 | Folder or file | What it holds |
 |---|---|
 | `scores.md`, `score-*.png` | scores copied from the Sim Hours run pages, with screenshots where we have them |
-| `friday-run2/` to `friday-run4/` | per graded run: calls to the client's services that failed, payments made, and files behind single findings |
+| `friday-run2/` to `friday-run5/` | per graded run: calls to the client's services that failed, payments made, and files behind single findings |
 | `change-over/` | per run, the deliveries around the switch to the new version |
 | `rehearsals/` | the log of every rehearsal, failed ones included, numbered in order: `generic` is a gym, `clinic` a clinic, `boxes` a meal-box client. `checks/` holds the examiner's checks of some of them |
 | `tests/` | output of the last test runs |

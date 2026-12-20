@@ -1,0 +1,363 @@
+{
+  "version": "1.1.0",
+  "mode": "code+agent",
+  "failing_rules": [
+    "R1",
+    "R2",
+    "R3",
+    "R7",
+    "R4",
+    "R5"
+  ],
+  "failing_on": {
+    "R1": [
+      "skip",
+      "address_change",
+      "pause",
+      "skip"
+    ],
+    "R2": [
+      "missing_item",
+      "missing_item",
+      "refund",
+      "refund"
+    ],
+    "R3": [
+      "cancel",
+      "cancel",
+      "refund",
+      "cancel"
+    ],
+    "R7": [
+      "complaint",
+      "complaint"
+    ],
+    "R4": [
+      "meal_swap"
+    ],
+    "R5": [
+      "missing_item"
+    ]
+  },
+  "untested_actions": [],
+  "set_aside_checks": 1,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "poolside/laguna-xs-2.1",
+    "examiner": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 18,
+    "total": 34,
+    "error": null,
+    "results": [
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": false
+      }
+    ]
+  },
+  "mutation": {
+    "planted": 30,
+    "caught": 30,
+    "mutants": [
+      {
+        "mutation": ">= -> >",
+        "caught": true
+      },
+      {
+        "mutation": "<= -> <",
+        "caught": true
+      },
+      {
+        "mutation": " >  ->  >= ",
+        "caught": true
+      },
+      {
+        "mutation": " <  ->  <= ",
+        "caught": true
+      },
+      {
+        "mutation": " \\+  ->  - ",
+        "caught": true
+      },
+      {
+        "mutation": "&& -> ||",
+        "caught": true
+      },
+      {
+        "mutation": "\\b(\\d{2,})\\b -> n+1",
+        "caught": true
+      },
+      {
+        "mutation": "true -> false",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_skip)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (orders_update_address)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_cancel)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_swap)",
+        "caught": true
+      },
+      {
+        "mutation": "action left out (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong action (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "wrong argument (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "action done twice (subscription_pause)",
+        "caught": true
+      },
+      {
+        "mutation": "money left out",
+        "caught": true
+      },
+      {
+        "mutation": "wrong amount",
+        "caught": true
+      }
+    ]
+  },
+  "action_coverage": {
+    "checked": [
+      "orders_update_address",
+      "subscription_pause",
+      "subscription_skip",
+      "subscription_swap"
+    ],
+    "unchecked": []
+  },
+  "at": "2026-12-20T03:59:56.136Z"
+}

@@ -1,0 +1,145 @@
+{
+  "version": "1.0.0",
+  "mode": "guarded-agent",
+  "failing_rules": [],
+  "failing_on": {
+    "R1": [
+      "skip",
+      "skip",
+      "skip",
+      "pause",
+      "pause",
+      "pause",
+      "address_change",
+      "address_change"
+    ],
+    "R2": [
+      "cancel"
+    ],
+    "R3": [
+      "cancel",
+      "address_change"
+    ]
+  },
+  "untested_actions": [],
+  "set_aside_checks": 1,
+  "off_schema_checks": 0,
+  "models": {
+    "builder": "poolside/laguna-xs-2.1",
+    "examiner": "nvidia/nemotron-3.5-super-vl-120b-a12b"
+  },
+  "gate": {
+    "pass": false,
+    "passed": 8,
+    "total": 19,
+    "error": null,
+    "results": [
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R1",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R2",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R3",
+        "runs": 3,
+        "pass": false
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R5,R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R6",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R7",
+        "runs": 3,
+        "pass": true
+      },
+      {
+        "rule": "R4",
+        "runs": 3,
+        "pass": true
+      }
+    ]
+  },
+  "mutation": null,
+  "action_coverage": {
+    "checked": [
+      "orders_update_address",
+      "subscription_pause",
+      "subscription_skip",
+      "subscription_swap"
+    ],
+    "unchecked": []
+  },
+  "at": "2026-12-20T03:40:13.965Z"
+}

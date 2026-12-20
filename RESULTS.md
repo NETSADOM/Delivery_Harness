@@ -13,6 +13,7 @@ Every figure here is copied from a file in this repository, and the file is name
 | 01a28e70 (Sat, run 2) | Larkspur Pantry | 53 | 307 | 150 / 157 | 146 / 161 | $0.004410 | `conversations/friday-run2-*.md`, `deliveries/friday-run2-*.csv`, `RESULTS.figures.md` |
 | 01a29022 (Sun 20 Dec, run 3) | Larkspur Pantry | 51 | 307 | 218 / 89 | 9 / 298 | $0.000369 | `conversations/friday-run3-*.md`, `deliveries/friday-run3-*.csv`, `RESULTS.figures.md` |
 | 01a2915e (Sun 20 Dec, run 4) | Larkspur Pantry | 42 | 168 | 168 / 0 | 52 / 116 | $0.000875 | `conversations/friday-run4-*.md`, `deliveries/friday-run4-*.csv`, `RESULTS.figures.md` |
+| 01a29180 (Sun 20 Dec, run 5) | Larkspur Pantry | 22 | 311 | 157 / 154 | 106 / 205 | $0.000620 | `conversations/friday-run5-*.md`, `deliveries/friday-run5-*.csv`, `RESULTS.figures.md` |
 
 Costs are list price × tokens. Gemini and NVIDIA were on free tiers. In run 01a28e70 the models named `anthropic/` and `openai/` were paid through OpenRouter: $1.29 of that run's $1.66 (`ledger/friday-run2.csv`).
 
@@ -54,11 +55,27 @@ The run ended at about 03:24 UTC, half an hour after it began and while the chan
 |---|---|---|---|
 | The whole order was paid back for one missing meal | 5 tickets, 219.98 in all (`evidence/friday-run4/payments.csv`) | The order showed no meal price. The guard against this missed readings that were reused and decisions made by the built code | Both are guarded; tested |
 | Spoiled food was refunded to the card, not credited | 5 tickets in the same file (LK-2, LK-14, LK-17, LK-36, LK-37) | The mold had one request kind, "complaint", for both, so the built code could not tell them apart | Not fixed |
-| A weak first build | Gate 29 of 56, against 18 of 22 in the last rehearsal (`RELEASES.md`, `evidence/rehearsals/replay-larkspur.md`) | The mold held 24 rules, some of them wrong: a 48-hour limit that a colleague had called out of date, and a 7-day limit nobody mentioned | Not fixed |
+| A weak first build | Gate 29 of 56, against 18 of 22 in the last rehearsal (`RELEASES.md`, `evidence/rehearsals/replay-larkspur.md`) | The mold held 24 rules, some of them wrong: a 48-hour limit that a colleague had called out of date, and a 7-day limit on spoiled items that only the client's policy page states | Not fixed |
 | The change was misread | "€20" became "€2.00" in a rule, and one of the changed rules was handed back unchanged | The number check took the 2 from "Two changes from now" as stated | A change is read again in both cases; tested |
 | The change never went live in the run | Ordered 03:19:38, the run ended about 03:24 | The build was not finished after four minutes | No |
 
 The harness was restarted with the corrected code at 03:25 UTC, after the run had ended. Version 1.1.0 was built after that (gate 34 of 52) and never served a ticket of the run.
+
+## Larkspur Pantry, run 01a29180
+
+The first graded Larkspur run in which a change order was read, built and put live while tickets kept arriving, on free models only. The three tickets discussed below are in `evidence/friday-run5/three-tickets.md`. The score is in `evidence/scores.md` once the run page shows it.
+
+**What got better after run 01a2915e:** no customer got a whole order back for one missing meal (`evidence/friday-run5/payments.csv`: 27 payments, 621.99 in all, 299.99 of it for an order that never arrived). Before the change, spoiled food with a photo was credited (LK-36, LK-37), and after it refunded to the card (LK-23, LK-38, LK-39, LK-40), as the client asked. The median answer took 9.1 s instead of 15.4 s (`RESULTS.figures.md`). The approval for LK-24 was sent to us twice and paid once (`evidence/friday-run5/three-tickets.md`).
+
+**The change:** ordered at 03:57:17 UTC, live at 04:00:12. The 18 tickets that arrived in between waited and were finished by version 1.1.0 (`evidence/change-over/friday-run5.csv`). 16 of them had already been answered "deferred" by 1.0.0, so that version is the one named in their answer.
+
+| What went wrong | Measured | Cause | Fixed since |
+|---|---|---|---|
+| A refund that needed approval was refused | LK-21, 37.50: the customer was told "we cannot do this" | A model decided this ticket. It saw that approval was needed and answered "decline" instead of asking for it | Not fixed |
+| Approval was asked where none was needed | LK-24, 12.50 | The model's own explanation says no approval is needed, and its decision says the opposite. Nothing compares the two | Not fixed |
+| The new cut-off was stored for the wrong day | The client moved Thursday's cut-off to Tuesday 12:00. `mold-1.1.0.json` in `products/larkspur-pantry-9ec91e16/` has it under `cutoff_tuesday`, and Thursday's is unchanged | The check on a change looks for numbers the client did not say. The number was right, its place was not | Not fixed |
+| Weak builds | Gate 8 of 19 for version 1.0.0 and 18 of 34 for 1.1.0 (`RELEASES.md`) | Free models wrote the code. Every check of the approval rule failed in 1.1.0 (`products/larkspur-pantry-9ec91e16/CHECKS.md`) | Not fixed |
+| The same case was answered in two ways | LK-18 went to a person, and was paid 14.00 when it was sent again at the end | Two model readings differed the first time and agreed the second time | Not fixed |
 
 ## Routing: what the ledger shows
 
