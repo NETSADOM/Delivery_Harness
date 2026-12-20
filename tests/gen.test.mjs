@@ -694,3 +694,15 @@ test("checks cut off at the length limit: the complete ones are kept", async () 
   const whole = { cases: [{ id: "c1", facts: { text: "a } \" ] b", l: [{ a: 1 }] }, expect: {} }, { id: "c2", facts: {}, expect: { actions: [] } }] }, cut = JSON.stringify(whole).slice(0, -2) + ',{"id":"c3","facts":{"x":[{"y":1},';
   assert.deepEqual(I.completeItems("Here:\n" + cut), whole); assert.equal(I.completeItems('{"cases":[{"id":"c1"'), null); assert.equal(I.completeItems("no"), null);
 });
+test("one item missing from an order without prices: nobody gets the whole order back, not by the code, not by the agents, not when the reading is reused", async () => {
+  const TAKES_ALL = 'export function decide(f) { return { outcome: "refund", rules: ["Q1"], money: [{ kind: "refund", amount_cents: f.paid_cents }], actions: [], needs_approval: false, handoff: false, ask_customer: false }; }';
+  for (const failing of [[], ["Q1"]]) {
+    const calls = [], of = name => calls.filter(c => c.name === name); let total = 0, ticket = "", reads = 0;
+    const app = createGenericApp({ version: "1.0.0", productId: `whole-${failing.length}`, build: { mode: "code+agent", failingRules: failing, source: TAKES_ALL }, worldMcp: { tools: SHOP, listTools: async () => SHOP, call: async (name, args) => { if (name === "helpdesk_get_ticket") return { ticket_id: ticket, ticket: { order_id: `W-${ticket}`, text: "One item was missing from my order." } }; if (name === "orders_get") return { order: { id: args.order_id, total } }; calls.push({ name, args }); return { ok: true }; } },
+      mold: { format: "mold/v1", params: {}, reply: {}, notices: null, rules: [{ id: "Q1", text: "Missing items are refunded at the item's price" }], kinds: [], approval: {}, facts: [{ name: "paid_cents", type: "integer", description: "paid for the order" }, { name: "affected_items_cents", type: "integer", description: "" }] } });
+    for (const [t, sum] of [["1", 4750], ["2", 2818], ["3", 7396]]) { total = sum; ticket = `WH-${failing.length}${t}`;
+      script = { read: () => (reads++, { facts: { paid_cents: sum, affected_items_cents: null }, affected: { quote: "One item was missing from my order.", whole_order: false, items: [] } }), agent: () => ({ outcome: "refund", rules: ["Q1"], money: [{ kind: "refund", amount_cents: sum }], actions: [], needs_approval: false, handoff: false, ask_customer: false }), plan: () => ({ now: [], status: "handled" }) };
+      await app.deliver({ kind: "ticket.created", virtual_now: "2026-12-19T08:00:00Z", payload: { ticket_id: ticket, order_id: `W-${ticket}` } }, { corr: `wh-${failing.length}-${t}` }); }
+    assert.deepEqual(of("payments_refund"), [], `failing: ${failing}`); assert.equal(of("helpdesk_reply").length, 3);
+  }
+});

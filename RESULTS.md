@@ -187,4 +187,4 @@ One attempt each, same rules, scored with the same 20 checks (`evidence/builder-
 
 ## Tests without models
 
-Last run on 20 December, 00:15 UTC, all passing: 18 policy tests, 93 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).
+Last run on 20 December between 00:15 and 03:12 UTC, all passing: 18 policy tests, 95 tests of the gate and the app, and the Halden, relay, restart, connection and change-over rehearsals (logs in `evidence/tests/`).

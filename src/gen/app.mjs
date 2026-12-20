@@ -167,6 +167,8 @@ reasons for a request are not a second one, nor is the money that goes with it (
     return { all: unique, injection: !!r.injection };
   }
   const partly = new WeakMap(), unnamed = new WeakSet(), shaky = new WeakSet(); // readings with an amount that is nowhere in the records
+  const marks = new Map(); // by form of message: what was doubtful about the reading is kept with it, so that a reused reading is guarded like a fresh one
+  const wholeSums = records => { const t = orderTotals(records); for (const v of lineAmounts(records)) t.delete(v); return t; };
   function cleanFacts(read, a, ctx, corr, words = "") {
     const facts = { ...read }, affected = facts.affected; if (!mold.facts.some(f => f.name === "affected")) delete facts.affected;
     for (const f of mold.facts) {
@@ -184,7 +186,7 @@ reasons for a request are not a second one, nor is the money that goes with it (
     // What the goods cost is added up here from the records; the customer's own sum, or "refund everything", does not count.
     const shown = proven(affected, words); let worth = goodsPrice(shown, ctx.records);
     // No price list in the records: the price of one thing is not known, and what the whole order cost is not it.
-    const totals = orderTotals(ctx.records); for (const v of lineAmounts(ctx.records)) totals.delete(v); if (worth === undefined && words && shown?.whole_order !== true && mold.facts.some(f => isGoodsPrice(f) && totals.has(facts[f.name]))) worth = null;
+    const totals = wholeSums(ctx.records); if (worth === undefined && words && shown?.whole_order !== true && mold.facts.some(f => isGoodsPrice(f) && totals.has(facts[f.name]))) worth = null;
     if (worth === undefined && mold.facts.some(f => isGoodsPrice(f) && facts[f.name] === 0)) worth = null; // goods that went wrong had a price: 0 only means it was not found
     if (worth !== undefined) for (const f of mold.facts) if (isGoodsPrice(f) && facts[f.name] !== worth) { trace(corr, "app.goods_price", { fact: f.name, read: facts[f.name], records: worth, affected }); facts[f.name] = worth; }
     // "0" for a charge nobody recorded reads as "nothing was paid": unknown is null. What was already refunded or used may well be 0.
@@ -524,7 +526,7 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
       const catalog = actionCatalog(tools), choices = merges ? catalog.filter(t => !isMergeTool(tools[t.tool])) : catalog;
       let d, facts = null, all = [], injection = false, by = "schedule";
       const form = schedule || !words ? null : sha(formOf(ctx, a.kind, words)), recalled = form && readings.has(form) ? recall(readings.get(form), ctx, a.virtual_now) : null;
-      if (recalled) trace(corr, "app.reading_reused", { form });
+      if (recalled) { trace(corr, "app.reading_reused", { form }); const m = marks.get(form); if (m?.unnamed) unnamed.add(recalled); if (m?.partly) partly.set(recalled, wholeSums(ctx.records)); }
       if (schedule) d = { outcome: "scheduled", rules: [], money: [], actions: [], needs_approval: false, handoff: false, ask_customer: false, explanation: (mold.kinds.find(k => k.kind === a.kind)?.what ?? a.kind) };
       else {
         // The cheap model reads first. When all that follows is a question to the customer, that is enough; anything that moves money, changes a
@@ -543,7 +545,7 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
           if (l3 && l3 === first) all = quick.all; else if (l3 !== second) unsure = true;
           injection ||= quick.injection || !!third?.injection;
         }
-        if (form && !recalled && !unsure && !injection && all.length === 1) { const how = learn(all[0], mold.facts, ctx, words, settled); if (how) readings.set(form, how); }
+        if (form && !recalled && !unsure && !injection && all.length === 1) { const how = learn(all[0], mold.facts, ctx, words, settled); if (how) { readings.set(form, how); marks.set(form, { unnamed: unnamed.has(all[0]), partly: partly.has(all[0]) }); } }
         for (const x of all) if (EARLIER in x && !earlier.some(e => e.id === x[EARLIER])) x[EARLIER] = null; // a later ticket, or one nobody dealt with, is not "the first"
         const decided = [];
         for (facts of all) { let d = null;
@@ -598,7 +600,7 @@ Return {"now": [{"tool": "...", "args": {...}}], "after_approval": [...], "on_re
         // The code declined under a rule of the client's and the agents would pay: that is for a person to settle, never for a majority of models.
         if (by === "agent" && paidOut(d) && coded && !coded.handoff && !coded.ask_customer && (coded.rules ?? []).length && !paidOut(coded) && !listOf(coded).length) bad.push(`the rules as built pay nothing here (${coded.rules.join(", ")})`);
         // Money back for goods, while the customer named no goods with a problem: nothing shows that anything is due.
-        if (by === "agent" && (d.money ?? []).some(m => isPayout(m) && partly.get(facts)?.has(Math.abs(Number(m.amount_cents)))) && mold.facts.some(isGoodsPrice) && facts[mold.facts.find(isGoodsPrice).name] == null) bad.push("the whole order would be paid back, though the customer does not say that nothing arrived");
+        if ((d.money ?? []).some(m => isPayout(m) && partly.get(facts)?.has(Math.abs(Number(m.amount_cents)))) && mold.facts.some(isGoodsPrice) && facts[mold.facts.find(isGoodsPrice).name] == null) bad.push("the whole order would be paid back, though the customer does not say that nothing arrived");
         if (by === "agent" && paidOut(d) && unnamed.has(facts)) bad.push("a payment, though no item with a problem was named");
         if (unsure && !d.handoff && !d.ask_customer && paidOut(d)) bad.push("three readings of this message led to three different results");
         if (!d.handoff && prev?.acted && (listOf(d).length || (d.money ?? []).length || d.needs_approval)) bad.push("this case already acted once");
