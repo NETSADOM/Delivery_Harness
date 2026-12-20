@@ -11,6 +11,7 @@ Every figure here is copied from a file in this repository, and the file is name
 | 01a28b87 (Sat 19 Dec, practice, not submitted) | Halden Trail | 56 | 47 | see file | see file | $0.000331 | `deliveries/friday-run1-*.csv`, `RESULTS.figures.md` |
 | 01a28c6b (Sat, run 1) | Larkspur Pantry | 0 | 0 | none | none | none | the order failed on its first call; `evidence/scores.md` |
 | 01a28e70 (Sat, run 2) | Larkspur Pantry | 53 | 307 | 150 / 157 | 146 / 161 | $0.004410 | `conversations/friday-run2-*.md`, `deliveries/friday-run2-*.csv`, `RESULTS.figures.md` |
+| started Sat 19 Dec, 21:05 local time | Larkspur Pantry | 0 | 0 | none | none | none | no order reached the harness; `evidence/score-run-list.png`, `CLAIMS.md` gap 41 |
 | 01a29022 (Sun 20 Dec, run 3) | Larkspur Pantry | 51 | 307 | 218 / 89 | 9 / 298 | $0.000369 | `conversations/friday-run3-*.md`, `deliveries/friday-run3-*.csv`, `RESULTS.figures.md` |
 | 01a2915e (Sun 20 Dec, run 4) | Larkspur Pantry | 42 | 168 | 168 / 0 | 52 / 116 | $0.000875 | `conversations/friday-run4-*.md`, `deliveries/friday-run4-*.csv`, `RESULTS.figures.md` |
 | 01a29180 (Sun 20 Dec, run 5) | Larkspur Pantry | 22 | 311 | 157 / 154 | 106 / 205 | $0.000620 | `conversations/friday-run5-*.md`, `deliveries/friday-run5-*.csv`, `RESULTS.figures.md` |

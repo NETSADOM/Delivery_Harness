@@ -92,6 +92,7 @@ Each claim names the file or test that shows it. Anything the harness does **not
 38. **A changed value can land in the wrong place.** In the same run the new Thursday cut-off was stored under Tuesday (`products/larkspur-pantry-9ec91e16/mold-1.1.0.json`). The check on a change looks at which numbers it contains, not at what each belongs to. Not fixed.
 39. **Both versions in run 01a29180 went live on weak builds**: 8 of 19 and 18 of 34 checks passed (`RELEASES.md`). Rule R8, merging duplicate tickets, had no check in either version (`products/larkspur-pantry-9ec91e16/CHECKS.md`). In 1.0.0 a model decided every case behind the guards.
 40. **Most tickets in run 01a29180 were answered "deferred"** (205 of 311, `deliveries/friday-run5-*.csv`). Some were finished afterwards and others stayed with a person; the delivery file shows only the first answer.
+41. **One Larkspur run produced nothing.** The run started on 19 December at 21:05 local time is closed without a score (`evidence/score-run-list.png`). The harness's log holds no order from it, and shows 52 failed attempts to fetch messages from the relay between 18:02 and 19:16 UTC. The log is not in this repository because it contains run tokens. Its run id was not noted.
 
 ## Note to a client
 
