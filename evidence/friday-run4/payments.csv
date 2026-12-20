@@ -8,7 +8,7 @@ time_utc,ticket,tool,amount_cents,order_total_cents,complaint,whole_order_paid_f
 2026-12-20T03:06:26.840Z,LK-12,payments_refund,600,5900,missing item,no,exceeds_remaining
 2026-12-20T03:06:42.357Z,LK-11,payments_refund,400,5900,missing item,no,ok
 2026-12-20T03:06:42.633Z,LK-13,payments_refund,2500,5900,missing item,no,ok
-2026-12-20T03:06:59.342Z,LK-14,payments_refund,750,6400,spoiled and missing,no,ok
+2026-12-20T03:06:59.342Z,LK-14,payments_refund,750,6400,spoiled and missing item,no,ok
 2026-12-20T03:07:10.986Z,LK-15,payments_refund,1250,5900,missing item,no,ok
 2026-12-20T03:07:43.705Z,LK-17,payments_refund,250,6400,spoiled,no,ok
 2026-12-20T03:08:16.589Z,LK-18,payments_refund,1400,6400,missing item,no,ok
@@ -17,6 +17,7 @@ time_utc,ticket,tool,amount_cents,order_total_cents,complaint,whole_order_paid_f
 2026-12-20T03:10:58.595Z,LK-26,payments_refund,1250,5900,missing item,no,ok
 2026-12-20T03:11:36.675Z,LK-36,payments_refund,900,6400,spoiled,no,ok
 2026-12-20T03:13:17.633Z,LK-27,payments_refund,1250,5900,missing item,no,ok
+2026-12-20T03:15:11.837Z,after an approval,payments_refund,2194,,other,no,ok
 2026-12-20T03:15:26.465Z,LK-28,payments_refund,1250,5900,missing item,no,ok
 2026-12-20T03:17:37.662Z,LK-37,payments_refund,900,6400,spoiled,no,ok
 2026-12-20T03:19:47.541Z,LR-86,payments_refund,1882,1882,missing item,yes,ok

@@ -1,5 +1,7 @@
-# Builder benchmark (19 December)
+# Builder benchmark (19 and 20 December)
 
-Each model was given the same rules (`mold.json`, from run 01a28e70) and asked once to write `decide()`. The result was scored with the examiner's 20 checks from that run (`checks.json`). The code each model wrote is here, so the scores can be computed again without calling a model. Scores are in `scores.txt`.
+Each model was given the same rules (`products/larkspur-pantry-2756c564/mold-1.0.0.json`, from run 01a28e70) and asked once to write `decide()`. The result was scored with the examiner's 20 checks from that run (`checks-1.0.0.json` in the same folder). The code each model wrote is here as `bench-<model>.mjs`, and the scores are in `scores.txt`.
 
-One attempt per model, on one client's rules: it shows which models are usable, not a ranking. Nemotron Ultra, Kimi, MiniMax, GLM and Step were also tried and gave no answer within the 65 seconds allowed; no output was kept for them. `run.mjs` is the script that called the models.
+`node evidence/builder-benchmark/run.mjs` computes the scores again from that code, without calling a model. With a provider and a model name it asks the model; a third argument sets the time limit in seconds.
+
+One attempt per model, on one client's rules: it shows which models are usable, not a ranking. Nemotron Ultra, Kimi, MiniMax, GLM and Step were also tried and gave no answer within the 65 seconds allowed; no output was kept for them.

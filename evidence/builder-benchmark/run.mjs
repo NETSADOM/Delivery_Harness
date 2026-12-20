@@ -1,15 +1,41 @@
-// One model writes decide() from a mold; score against stored checks. args: provider model outfile
-import { readFileSync, writeFileSync, mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join } from "node:path"; import { pathToFileURL } from "node:url";
-const R = process.cwd(), [prov, model, S] = process.argv.slice(2);
-const e = Object.fromEntries(readFileSync(join(R, ".env"), "utf8").split(/\r?\n/).filter(l => /^[A-Z_]+=/.test(l)).map(l => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")]));
-const P = { nv: ["https://integrate.api.nvidia.com/v1", e.NVIDIA_API_KEY], gm: ["https://generativelanguage.googleapis.com/v1beta/openai", e.GEMINI_API_KEY], or: ["https://openrouter.ai/api/v1", e.OPENROUTER_API_KEY] }[prov];
-Object.assign(process.env, { QUIET: "1", NO_RELAY: "1", HARNESS_DB: "b.sqlite", SIMHOURS_WORKDIR: mkdtempSync(join(tmpdir(), "bench-")), SIMHOURS_MODEL_OPENAI_BASE_URL: P[0], SIMHOURS_MODEL_API_KEY: P[1], SIMHOURS_MODEL: model, SIMHOURS_MODEL_STRONG: model, SIMHOURS_MODEL_ALT: model, SIMHOURS_BUDGET_USD: "99" });
-const real = fetch; globalThis.fetch = (u, o) => { if (o?.body && /completions/.test(u)) { const b = JSON.parse(o.body); if (prov === "nv") b.chat_template_kwargs = { enable_thinking: false, thinking: false }; else b.reasoning_effort = "low"; o = { ...o, body: JSON.stringify(b), signal: AbortSignal.timeout(60000) }; } return real(u, o); };
-setTimeout(() => { console.log(prov, model, "| over 65 s |", JSON.stringify(db.prepare("select outcome, ms from ledger").all()).slice(0, 200)); process.exit(0); }, 65000);
-const B = await import(pathToFileURL(join(R, "src/gen/build.mjs"))), { db } = await import(pathToFileURL(join(R, "src/infra.mjs")));
-const mold = JSON.parse(readFileSync(join(S, "b-mold.json"), "utf8")), cases = JSON.parse(readFileSync(join(S, "b-checks.json"), "utf8")).cases;
-const t = Date.now(); let line;
-const r = await B.implement(mold, { orderId: "b", product: "b" });
-if (!r) line = "no code: " + JSON.stringify(db.prepare("select outcome, ms from ledger").all());
-else { writeFileSync(join(S, `bench-${model.replace(/\W+/g, "_")}.mjs`), r.source); try { const m = await B.load(r.source); const g = B.runChecks(m, cases, undefined, mold.actions); line = `${g.passed}/${g.total} fails ${[...new Set(g.results.filter(x => !x.pass).map(x => x.rule))].join(",")}`; } catch (x) { line = "does not load: " + x.message; } }
-console.log(`${prov} ${model} | ${Math.round((Date.now() - t) / 1000)} s | ${line}`); process.exit(0);
+// Builder benchmark: a model writes decide() from stored rules, and the examiner's stored checks score it.
+//   node evidence/builder-benchmark/run.mjs                                   score the code already in this folder (no model call)
+//   node evidence/builder-benchmark/run.mjs <nv|gm|or> <model> [seconds]      ask a model and save its code here (default 65 seconds)
+import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url)), root = join(here, "../.."), product = join(root, "products/larkspur-pantry-2756c564");
+const [provider, model, seconds = "65"] = process.argv.slice(2);
+const json = f => JSON.parse(readFileSync(join(product, f), "utf8"));
+const mold = json("mold-1.0.0.json"), { cases } = json("checks-1.0.0.json");
+
+// A temporary work folder keeps the harness's own database out of this.
+Object.assign(process.env, { QUIET: "1", NO_RELAY: "1", HARNESS_DB: "benchmark.sqlite", SIMHOURS_WORKDIR: mkdtempSync(join(tmpdir(), "bench-")) });
+if (provider) {
+  const env = Object.fromEntries(readFileSync(join(root, ".env"), "utf8").split(/\r?\n/).filter(l => /^[A-Z_]+=/.test(l))
+    .map(l => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1).trim().replace(/^["']|["']$/g, "")]));
+  const [url, key] = {
+    nv: ["https://integrate.api.nvidia.com/v1", env.NVIDIA_API_KEY],
+    gm: ["https://generativelanguage.googleapis.com/v1beta/openai", env.GEMINI_API_KEY],
+    or: ["https://openrouter.ai/api/v1", env.OPENROUTER_API_KEY],
+  }[provider];
+  Object.assign(process.env, { SIMHOURS_MODEL_OPENAI_BASE_URL: url, SIMHOURS_MODEL_API_KEY: key, SIMHOURS_MODEL: model, SIMHOURS_MODEL_STRONG: model, SIMHOURS_MODEL_ALT: model, SIMHOURS_BUDGET_USD: "99" });
+  const limit = Number(seconds) * 1000, send = fetch;
+  globalThis.fetch = (u, o) => {
+    if (!o?.body || !/completions/.test(u)) return send(u, o);
+    const body = { ...JSON.parse(o.body), ...(provider === "nv" ? { chat_template_kwargs: { enable_thinking: false, thinking: false } } : { reasoning_effort: "low" }) };
+    return send(u, { ...o, body: JSON.stringify(body), signal: AbortSignal.timeout(limit) });
+  };
+  setTimeout(() => { console.log(`${model}: no answer within ${seconds} s`); process.exit(1); }, limit + 5000);
+}
+const { implement, load, runChecks } = await import(pathToFileURL(join(root, "src/gen/build.mjs")));
+const score = async source => { const r = runChecks(await load(source), cases, undefined, mold.actions); return `${r.passed}/${r.total}`; };
+
+if (provider) {
+  const r = await implement(mold, { orderId: "benchmark", product: "benchmark" }), file = `bench-${model.replace(/\W+/g, "_")}.mjs`;
+  if (r) writeFileSync(join(here, file), r.source);
+  console.log(r ? `${file} ${await score(r.source)}` : `${model}: no code returned`);
+} else for (const file of readdirSync(here).filter(f => /^bench-.*\.mjs$/.test(f))) console.log(file, await score(readFileSync(join(here, file), "utf8")));
+process.exit(0);
