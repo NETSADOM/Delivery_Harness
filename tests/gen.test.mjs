@@ -706,3 +706,12 @@ test("one item missing from an order without prices: nobody gets the whole order
     assert.deepEqual(of("payments_refund"), [], `failing: ${failing}`); assert.equal(of("helpdesk_reply").length, 3);
   }
 });
+test("a change order that says 'two changes' does not excuse a 2, and a rule handed back unchanged is read again", async () => {
+  const mold = { params: { limit_cents: 30000 }, rules: [{ id: "R15", text: "Refunds of €300.00 or more require approval" }, { id: "R13", text: "Spoiled items receive store credit" }] }, text = "Two changes from now: refunds over €20 need approval, and spoiled items are refunded to the card.";
+  const wrong = { params: { limit_cents: 2000 }, rules: [{ id: "R15", text: "Refunds of €2.00 or more require approval" }, { ...mold.rules[1] }] };
+  assert.deepEqual(M.strangeNumbers(wrong, text, mold), ["R15: 2"]); assert.deepEqual(M.unmoved(wrong, mold), ["R13"]);
+  let k = 0; const right = { params: { limit_cents: 2000 }, rules: [{ id: "R15", text: "Refunds over €20 require approval" }, { id: "R13", text: "Spoiled items are refunded to the card" }] };
+  script = { other: () => k++ ? right : wrong };
+  const patch = await M.parseChangeGeneric({ text, mold, corr: "c2", orderId: "c2" });
+  assert.deepEqual(patch.rules, right.rules); assert.equal(k, 2);
+});

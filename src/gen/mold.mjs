@@ -367,11 +367,14 @@ export function releaseNotes(mold, { version, gate, built }) {
 /** A change order becomes new parameter values and rule texts, effective from the change's virtual time. */
 /** Numbers in a changed rule that neither the change nor the old rules hold: a model once made 200 of 20. Parameters in cents count as the sum they stand for. */
 export function strangeNumbers(r, text, mold) {
-  const nums = t => numbersIn(String(t).replace(/\bR\d+\b/g, "")), said = nums(text), old = nums(mold.rules.map(x => x.text).join(" ")), out = [];
+  const nums = t => numbersIn(String(t).replace(/\bR\d+\b/g, "")), said = nums(String(text).replace(/\b[a-z]+ (?=(changes?|things?|updates?|points?)\b)/gi, "")) /* "Two changes from now" states no 2 */, old = nums(mold.rules.map(x => x.text).join(" ")), out = [];
   for (const x of r?.rules ?? []) { const was = mold.rules.find(y => y.id === x?.id), had = was ? nums(was.text) : old; for (const n of nums(x?.text ?? "")) if (!said.has(n) && !had.has(n)) out.push(`${x.id}: ${n}`); }
   for (const [k, v] of Object.entries(r?.params ?? {})) if (typeof v === "number" && v !== mold.params?.[k] && ![v, v / 100].some(n => said.has(n))) out.push(`${k}: ${v}`);
   return out;
 }
+
+/** Rules the reader says the change touches, but returned word for word as they were: it saw them and did not work the change in. */
+export const unmoved = (r, mold) => (r?.rules ?? []).filter(x => mold.rules.some(y => y.id === x?.id && flat(y.text) === flat(x.text ?? ""))).map(x => String(x.id));
 
 export async function parseChangeGeneric({ text, mold, corr, orderId }) {
   const read = problem => llmJSON(
@@ -384,12 +387,13 @@ A rule that no longer fits because of the change is returned with its new text a
     `Change order:\n${text}\n\nCurrent params:\n${JSON.stringify(mold.params)}\n\nCurrent rules:\n${mold.rules.map(r => `${r.id}: ${r.text}`).join("\n")}`,
     { ref: orderId, stage: "plan.change", budgetMs: 90000, prefer: "strong" });
   let r = await read();
-  for (let i = 0, odd = strangeNumbers(r, text, mold); i < 2 && odd.length; i++, odd = strangeNumbers(r, text, mold)) {
-    trace(corr, "change.reread", { odd });
-    const again = await read(`\nYour last answer held numbers that are neither in the change order nor in the old rule: ${odd.join("; ")}. Copy every number from the change order exactly (20 stays 20; as a param in cents it is 2000).`);
-    if (again && strangeNumbers(again, text, mold).length < odd.length) r = again;
+  for (let i = 0, odd = strangeNumbers(r, text, mold), same = unmoved(r, mold); i < 2 && (odd.length || same.length); i++, odd = strangeNumbers(r, text, mold), same = unmoved(r, mold)) {
+    trace(corr, "change.reread", { odd, same });
+    const again = await read(`${same.length ? `\nYour last answer returned ${same.join(", ")} with the old text. Read the change order sentence by sentence: where a sentence changes such a rule, write the rule as it is AFTER the change; leave out a rule no sentence changes.` : ""}${!odd.length ? "" : `\nYour last answer held numbers that are neither in the change order nor in the old rule: ${odd.join("; ")}. Copy every number from the change order exactly (20 stays 20; as a param in cents it is 2000).`}`);
+    if (again && strangeNumbers(again, text, mold).length + unmoved(again, mold).length < odd.length + same.length) r = again;
   }
   // A number nobody stated never becomes a rule: that line keeps its old text, and the change's own sentence is added as a rule of its own.
+  const still = unmoved(r, mold); if (still.length) r = { ...r, rules: r.rules.filter(x => !still.includes(String(x.id))) };
   const left = new Set(strangeNumbers(r, text, mold).map(x => x.split(":")[0]));
   if (left.size) { r = { ...r, params: Object.fromEntries(Object.entries(r.params ?? {}).filter(([k]) => !left.has(k))), rules: [...(r.rules ?? []).filter(x => !left.has(String(x?.id))), { id: `C${(mold.changes?.length ?? 0) + 1}`, text: `From this change on, before any other rule: ${text}` }] }; }
   const patch = { params: {}, rules: [], unclear: r?.unclear ?? [] };
